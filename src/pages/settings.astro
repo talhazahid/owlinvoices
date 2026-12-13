@@ -1,0 +1,46 @@
+---
+import AppLayout from "../layouts/AppLayout.astro";
+---
+
+<AppLayout title="Settings - Owl Invoices" requireAuth={true}>
+  <div class="invoice-workspace-shell">
+    <div class="dashboard-topbar-shell">
+      <div>
+        <h1 class="dashboard-topbar-title">Settings</h1>
+        <p class="dashboard-topbar-note">
+          Configure your profile preferences.
+        </p>
+      </div>
+    </div>
+
+    <div class="settings-card">
+      <div class="settings-card-head">
+        <h2>Payment details</h2>
+        <p>Save payment methods to quickly insert into invoice terms.</p>
+      </div>
+      <div class="settings-payment-grid">
+        <label class="settings-field">
+          <span>IBAN</span>
+          <input type="text" data-payment-field="IBAN" placeholder="PK00BANK0000000000000000" />
+        </label>
+        <label class="settings-field">
+          <span>PayPal</span>
+          <input type="text" data-payment-field="PayPal" placeholder="you@example.com" />
+        </label>
+        <label class="settings-field">
+          <span>Wise</span>
+          <input type="text" data-payment-field="Wise" placeholder="your-wise@email.com" />
+        </label>
+        <label class="settings-field">
+          <span>Payoneer</span>
+          <input type="text" data-payment-field="Payoneer" placeholder="your-payoneer@email.com" />
+        </label>
+      </div>
+      <div class="settings-card-actions">
+        <button class="ui-button ui-button-primary" type="button" data-save-payment-details>Save</button>
+        <p class="settings-save-state" data-payment-save-state></p>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="/scripts/settings.js"></script>
+</AppLayout>

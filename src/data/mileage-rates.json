@@ -1,0 +1,84 @@
+{
+  "updatedAt": "2026-07-22",
+  "source": "https://www.irs.gov/tax-professionals/standard-mileage-rates?nav=2",
+  "rows": [
+    {
+      "period": "2026",
+      "businessCents": 72.5,
+      "medicalMovingCents": 20.5,
+      "charitableCents": 14
+    },
+    {
+      "period": "2026 (July 1 – Dec. 31)",
+      "businessCents": 76,
+      "medicalMovingCents": 23.5,
+      "charitableCents": 14
+    },
+    {
+      "period": "2026 (Jan. 1 – June 30)",
+      "businessCents": 72.5,
+      "medicalMovingCents": 20.5,
+      "charitableCents": 14
+    },
+    {
+      "period": "2025",
+      "businessCents": 70,
+      "medicalMovingCents": 21,
+      "charitableCents": 14
+    },
+    {
+      "period": "2024",
+      "businessCents": 67,
+      "medicalMovingCents": 21,
+      "charitableCents": 14
+    },
+    {
+      "period": "2023",
+      "businessCents": 65.5,
+      "medicalMovingCents": 22,
+      "charitableCents": 14
+    },
+    {
+      "period": "2022 (Jul-Dec)",
+      "businessCents": 62.5,
+      "medicalMovingCents": 22,
+      "charitableCents": 14
+    },
+    {
+      "period": "2022 (Jan-Jun)",
+      "businessCents": 58.5,
+      "medicalMovingCents": 18,
+      "charitableCents": 14
+    },
+    {
+      "period": "2021",
+      "businessCents": 56,
+      "medicalMovingCents": 16,
+      "charitableCents": 14
+    },
+    {
+      "period": "2020",
+      "businessCents": 57.5,
+      "medicalMovingCents": 17,
+      "charitableCents": 14
+    },
+    {
+      "period": "2019",
+      "businessCents": 58,
+      "medicalMovingCents": 20,
+      "charitableCents": 14
+    },
+    {
+      "period": "2018 TCJA",
+      "businessCents": 54.5,
+      "medicalMovingCents": 18,
+      "charitableCents": 14
+    },
+    {
+      "period": "2017",
+      "businessCents": 53.5,
+      "medicalMovingCents": 17,
+      "charitableCents": 14
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+---
+import Page from "../../components/calculator/FocusedCalculatorPage.astro";
+---
+<Page
+  title="Salary to Hourly Calculator"
+  description="Turn an annual salary into an hourly rate, then see the equivalent monthly and weekly pay based on your real work schedule."
+  operation="salary-to-hourly"
+  inputEyebrow="Your salary details"
+  inputTitle="Tell us about your work schedule"
+  resultEyebrow="Your hourly pay at a glance"
+  fields={[
+    {id:"salary",label:"What is your annual salary?",value:72000,prefix:"$"},
+    {id:"hours",label:"How many hours do you work each week?",value:40,suffix:"hours"},
+    {id:"weeks",label:"How many weeks are you paid for? (optional)",value:52,suffix:"weeks",max:53}
+  ]}
+  note="Leave paid weeks blank and we’ll use 52. This is a gross-pay comparison before taxes, benefits, overtime, or other deductions."
+/>

@@ -1,0 +1,15 @@
+User-agent: *
+Allow: /
+Allow: /_astro/
+Allow: /images/
+Allow: /icons/
+Allow: /scripts/
+
+Disallow: /404
+Disallow: /api/
+Disallow: /vat/
+Disallow: /*?new=
+Disallow: /*?preview=
+
+Sitemap: https://owlinvoices.com/sitemap.xml
+Host: owlinvoices.com

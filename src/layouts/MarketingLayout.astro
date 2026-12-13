@@ -1,0 +1,154 @@
+---
+import "../styles/tokens.css";
+import "../styles/base.css";
+import "../styles/components.css";
+import "../styles/landing.css";
+
+import SiteHeader from "../components/common/SiteHeader.astro";
+import SiteFooter from "../components/common/SiteFooter.astro";
+import { siteIdentity, siteMeta } from "../data/site";
+
+interface Props {
+  title?: string;
+  description?: string;
+  structuredData?: Record<string, unknown> | Record<string, unknown>[];
+  noindex?: boolean;
+  robotsContent?: string;
+}
+
+const {
+  title = siteMeta.title,
+  description = siteMeta.description,
+  structuredData = [],
+  noindex = false,
+  robotsContent = noindex ? "noindex, follow" : ""
+} = Astro.props as Props;
+
+const structuredDataItems = Array.isArray(structuredData) ? structuredData : structuredData ? [structuredData] : [];
+
+const siteOrigin = siteIdentity.origin;
+const canonicalPath = Astro.url.pathname === "/" ? "" : Astro.url.pathname.replace(/\/+$/, "");
+const canonicalUrl = `${siteOrigin}${canonicalPath}`;
+const socialImageUrl = `${siteOrigin}${siteIdentity.socialImagePath}`;
+const socialImageAlt = `${siteIdentity.name} invoice and calculator tools`;
+const defaultStructuredData = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": `${siteOrigin}/#organization`,
+    name: siteIdentity.name,
+    url: siteOrigin,
+    logo: `${siteOrigin}${siteIdentity.logoPath}`,
+    contactPoint: {
+      "@type": "ContactPoint",
+      email: siteIdentity.supportEmail,
+      contactType: "customer support"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${siteOrigin}/#website`,
+    name: siteIdentity.name,
+    url: siteOrigin,
+    publisher: {
+      "@id": `${siteOrigin}/#organization`
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "@id": `${siteOrigin}/#software`,
+    name: siteIdentity.name,
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Web",
+    url: siteOrigin,
+    offers: {
+      "@type": "Offer",
+      price: "0",
+      priceCurrency: "USD"
+    },
+    publisher: {
+      "@id": `${siteOrigin}/#organization`
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${canonicalUrl}#webpage`,
+    url: canonicalUrl,
+    name: title,
+    description,
+    isPartOf: {
+      "@id": `${siteOrigin}/#website`
+    },
+    about: {
+      "@id": `${siteOrigin}/#software`
+    },
+    dateModified: "2026-06-21",
+    reviewedBy: {
+      "@type": "Person",
+      name: "Talha Zahid"
+    }
+  }
+];
+const allStructuredDataItems = [...defaultStructuredData, ...structuredDataItems];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    {robotsContent && <meta name="robots" content={robotsContent} />}
+    <meta property="og:site_name" content={siteIdentity.name} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={socialImageUrl} />
+    <meta property="og:image:alt" content={socialImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImageUrl} />
+    <meta name="twitter:image:alt" content={socialImageAlt} />
+    <meta name="naver-site-verification" content="f9cfa891686207677beb8e4cc12c93f7ac71481c" />
+    <meta name="yandex-verification" content="2cd6f070291fad93" />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20260525" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-Z37FWS64BH"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-Z37FWS64BH");
+    </script>
+    {
+      allStructuredDataItems.map((item) => (
+        <script type="application/ld+json" set:html={JSON.stringify(item)} />
+      ))
+    }
+  </head>
+  <body class="site-body">
+    <div class="site-background-orbit site-background-orbit-left" aria-hidden="true"></div>
+    <div class="site-background-orbit site-background-orbit-right" aria-hidden="true"></div>
+    <SiteHeader createHref="/create-an-invoice-free#new" />
+    <main>
+      <slot />
+    </main>
+    <SiteFooter />
+  </body>
+</html>

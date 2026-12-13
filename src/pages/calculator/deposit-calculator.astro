@@ -1,0 +1,4 @@
+---
+import Page from "../../components/calculator/FocusedCalculatorPage.astro";
+---
+<Page title="Deposit Calculator" description="Calculate an upfront project deposit from a total and percentage, then see the remaining balance to include on the final invoice." operation="deposit" fields={[{id:"total",label:"Project total",value:5000,prefix:"$"},{id:"rate",label:"Deposit percentage",value:30,suffix:"%"}]} note="Show the deposit and remaining balance clearly in the proposal or invoice." />

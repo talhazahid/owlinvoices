@@ -1,0 +1,18 @@
+---
+import MarketingLayout from "../layouts/MarketingLayout.astro";
+import SeoLandingHero from "../components/landing/SeoLandingHero.astro";
+import TemplatesShowcase from "../components/landing/TemplatesShowcase.astro";
+import PricingSection from "../components/landing/PricingSection.astro";
+---
+
+<MarketingLayout
+  title="Free Invoice Templates | Customize & Download | Owl Invoices"
+  description="Browse professional invoice templates you can customize online for free. Edit branding, line items, taxes, and payment terms, then export a polished PDF."
+>
+  <SeoLandingHero
+    headline="Free Invoice Templates with a Cleaner SaaS Workflow"
+    body="Start from refined invoice templates, then customize your branding, line items, dates, and totals from one fast editor."
+  />
+  <TemplatesShowcase />
+  <PricingSection />
+</MarketingLayout>

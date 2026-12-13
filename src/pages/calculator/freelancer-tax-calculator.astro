@@ -1,0 +1,4 @@
+---
+import Page from "../../components/calculator/FocusedCalculatorPage.astro";
+---
+<Page title="Freelancer Tax Calculator" description="Estimate income and self-employment taxes on freelance profit using editable rates, deductible expenses, and clear after-tax results." operation="freelancer-tax" fields={[{id:"revenue",label:"Freelance revenue",value:80000,prefix:"$"},{id:"expenses",label:"Business expenses",value:15000,prefix:"$"},{id:"income_rate",label:"Effective income tax",value:12,suffix:"%"},{id:"self_rate",label:"Self-employment tax",value:15.3,suffix:"%"}]} note="Use current effective rates or official estimates for your location and tax year." />

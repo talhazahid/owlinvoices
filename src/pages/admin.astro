@@ -1,0 +1,586 @@
+---
+import AppLayout from "../layouts/AppLayout.astro";
+---
+
+<AppLayout
+  title="Owl Invoices Admin"
+  description="Private Owl Invoices admin stats."
+  requireAuth={true}
+  noindex={true}
+>
+  <section class="admin-page" data-admin-page>
+    <div class="admin-heading">
+      <p class="admin-kicker">Private admin</p>
+      <h1>Owl Invoices stats</h1>
+      <p class="admin-status" data-admin-status>Loading stats...</p>
+    </div>
+
+    <div class="admin-grid" data-admin-grid hidden>
+      <article class="admin-card">
+        <span class="admin-card-label">Signups</span>
+        <strong data-stat="signups.total">0</strong>
+        <div class="admin-split">
+          <p><b data-stat="signups.free">0</b><span>Free</span></p>
+          <p><b data-stat="signups.paid">0</b><span>Paid</span></p>
+        </div>
+      </article>
+
+      <article class="admin-card">
+        <span class="admin-card-label">Invoice PDF downloads</span>
+        <strong data-stat="invoiceDownloads.total">0</strong>
+        <div class="admin-split">
+          <p><b data-stat="invoiceDownloads.free">0</b><span>Free</span></p>
+          <p><b data-stat="invoiceDownloads.paid">0</b><span>Paid</span></p>
+        </div>
+      </article>
+
+      <article class="admin-card">
+        <span class="admin-card-label">Guest downloads</span>
+        <strong data-stat="invoiceDownloads.guest">0</strong>
+        <p class="admin-muted">Included in free downloads.</p>
+      </article>
+    </div>
+
+    <article class="admin-table-card" data-admin-table-card hidden>
+      <div class="admin-table-heading">
+        <div>
+          <p class="admin-table-kicker">Activity</p>
+          <h2>Recent downloads</h2>
+        </div>
+      </div>
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Email</th>
+              <th>Plan</th>
+              <th>Invoice</th>
+              <th>Source</th>
+              <th>Time</th>
+            </tr>
+          </thead>
+          <tbody data-admin-downloads></tbody>
+        </table>
+      </div>
+    </article>
+
+    <article class="admin-table-card" data-admin-signups-card hidden>
+      <div class="admin-table-heading">
+        <div>
+          <p class="admin-table-kicker">Accounts</p>
+          <h2>Recent signups</h2>
+        </div>
+      </div>
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead><tr><th>Email</th><th>Name</th><th>Country</th><th>Plan</th><th>Signed up</th><th>Last login</th></tr></thead>
+          <tbody data-admin-signups></tbody>
+        </table>
+      </div>
+    </article>
+  </section>
+</AppLayout>
+
+<style is:global>
+  .admin-page :is(h1, h2, strong, b) {
+    font-weight: 500;
+  }
+
+  .admin-page {
+    --admin-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(244, 247, 252, 0.92));
+    --admin-border: #d8e3f2;
+    --admin-border-strong: #c6d5eb;
+    --admin-ink: #0f172a;
+    --admin-subtle: #64748b;
+    --admin-soft: #edf4ff;
+    --admin-accent: #4f46e5;
+    --admin-shadow: 0 24px 60px rgba(15, 23, 42, 0.07);
+    display: grid;
+    gap: 30px;
+    margin: 0 auto;
+    max-width: 1520px;
+    padding: 36px 32px 48px;
+    width: 100%;
+  }
+
+  .admin-heading {
+    display: grid;
+    gap: 10px;
+    max-width: 720px;
+  }
+
+  .admin-kicker {
+    color: var(--admin-accent);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    margin: 0;
+    text-transform: uppercase;
+  }
+
+  .admin-heading h1 {
+    color: var(--admin-ink);
+    font-size: clamp(2rem, 4vw, 3.1rem);
+    letter-spacing: -0.04em;
+    line-height: 0.95;
+    margin: 0;
+  }
+
+  .admin-status {
+    align-items: center;
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid var(--admin-border);
+    border-radius: 999px;
+    color: var(--admin-subtle);
+    display: inline-flex;
+    margin: 0;
+    min-height: 42px;
+    padding: 0 14px;
+    width: fit-content;
+  }
+
+  .admin-status[data-state="ready"] {
+    background: rgba(16, 185, 129, 0.08);
+    border-color: rgba(16, 185, 129, 0.2);
+    color: #0f766e;
+  }
+
+  .admin-status[data-state="error"] {
+    background: rgba(248, 113, 113, 0.08);
+    border-color: rgba(248, 113, 113, 0.2);
+    color: #b91c1c;
+  }
+
+  .admin-grid {
+    display: grid;
+    gap: 18px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .admin-card,
+  .admin-table-card {
+    background: var(--admin-bg);
+    border: 1px solid var(--admin-border);
+    border-radius: 26px;
+    box-shadow: var(--admin-shadow);
+    overflow: hidden;
+  }
+
+  .admin-card {
+    display: grid;
+    gap: 18px;
+    min-height: 184px;
+    padding: 22px 22px 20px;
+    position: relative;
+  }
+
+  .admin-card::before {
+    background: linear-gradient(90deg, var(--admin-accent), rgba(37, 99, 235, 0.65));
+    content: "";
+    height: 4px;
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 0;
+  }
+
+  .admin-card-label,
+  .admin-muted {
+    color: var(--admin-subtle);
+    font-size: 0.92rem;
+  }
+
+  .admin-card strong {
+    color: var(--admin-ink);
+    font-size: clamp(2.2rem, 4vw, 3rem);
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+
+  .admin-split {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .admin-split p {
+    align-items: baseline;
+    background: #fff;
+    border: 1px solid var(--admin-border);
+    border-radius: 999px;
+    color: #334155;
+    display: inline-flex;
+    gap: 6px;
+    margin: 0;
+    padding: 10px 12px;
+  }
+
+  .admin-split b {
+    color: var(--admin-ink);
+    font-size: 1.05rem;
+  }
+
+  .admin-split span {
+    color: var(--admin-subtle);
+    font-size: 0.86rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .admin-muted {
+    margin: auto 0 0;
+    max-width: 28ch;
+  }
+
+  .admin-table-heading {
+    align-items: end;
+    background: rgba(255, 255, 255, 0.84);
+    border-bottom: 1px solid var(--admin-border);
+    display: flex;
+    gap: 16px;
+    justify-content: space-between;
+    padding: 24px 28px 20px;
+  }
+
+  .admin-table-kicker {
+    color: var(--admin-accent);
+    font-size: 0.74rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    margin: 0 0 6px;
+    text-transform: uppercase;
+  }
+
+  .admin-table-heading h2 {
+    color: var(--admin-ink);
+    font-size: 1.2rem;
+    letter-spacing: -0.02em;
+    margin: 0;
+  }
+
+  .admin-table-wrap {
+    overflow-x: auto;
+    padding: 0 18px 18px;
+  }
+
+  .admin-table {
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid var(--admin-border);
+    border-collapse: separate;
+    border-radius: 20px;
+    border-spacing: 0;
+    min-width: 720px;
+    overflow: hidden;
+    width: 100%;
+  }
+
+  .admin-table th,
+  .admin-table td {
+    border-bottom: 1px solid var(--admin-border);
+    color: #334155;
+    font-size: 0.93rem;
+    line-height: 1.45;
+    padding: 16px 20px;
+    text-align: left;
+    vertical-align: middle;
+  }
+
+  .admin-table th {
+    background: linear-gradient(180deg, rgba(248, 250, 252, 0.98), rgba(241, 245, 249, 0.92));
+    color: var(--admin-subtle);
+    font-size: 0.76rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    position: sticky;
+    text-transform: uppercase;
+    top: 0;
+    z-index: 1;
+  }
+
+  .admin-table th:first-child {
+    border-top-left-radius: 20px;
+  }
+
+  .admin-table th:last-child {
+    border-top-right-radius: 20px;
+  }
+
+  .admin-table tbody tr {
+    transition: background-color 0.18s ease;
+  }
+
+  .admin-table tbody tr:nth-child(even) {
+    background: rgba(248, 250, 252, 0.44);
+  }
+
+  .admin-table tbody tr:hover {
+    background: rgba(79, 70, 229, 0.05);
+  }
+
+  .admin-table tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .admin-table td.admin-empty {
+    color: var(--admin-subtle);
+    font-style: italic;
+    padding: 22px 18px;
+  }
+
+  .admin-table td.admin-email,
+  .admin-table td.admin-id {
+    color: var(--admin-ink);
+    font-weight: 500;
+  }
+
+  .admin-table td.admin-email {
+    min-width: 260px;
+  }
+
+  .admin-table td.admin-id {
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 0.84rem;
+    min-width: 360px;
+    word-break: break-all;
+  }
+
+  .admin-table td.admin-date {
+    color: #475569;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .admin-badge {
+    align-items: center;
+    background: var(--admin-soft);
+    border: 1px solid var(--admin-border-strong);
+    border-radius: 999px;
+    color: #24406d;
+    display: inline-flex;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    min-height: 30px;
+    padding: 0 10px;
+    text-transform: uppercase;
+  }
+
+  .admin-badge[data-tone="source"] {
+    background: rgba(79, 70, 229, 0.08);
+    border-color: rgba(79, 70, 229, 0.18);
+    color: #4338ca;
+  }
+
+  .admin-badge[data-tone="paid"] {
+    background: rgba(16, 185, 129, 0.1);
+    border-color: rgba(16, 185, 129, 0.18);
+    color: #047857;
+  }
+
+  .admin-badge[data-tone="free"] {
+    background: rgba(59, 130, 246, 0.08);
+    border-color: rgba(59, 130, 246, 0.18);
+    color: #1d4ed8;
+  }
+
+  @media (max-width: 1180px) {
+    .admin-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 860px) {
+    .admin-page {
+      gap: 20px;
+      padding: 18px;
+    }
+
+    .admin-card,
+    .admin-table-card {
+      border-radius: 20px;
+    }
+
+    .admin-table-heading {
+      padding: 18px 18px 16px;
+    }
+
+    .admin-table-wrap {
+      padding: 0 10px 10px;
+    }
+
+    .admin-table th,
+    .admin-table td {
+      padding: 13px 14px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .admin-heading h1 {
+      line-height: 1;
+    }
+
+    .admin-status {
+      width: 100%;
+    }
+  }
+</style>
+
+<script>
+  const STORAGE_KEY = "invos.google.session";
+
+  const statusNode = document.querySelector("[data-admin-status]");
+  const grid = document.querySelector("[data-admin-grid]");
+  const tableCard = document.querySelector("[data-admin-table-card]");
+  const downloadsBody = document.querySelector("[data-admin-downloads]");
+  const signupsCard = document.querySelector("[data-admin-signups-card]");
+  const signupsBody = document.querySelector("[data-admin-signups]");
+  const statNodes = Array.from(document.querySelectorAll("[data-stat]"));
+  const formatNumber = (value) => Number(value || 0).toLocaleString();
+
+  const readSession = () => {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      return raw ? JSON.parse(raw) : null;
+    } catch {
+      return null;
+    }
+  };
+
+  const setStatus = (message) => {
+    if (statusNode) statusNode.textContent = message;
+  };
+
+  const setStatusState = (state) => {
+    if (statusNode instanceof HTMLElement) {
+      statusNode.dataset.state = state;
+    }
+  };
+
+  const getNested = (object, path) => path.split(".").reduce((current, key) => current?.[key], object);
+
+  const createCell = (value, className = "") => {
+    const cell = document.createElement("td");
+    if (className) cell.className = className;
+    cell.textContent = String(value || "-");
+    return cell;
+  };
+
+  const createBadgeCell = (value, tone = "") => {
+    const cell = document.createElement("td");
+    const badge = document.createElement("span");
+    badge.className = "admin-badge";
+    if (tone) badge.dataset.tone = tone;
+    badge.textContent = String(value || "-");
+    cell.append(badge);
+    return cell;
+  };
+
+  const renderDownloads = (rows) => {
+    if (!downloadsBody) return;
+    downloadsBody.innerHTML = "";
+    if (!rows.length) {
+      const row = document.createElement("tr");
+      const cell = document.createElement("td");
+      cell.className = "admin-empty";
+      cell.colSpan = 5;
+      cell.textContent = "No downloads recorded yet.";
+      row.append(cell);
+      downloadsBody.append(row);
+      return;
+    }
+
+    rows.forEach((item) => {
+      const row = document.createElement("tr");
+      row.append(createCell(item.userEmail, "admin-email"));
+      row.append(createBadgeCell(item.plan, String(item.plan || "").toLowerCase() === "paid" ? "paid" : "free"));
+      row.append(createCell(item.invoiceId || "-", "admin-id"));
+      row.append(createBadgeCell(item.source, "source"));
+      row.append(createCell(item.createdAt, "admin-date"));
+      downloadsBody.append(row);
+    });
+  };
+
+  const renderSignups = (rows) => {
+    if (!signupsBody) return;
+    signupsBody.innerHTML = "";
+    if (!rows.length) {
+      const row = document.createElement("tr");
+      const cell = document.createElement("td");
+      cell.className = "admin-empty";
+      cell.colSpan = 5;
+      cell.textContent = "No signups recorded yet.";
+      cell.colSpan = 6;
+      row.append(cell);
+      signupsBody.append(row);
+      return;
+    }
+
+    rows.forEach((item) => {
+      const row = document.createElement("tr");
+      row.append(createCell(item.email, "admin-email"));
+      row.append(createCell(item.name || "-"));
+      row.append(createCell(item.country || "Unknown"));
+      row.append(createBadgeCell(item.plan, String(item.plan || "").toLowerCase() === "paid" ? "paid" : "free"));
+      row.append(createCell(item.createdAt, "admin-date"));
+      row.append(createCell(item.lastLoginAt || "-", "admin-date"));
+      signupsBody.append(row);
+    });
+  };
+
+  const loadStats = async () => {
+    const session = readSession();
+    const email = String(session?.email || "").trim().toLowerCase();
+    const token = String(session?.accessToken || "").trim();
+
+    if (!token) {
+      setStatusState("error");
+      setStatus("Sign in with Google first, then open /admin again.");
+      return;
+    }
+
+
+
+    try {
+      const response = await fetch(`${window.__INVOS_API_BASE__ || "/api/v1"}/admin/stats`, {
+        headers: {
+          "x-user-token": token,
+          "x-user-email": email
+        }
+      });
+
+      if (response.status === 401) {
+        setStatusState("error");
+        setStatus("Google session expired. Sign in again and reopen /admin.");
+        return;
+      }
+      if (response.status === 403) {
+        setStatusState("error");
+        setStatus("This Google account is not allowed to view admin stats.");
+        return;
+      }
+      if (!response.ok) {
+        setStatusState("error");
+        setStatus("Could not load admin stats.");
+        return;
+      }
+
+      const stats = await response.json();
+      statNodes.forEach((node) => {
+        node.textContent = formatNumber(getNested(stats, node.dataset.stat || ""));
+      });
+      renderDownloads(Array.isArray(stats.recentDownloads) ? stats.recentDownloads : []);
+      renderSignups(Array.isArray(stats.recentSignups) ? stats.recentSignups : []);
+      if (grid instanceof HTMLElement) grid.hidden = false;
+      if (tableCard instanceof HTMLElement) tableCard.hidden = false;
+      if (signupsCard instanceof HTMLElement) signupsCard.hidden = false;
+      setStatusState("ready");
+      setStatus("Stats loaded.");
+    } catch {
+      setStatusState("error");
+      setStatus("Could not connect to the stats API.");
+    }
+  };
+
+  loadStats();
+</script>

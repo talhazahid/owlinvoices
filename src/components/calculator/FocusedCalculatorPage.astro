@@ -1,0 +1,242 @@
+---
+import MarketingLayout from "../../layouts/MarketingLayout.astro";
+import CalculatorArticle from "./CalculatorArticle.astro";
+import CalculatorDashboardSection from "../common/CalculatorDashboardSection.astro";
+import { focusedCalculatorGuides, focusedCalculatorSectionHeadings } from "../../data/focusedCalculatorGuides";
+import { focusedCalculatorSectionDetails } from "../../data/focusedCalculatorSectionDetails";
+import { focusedCalculatorDeepDives } from "../../data/focusedCalculatorDeepDives";
+import { calculatorDashboardPromos } from "../../data/calculatorDashboardPromos";
+
+type Field = { id: string; label: string; type?: "number" | "date"; value: string | number; prefix?: string; suffix?: string; step?: string; min?: string | number; max?: string | number };
+interface Props {
+  title: string;
+  description: string;
+  operation: string;
+  fields: Field[];
+  note: string;
+  inputEyebrow?: string;
+  inputTitle?: string;
+  resultEyebrow?: string;
+}
+const {
+  title,
+  description,
+  operation,
+  fields,
+  note,
+  inputEyebrow = "Inputs",
+  inputTitle = "Enter your figures",
+  resultEyebrow = "Estimate"
+} = Astro.props as Props;
+const pageTitle = `${title} | Owl Invoices`;
+const guide = focusedCalculatorGuides[operation];
+const sectionHeadings = focusedCalculatorSectionHeadings[operation] || [];
+const sectionDetails = focusedCalculatorSectionDetails[operation] || [];
+const deepDive = focusedCalculatorDeepDives[operation];
+const useFaqArticle = ["salary-to-hourly", "hourly-to-salary"].includes(operation);
+const deepDiveSections = deepDive ? [
+  {
+    heading: `${title} formula and calculation method`,
+    paragraphs: [deepDive.formula, `Keep every value in the period and unit shown by the form. When one input is monthly and another is annual, or when a percentage is entered as a decimal, the arithmetic may run correctly while the business interpretation is wrong.`]
+  },
+  {
+    heading: `Worked ${title.toLowerCase()} example`,
+    paragraphs: [deepDive.example, `Use examples as a way to verify the direction and scale of the result, then replace every sample assumption with current figures from the relevant invoice, contract, payroll record, statement, or official guidance.`]
+  },
+  {
+    heading: `How to interpret the ${title.toLowerCase()} result`,
+    paragraphs: [deepDive.interpretation, `Test a second scenario by changing one input at a time. This makes it easier to identify which assumption drives the result and prevents several simultaneous changes from hiding the reason the estimate moved.`]
+  },
+  {
+    heading: `${title} review checklist`,
+    paragraphs: [deepDive.workflow, `Before using the result in a payment, pricing, payroll, tax, or contractual decision, verify the source and date of every input. Save the assumptions with the result so another person can review or reproduce the calculation.`]
+  }
+] : [];
+const articleContent = guide ? {
+  seoTitle: pageTitle,
+  seoDescription: description,
+  sections: useFaqArticle
+    ? [
+        ...guide.faqs.map((item) => ({
+          heading: item.question,
+          paragraphs: item.answer.split("\n\n")
+        })),
+        ...deepDiveSections
+      ]
+    : [
+        ...guide.paragraphs.map((paragraph, index) => ({
+          heading: sectionHeadings[index] || (index === 0 ? guide.title : `${title} guidance`),
+          paragraphs: [paragraph, sectionDetails[index]].filter(Boolean)
+        })),
+        ...deepDiveSections
+      ],
+  faqs: guide.faqs,
+  faqIntro: `Practical answers to common questions about using the ${title.toLowerCase()}.`,
+  relatedCalculators: [],
+  faqSchema: {}
+} : null;
+const dashboardPromo = calculatorDashboardPromos[operation];
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: title,
+  description,
+  applicationCategory: "BusinessApplication",
+  operatingSystem: "Web",
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }
+};
+const faqSchema = guide ? {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: guide.faqs.map((item) => ({
+    "@type": "Question",
+    name: item.question,
+    acceptedAnswer: { "@type": "Answer", text: item.answer }
+  }))
+} : null;
+---
+
+<MarketingLayout title={pageTitle} description={description} structuredData={faqSchema ? [schema, faqSchema] : schema}>
+  <section class="focused-calculator-shell" data-focused-calculator data-operation={operation}>
+    <nav class="focused-breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a><span aria-hidden="true">/</span><a href="/calculator">Calculators</a><span aria-hidden="true">/</span><span aria-current="page">{title}</span>
+    </nav>
+    <header class="focused-hero">
+      <span>Free business calculator</span>
+      <h1>{title}</h1>
+      <p>{description}</p>
+    </header>
+    <div class="focused-workbench">
+      <form class="focused-card" data-calculator-form>
+        <div class="focused-card-head"><span>{inputEyebrow}</span><h2>{inputTitle}</h2></div>
+        <div class="focused-fields">
+          {fields.map((field) => (
+            <label for={`focused-${field.id}`}>
+              <span>{field.label}</span>
+              <span class="focused-input" data-prefix={field.prefix} data-suffix={field.suffix}>
+                <input id={`focused-${field.id}`} type={field.type || "number"} name={field.id} value={field.value} step={field.step || "any"} min={field.type === "date" ? undefined : field.min ?? 0} max={field.max} inputmode={field.type === "date" ? undefined : "decimal"} />
+              </span>
+            </label>
+          ))}
+        </div>
+      </form>
+      <aside class="focused-result" aria-live="polite">
+        <span>{resultEyebrow}</span>
+        <strong data-primary-result>—</strong>
+        <div data-result-rows></div>
+        <p>{note}</p>
+      </aside>
+    </div>
+    {articleContent && <CalculatorArticle content={articleContent} hideFaqCard={useFaqArticle} />}
+  </section>
+  {dashboardPromo && <CalculatorDashboardSection {...dashboardPromo} />}
+</MarketingLayout>
+
+<script is:inline>
+  (() => {
+    const root = document.querySelector('[data-focused-calculator]');
+    if (!(root instanceof HTMLElement)) return;
+    const form = root.querySelector('[data-calculator-form]');
+    const primary = root.querySelector('[data-primary-result]');
+    const rows = root.querySelector('[data-result-rows]');
+    if (!(form instanceof HTMLFormElement) || !primary || !rows) return;
+    const operation = root.dataset.operation || '';
+    const number = (id) => Math.max(Number(new FormData(form).get(id) || 0), 0);
+    const optionalNumber = (id, fallback) => {
+      const raw = String(new FormData(form).get(id) ?? '').trim();
+      if (!raw) return fallback;
+      const value = Number(raw);
+      return Number.isFinite(value) ? Math.max(value, 0) : fallback;
+    };
+    const percentage = (id) => Math.min(number(id), 100);
+    const money = (value) => new Intl.NumberFormat(undefined, { style: 'currency', currency: 'USD', maximumFractionDigits: 2 }).format(Number.isFinite(value) ? value : 0);
+    const wholeMoney = (value) => new Intl.NumberFormat(undefined, { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(Number.isFinite(value) ? value : 0);
+    const wholeNumber = (value) => new Intl.NumberFormat(undefined, { maximumFractionDigits: 0 }).format(Number.isFinite(value) ? value : 0);
+    const percent = (value) => `${(Number.isFinite(value) ? value : 0).toFixed(2)}%`;
+    const render = (headline, values) => {
+      primary.textContent = headline;
+      rows.innerHTML = values.map(([label, value]) => `<div class="focused-result-row"><span>${label}</span><strong>${value}</strong></div>`).join('');
+    };
+    const calculate = () => {
+      if (operation === 'invoice-due-date') {
+        const raw = String(new FormData(form).get('invoice_date') || '');
+        const days = number('terms');
+        const date = new Date(`${raw}T12:00:00`);
+        if (Number.isNaN(date.getTime())) return render('Choose an invoice date', []);
+        date.setDate(date.getDate() + days);
+        return render(date.toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' }), [['Payment terms', `Net ${days}`]]);
+      }
+      if (operation === 'late-fee') {
+        const balance = number('balance'), annualRate = percentage('annual_rate'), days = number('days');
+        const fee = balance * annualRate / 100 * days / 365;
+        return render(money(fee), [['Overdue balance', money(balance)], ['New amount due', money(balance + fee)]]);
+      }
+      if (operation === 'deposit') {
+        const total = number('total'), rate = percentage('rate'), deposit = total * rate / 100;
+        return render(money(deposit), [['Deposit rate', percent(rate)], ['Remaining balance', money(total - deposit)]]);
+      }
+      if (operation === 'partial-payment') {
+        const total = number('total'), paid = number('paid'), balance = Math.max(total - paid, 0);
+        return render(money(balance), [['Invoice total', money(total)], ['Payments received', money(Math.min(paid, total))], ['Paid', percent(total ? Math.min(paid / total * 100, 100) : 0)]]);
+      }
+      if (operation === 'self-employment-tax') {
+        const revenue = number('revenue'), expenses = number('expenses'), rate = percentage('rate'), profit = Math.max(revenue - expenses, 0), tax = profit * rate / 100;
+        return render(money(tax), [['Net business profit', money(profit)], ['After estimated tax', money(profit - tax)]]);
+      }
+      if (operation === 'freelancer-tax') {
+        const revenue = number('revenue'), expenses = number('expenses'), incomeRate = number('income_rate'), selfRate = number('self_rate'), profit = Math.max(revenue - expenses, 0), tax = profit * (incomeRate + selfRate) / 100;
+        return render(money(tax), [['Taxable profit', money(profit)], ['Combined effective rate', percent(incomeRate + selfRate)], ['After estimated tax', money(profit - tax)]]);
+      }
+      if (operation === 'hourly-rate') {
+        const income = number('income'), expenses = number('expenses'), weeks = number('weeks'), hours = number('hours'), utilization = percentage('utilization') / 100, billable = weeks * hours * utilization, rate = billable ? (income + expenses) / billable : 0;
+        return render(`${money(rate)}/hour`, [['Annual billable hours', billable.toFixed(1)], ['Annual revenue target', money(income + expenses)]]);
+      }
+      if (operation === 'project-rate') {
+        const hours = number('hours'), rate = number('rate'), revisions = number('revisions'), expenses = number('expenses'), contingency = number('contingency'), subtotal = (hours + revisions) * rate + expenses, total = subtotal * (1 + contingency / 100);
+        return render(money(total), [['Labor', money((hours + revisions) * rate)], ['Expenses', money(expenses)], ['Contingency', money(total - subtotal)]]);
+      }
+      if (operation === 'contractor-employee') {
+        const salary = number('salary'), benefits = number('benefits'), contractor = number('contractor'), expenses = number('expenses'), employeeTotal = salary + benefits, contractorNet = Math.max(contractor - expenses, 0), difference = contractorNet - employeeTotal;
+        return render(difference >= 0 ? `Contractor ahead by ${money(difference)}` : `Employee ahead by ${money(Math.abs(difference))}`, [['Employee compensation', money(employeeTotal)], ['Contractor net before tax', money(contractorNet)]]);
+      }
+      if (operation === 'processing-fee') {
+        const amount = number('amount'), rate = percentage('rate'), fixed = number('fixed'), fee = amount * rate / 100 + fixed;
+        return render(money(fee), [['Net proceeds', money(Math.max(amount - fee, 0))], ['Charge to net entered amount', money((amount + fixed) / Math.max(1 - rate / 100, 0.0001))]]);
+      }
+      if (operation === 'sales-tax') {
+        const subtotal = number('subtotal'), rate = percentage('rate'), tax = subtotal * rate / 100;
+        return render(money(subtotal + tax), [['Price before tax', money(subtotal)], ['Sales tax', money(tax)], ['Tax rate', percent(rate)]]);
+      }
+      if (operation === 'salary-to-hourly') {
+        const salary = number('salary'), hours = number('hours'), weeks = optionalNumber('weeks', 52), annualHours = hours * weeks, hourly = annualHours ? salary / annualHours : 0;
+        const weeksEntered = String(new FormData(form).get('weeks') ?? '').trim() !== '';
+        return render(`${money(hourly)}/hour`, [['Your monthly pay', wholeMoney(salary / 12)], ['Your weekly pay', wholeMoney(weeks ? salary / weeks : 0)], ['Paid weeks counted', weeksEntered ? `${wholeNumber(weeks)} weeks` : `${wholeNumber(weeks)} weeks (default)`], ['Hours worked per year', wholeNumber(annualHours)]]);
+      }
+      if (operation === 'hourly-to-salary') {
+        const rate = number('rate'), hours = number('hours'), weeks = optionalNumber('weeks', 52), weekly = rate * hours, annual = weekly * weeks;
+        const weeksEntered = String(new FormData(form).get('weeks') ?? '').trim() !== '';
+        return render(`${wholeMoney(annual)}/year`, [['Your monthly pay', wholeMoney(annual / 12)], ['Your weekly pay', wholeMoney(weekly)], ['Paid weeks counted', weeksEntered ? `${wholeNumber(weeks)} weeks` : `${wholeNumber(weeks)} weeks (default)`], ['Hours worked per year', wholeNumber(hours * weeks)]]);
+      }
+      if (operation === 'overtime') {
+        const rate = number('rate'), regularHours = number('regular_hours'), overtimeHours = number('overtime_hours'), multiplier = number('multiplier'), regularPay = rate * regularHours, overtimePay = rate * multiplier * overtimeHours;
+        return render(money(regularPay + overtimePay), [['Regular pay', money(regularPay)], ['Overtime pay', money(overtimePay)], ['Overtime rate', `${money(rate * multiplier)}/hour`]]);
+      }
+      if (operation === 'commission') {
+        const amount = number('amount'), rate = percentage('rate'), sales = number('sales'), commission = amount * rate / 100 * sales;
+        return render(money(commission), [['Commission per sale', money(amount * rate / 100)], ['Number of sales', sales.toFixed(0)], ['Total sales volume', money(amount * sales)]]);
+      }
+      if (operation === 'income-tax') {
+        const income = number('income'), deductions = number('deductions'), federalRate = percentage('federal_rate'), localRate = percentage('local_rate'), paid = number('paid'), taxable = Math.max(income - deductions, 0), federalTax = taxable * federalRate / 100, localTax = taxable * localRate / 100, estimatedTax = federalTax + localTax, balance = estimatedTax - paid;
+        const headline = balance > 0 ? `${money(balance)} due` : balance < 0 ? `${money(Math.abs(balance))} estimated refund` : money(0);
+        return render(headline, [['Taxable income', money(taxable)], ['Estimated federal tax', money(federalTax)], ['Estimated state / local tax', money(localTax)], ['Total estimated tax', money(estimatedTax)]]);
+      }
+    };
+    form.addEventListener('submit', (event) => { event.preventDefault(); calculate(); });
+    form.addEventListener('input', calculate);
+    calculate();
+  })();
+</script>
+
+<style>
+.focused-calculator-shell{width:min(calc(100% - 32px),1120px);margin:0 auto;padding:48px 0 88px;color:#0f172a}.focused-breadcrumbs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:34px;color:#64748b;font-size:.88rem}.focused-breadcrumbs a{color:#334155}.focused-hero{margin-bottom:34px}.focused-hero>span,.focused-card-head>span,.focused-result>span{color:#2563eb;font-size:.76rem;font-weight:500;letter-spacing:.11em;text-transform:uppercase}.focused-hero h1{margin:10px 0 14px;font-size:32px;font-weight:500;line-height:1}.focused-hero p{margin:0;color:#475569;font-size:1.05rem;line-height:1.7}.focused-workbench{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,.75fr);gap:24px;align-items:start}.focused-card,.focused-result{border:1px solid #dbe3ef;border-radius:18px;background:#fff;box-shadow:0 20px 54px rgba(15,23,42,.07)}.focused-card{padding:30px}.focused-card-head h2{margin:6px 0 24px;font-size:1.55rem;font-weight:500}.focused-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.focused-fields label>span:first-child{display:block;margin-bottom:7px;color:#334155;font-size:.84rem;font-weight:500}.focused-input{position:relative;display:block}.focused-input:before,.focused-input:after{position:absolute;top:50%;transform:translateY(-50%);color:#64748b;font-size:.82rem}.focused-input:before{content:attr(data-prefix);left:13px}.focused-input:after{content:attr(data-suffix);right:13px}.focused-input input{box-sizing:border-box;width:100%;height:48px;border:1px solid #cbd5e1;border-radius:10px;padding:0 38px 0 13px;background:#fbfdff;color:#0f172a;font:inherit}.focused-input[data-prefix]:not([data-prefix=""]) input{padding-left:34px}.focused-input input:focus{border-color:#2563eb;outline:3px solid rgba(37,99,235,.12)}.focused-result{position:sticky;top:24px;min-width:0;padding:30px;container-type:inline-size}.focused-result>strong{display:block;max-width:100%;margin:12px 0 22px;font-size:clamp(1.55rem,8cqi,3rem);font-weight:500;line-height:1.08;overflow-wrap:anywhere}.focused-result :global(.focused-result-row){display:flex;min-width:0;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid #e2e8f0;color:#64748b;font-size:15px}.focused-result :global(.focused-result-row span){min-width:0}.focused-result :global(.focused-result-row strong){min-width:0;max-width:55%;color:#0f172a;font-size:16px;font-weight:600;text-align:right;overflow-wrap:anywhere}.focused-result p{margin:20px 0 0;color:#64748b;font-size:.78rem;line-height:1.55}@media(max-width:1024px){.focused-workbench{grid-template-columns:1fr}.focused-result{position:static}}@media(max-width:600px){.focused-calculator-shell{width:min(calc(100% - 22px),1120px);padding-top:30px}.focused-card,.focused-result{padding:22px}.focused-fields{grid-template-columns:1fr}}
+</style>

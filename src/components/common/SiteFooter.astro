@@ -1,0 +1,54 @@
+---
+import { siteIdentity } from "../../data/site";
+---
+
+<footer class="site-footer-shell">
+  <div class="site-footer-frame">
+    <div class="site-footer-brand">
+      <a class="site-brandmark" href="/">
+        <img class="site-brandmark-logo" src={siteIdentity.logoPath} alt={siteIdentity.name} width="129" height="40" />
+      </a>
+      <p>Create free online invoices, download professional PDFs, and manage billing records with Owl Invoices.</p>
+    </div>
+
+    <nav class="site-footer-menu" aria-label="Footer menu">
+      <div class="site-footer-group">
+        <span class="site-footer-group-label">Menu</span>
+        <a href="/">Home</a>
+        <a href="/create-an-invoice-free#new">Create Free Invoice</a>
+        <a href="/invoice-generator">Invoice Generator</a>
+        <a href="/free-invoice-template">Free Invoice Templates</a>
+        <a href="/freelance-invoice-template">Freelance Invoice Template</a>
+        <a href="/consulting-invoice-template">Consulting Invoice Template</a>
+        <a href="/pricing">Pricing</a>
+      </div>
+
+      <div class="site-footer-group">
+        <span class="site-footer-group-label">Calculators</span>
+        <a href="/calculator">Calculator</a>
+        <a href="/vat-calculator">VAT Calculator</a>
+        <a href="/discount-calculator">Discount Calculator</a>
+        <a href="/paycheck-calculator">Paycheck Calculator</a>
+        <a href="/calculator/mileage-calculator">Mileage Calculator</a>
+      </div>
+
+      <div class="site-footer-group">
+        <span class="site-footer-group-label">Company</span>
+        <a href="/blog">Blog</a>
+        <a href="/about-us">About Us</a>
+        <a href="/help">Help</a>
+      </div>
+
+      <div class="site-footer-group">
+        <span class="site-footer-group-label">Legal</span>
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+      </div>
+    </nav>
+
+    <div class="site-footer-contact">
+      <strong>Contact support</strong>
+      <span><!--email_off-->{siteIdentity.supportEmail}<!--/email_off--></span>
+    </div>
+  </div>
+</footer>

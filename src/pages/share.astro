@@ -1,0 +1,255 @@
+---
+import MarketingLayout from "../layouts/MarketingLayout.astro";
+---
+
+<MarketingLayout
+  title="Shared calculator result | Owl Invoices"
+  description="View a temporary shared calculator result on Owl Invoices."
+  noindex={true}
+  robotsContent="noindex, nofollow, noarchive, nosnippet"
+>
+  <section class="calculator-share-shell" data-calculator-share-page>
+    <div class="calculator-share-hero">
+      <span>Temporary calculator share</span>
+      <h1 data-share-title>Shared calculator result</h1>
+      <p data-share-status>This public calculator snapshot is loading.</p>
+    </div>
+
+    <div class="calculator-share-card" data-share-content hidden>
+      <div class="calculator-share-result">
+        <span data-share-result-label>Result</span>
+        <strong data-share-result></strong>
+        <small data-share-result-note></small>
+      </div>
+
+      <div class="calculator-share-meta">
+        <span>Expires</span>
+        <strong data-share-expires>24 hours after sharing</strong>
+      </div>
+
+      <section>
+        <h2>Entered fields</h2>
+        <div class="calculator-share-list" data-share-fields></div>
+      </section>
+
+      <section data-share-rows-section hidden>
+        <h2>Result details</h2>
+        <div class="calculator-share-list" data-share-rows></div>
+      </section>
+
+      <a class="calculator-share-open" href="/calculator" data-share-source>Open calculator</a>
+    </div>
+  </section>
+</MarketingLayout>
+
+<style>
+  .calculator-share-shell {
+    width: min(calc(100% - 32px), 920px);
+    margin: 0 auto;
+    padding: 72px 0 96px;
+  }
+  .calculator-share-hero {
+    margin-bottom: 24px;
+  }
+  .calculator-share-hero span {
+    display: inline-flex;
+    margin-bottom: 12px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    background: #eef2ff;
+    color: #3156ff;
+    font-size: .78rem;
+    font-weight: 900;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  .calculator-share-hero h1 {
+    margin: 0 0 12px;
+    color: #0f172a;
+    font-size: clamp(2.2rem, 6vw, 4.5rem);
+    line-height: .98;
+    letter-spacing: -.055em;
+  }
+  .calculator-share-hero p {
+    max-width: 680px;
+    margin: 0;
+    color: #64748b;
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+  .calculator-share-card {
+    display: grid;
+    gap: 22px;
+    padding: clamp(20px, 4vw, 34px);
+    border: 1px solid #d4def3;
+    border-radius: 28px;
+    background: rgba(255, 255, 255, .92);
+    box-shadow: 0 22px 60px rgba(15, 23, 42, .08);
+  }
+  .calculator-share-result {
+    display: grid;
+    gap: 6px;
+    padding: 20px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #f8fbff 0%, #eef4ff 100%);
+    border: 1px solid #dbe7ff;
+  }
+  .calculator-share-result span,
+  .calculator-share-meta span {
+    color: #64748b;
+    font-size: .82rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+  }
+  .calculator-share-result strong {
+    color: #3156ff;
+    font-size: clamp(2rem, 7vw, 4rem);
+    letter-spacing: -.05em;
+    line-height: 1;
+  }
+  .calculator-share-result small {
+    color: #64748b;
+    font-weight: 700;
+  }
+  .calculator-share-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 16px;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    color: #0f172a;
+  }
+  .calculator-share-card h2 {
+    margin: 0 0 12px;
+    color: #0f172a;
+    font-size: 1.35rem;
+    letter-spacing: -.02em;
+  }
+  .calculator-share-list {
+    display: grid;
+    gap: 10px;
+  }
+  .calculator-share-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(160px, auto);
+    gap: 12px;
+    align-items: center;
+    padding: 14px 16px;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    background: #fff;
+  }
+  .calculator-share-row span {
+    color: #475569;
+    font-weight: 750;
+  }
+  .calculator-share-row strong {
+    color: #0f172a;
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+  .calculator-share-open {
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 0 18px;
+    border-radius: 14px;
+    background: #3156ff;
+    color: #fff;
+    font-weight: 900;
+    text-decoration: none;
+  }
+  @media (max-width: 640px) {
+    .calculator-share-row,
+    .calculator-share-meta {
+      grid-template-columns: 1fr;
+      align-items: flex-start;
+    }
+    .calculator-share-row strong {
+      text-align: left;
+    }
+  }
+</style>
+
+<script is:inline>
+  (() => {
+    const root = document.querySelector("[data-calculator-share-page]");
+    if (!root) return;
+
+    const tokenFromPath = () => {
+      const sluggedMatch = window.location.pathname.match(/^\/share\/(?:[a-z0-9-]+--)?([a-z0-9_-]{8,80})$/i);
+      if (sluggedMatch) return sluggedMatch[1];
+      const slashMatch = window.location.pathname.match(/^\/share\/([a-z0-9_-]{8,80})$/i);
+      if (slashMatch) return slashMatch[1];
+      const compactMatch = window.location.pathname.match(/^\/share([a-z0-9_-]{8,80})$/i);
+      return compactMatch?.[1] || "";
+    };
+    const token = new URLSearchParams(window.location.search).get("token") || tokenFromPath();
+    const status = root.querySelector("[data-share-status]");
+    const content = root.querySelector("[data-share-content]");
+    const title = root.querySelector("[data-share-title]");
+    const resultLabel = root.querySelector("[data-share-result-label]");
+    const result = root.querySelector("[data-share-result]");
+    const resultNote = root.querySelector("[data-share-result-note]");
+    const expires = root.querySelector("[data-share-expires]");
+    const fields = root.querySelector("[data-share-fields]");
+    const rows = root.querySelector("[data-share-rows]");
+    const rowsSection = root.querySelector("[data-share-rows-section]");
+    const source = root.querySelector("[data-share-source]");
+
+    const setText = (node, value) => {
+      if (node) node.textContent = String(value || "");
+    };
+    const renderList = (target, items) => {
+      if (!target) return;
+      target.innerHTML = "";
+      items.forEach((item) => {
+        const row = document.createElement("div");
+        row.className = "calculator-share-row";
+        const label = document.createElement("span");
+        label.textContent = item.label || "Field";
+        const value = document.createElement("strong");
+        value.textContent = item.value || "";
+        row.append(label, value);
+        target.append(row);
+      });
+    };
+    const formatExpiry = (value) => {
+      if (!value) return "24 hours after sharing";
+      const date = new Date(value);
+      return Number.isNaN(date.getTime()) ? value : date.toLocaleString();
+    };
+
+    if (!token) {
+      setText(status, "This share link is missing its token.");
+      return;
+    }
+
+    fetch(`/api/v1/calculator-shares/${encodeURIComponent(token)}`)
+      .then((response) => {
+        if (!response.ok) throw new Error("This calculator share was not found or has expired.");
+        return response.json();
+      })
+      .then((payload) => {
+        const calculator = payload.calculator || {};
+        setText(title, calculator.title || "Shared calculator result");
+        setText(status, "Anyone with this link can view this read-only calculator snapshot until it expires. Shared calculator links are temporary and blocked from search indexing.");
+        setText(resultLabel, calculator.resultLabel || "Result");
+        setText(result, calculator.result || "");
+        setText(resultNote, calculator.resultNote || "");
+        setText(expires, formatExpiry(payload.expiresAt));
+        renderList(fields, calculator.fields || []);
+        renderList(rows, calculator.rows || []);
+        if (rowsSection) rowsSection.hidden = !(calculator.rows || []).length;
+        if (source && calculator.sourceUrl) source.setAttribute("href", calculator.sourceUrl);
+        if (content) content.hidden = false;
+      })
+      .catch((error) => {
+        setText(status, error.message || "This calculator share is unavailable.");
+      });
+  })();
+</script>

@@ -1,0 +1,39 @@
+---
+import { templateCards } from "../../data/site";
+---
+
+<section class="template-showcase-shell">
+  <div class="section-heading-block">
+    <span>Templates</span>
+    <h2>Pick a layout, then make it yours.</h2>
+    <p>
+      Choose from our curated collection of professional invoice templates. 
+      Designed for clarity and built to help you get paid faster.
+    </p>
+  </div>
+
+  <div class="template-showcase-grid">
+    {templateCards.map((template) => (
+      <article class="template-showcase-card">
+        <div class="template-showcase-preview">
+          <div class="template-showcase-accent" style={`background:${template.accent};`}></div>
+          <div class="template-showcase-lines">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <div class="template-showcase-mini-table">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+        <div class="template-showcase-copy">
+          <h3>{template.name}</h3>
+          <p>{template.note}</p>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>

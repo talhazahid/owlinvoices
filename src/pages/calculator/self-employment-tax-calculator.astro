@@ -1,0 +1,4 @@
+---
+import Page from "../../components/calculator/FocusedCalculatorPage.astro";
+---
+<Page title="Self-Employment Tax Calculator" description="Estimate self-employment tax from business revenue, deductible expenses, and an editable effective rate." operation="self-employment-tax" fields={[{id:"revenue",label:"Business revenue",value:80000,prefix:"$"},{id:"expenses",label:"Deductible expenses",value:15000,prefix:"$"},{id:"rate",label:"Effective tax rate",value:15.3,suffix:"%"}]} note="Tax bases, thresholds, and deductions vary. Confirm the current rules for your country." />

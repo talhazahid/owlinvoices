@@ -1,0 +1,27 @@
+---
+import PricingCard from "../common/PricingCard.astro";
+import { pricingPlans } from "../../data/site";
+---
+
+<section class="pricing-section-shell" id="pricing">
+  <div class="section-heading-block">
+    <span>Pricing</span>
+    <h2>Scale from simple to professional.</h2>
+    <p>
+      Get started for free with zero limitations on invoice generation. 
+      Upgrade to Pro to unlock hosted links and integrated payments.
+    </p>
+  </div>
+
+  <div class="pricing-section-grid">
+    {pricingPlans.map((plan) => (
+      <PricingCard
+        name={plan.name}
+        price={plan.price}
+        note={plan.note}
+        featured={plan.featured}
+        items={plan.items}
+      />
+    ))}
+  </div>
+</section>

@@ -1,0 +1,20 @@
+---
+interface Props {
+  headline: string;
+  body: string;
+}
+
+const { headline, body } = Astro.props as Props;
+---
+
+<section class="seo-landing-shell">
+  <div class="seo-landing-copy">
+    <span>Free invoice workflow</span>
+    <h1>{headline}</h1>
+    <p>{body}</p>
+    <div class="hero-section-actions">
+      <a class="ui-button ui-button-primary" href="/create-an-invoice-free#new">Open Generator</a>
+      <a class="ui-button ui-button-secondary" href="/">Back to Home</a>
+    </div>
+  </div>
+</section>

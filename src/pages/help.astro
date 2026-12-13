@@ -1,0 +1,166 @@
+---
+import MarketingLayout from "../layouts/MarketingLayout.astro";
+import Button from "../components/common/Button.astro";
+---
+
+<MarketingLayout 
+  title="Help Center | How to Use the Free Invoice Generator | Owl Invoices"
+  description="Learn how to create, customize, save, share, and download invoices with Owl Invoices, including guidance for templates, taxes, payment terms, and accounts."
+  <section class="help-hero-shell">
+    <div class="help-hero-container">
+      <h1>How Can We Help You?</h1>
+      <p>Everything you need to know about using Owl Invoices, the best free invoice generator.</p>
+    </div>
+  </section>
+
+  <section class="help-content-shell">
+    <div class="help-grid">
+      <div class="help-article">
+        <h2>Getting Started</h2>
+        <p>
+          Owl Invoices is a focused <strong>invoice maker</strong> designed to be fast. Open the generator, enter your business and client details, and export your invoice in minutes. You can use the generator without sign-in, and add Google sign-in when you want account-linked records.
+        </p>
+        <ul>
+          <li><strong>Step 1:</strong> Enter your business name and details.</li>
+          <li><strong>Step 2:</strong> Add your client's information.</li>
+          <li><strong>Step 3:</strong> List the items or services you are billing for.</li>
+          <li><strong>Step 4:</strong> Add notes, terms, tax, discounts, or shipping if needed.</li>
+          <li><strong>Step 5:</strong> Click Download PDF.</li>
+        </ul>
+        <Button href="/create-an-invoice-free#new" variant="primary">Create Invoice Free</Button>
+      </div>
+
+      <div class="help-article">
+        <h2>Layout & Customization</h2>
+        <p>
+          The current invoice editor focuses on one clean workflow with inline editing. You can still customize important parts of the invoice:
+        </p>
+        <ul>
+          <li>Upload your logo.</li>
+          <li>Change theme color accents.</li>
+          <li>Edit section headings and invoice number directly.</li>
+          <li>Add/remove line items and custom columns.</li>
+        </ul>
+        <p>This keeps the UI simple while still giving enough control for professional invoices.</p>
+      </div>
+
+      <div class="help-article">
+        <h2>Payment Details in Terms</h2>
+        <p>
+          You can save payment methods in <strong>Settings</strong> (IBAN, PayPal, Wise, Payoneer), then click <strong>Add Payment details</strong> in the invoice Terms block to insert them under Payment Methods.
+        </p>
+        <p>Tax, discount, VAT, and shipping calculations are handled automatically in totals.</p>
+      </div>
+
+      <div class="help-article">
+        <h2>Saving, Sharing, and Records</h2>
+        <p>
+          If you are signed in, invoices and customer-related records are scoped to your account context. In local mode, draft data is stored in your browser.
+        </p>
+        <p>
+          You can also generate hosted invoice links from saved records and export professional PDF copies directly from the editor.
+        </p>
+        <Button href="/dashboard#new" variant="secondary">Go to Dashboard</Button>
+      </div>
+    </div>
+  </section>
+
+  <section class="help-cta-shell">
+    <div class="help-cta-card">
+      <h2>Ready to start?</h2>
+      <p>Join thousands of users who <strong>make an invoice online free</strong> every day with Owl Invoices.</p>
+      <div class="help-cta-actions">
+        <Button href="/create-an-invoice-free#new" variant="primary">Start Invoicing Now</Button>
+        <button class="site-google-signin" type="button" data-google-signin>
+          <img src="/icons/google.svg" alt="Google" width="18" height="18" aria-hidden="true" />
+          <span>Continue with Google</span>
+        </button>
+      </div>
+    </div>
+  </section>
+</MarketingLayout>
+
+<style>
+  .help-hero-shell {
+    padding: 80px 20px;
+    background: var(--bg-surface-alt);
+    text-align: center;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .help-hero-container h1 {
+    font-size: 3rem;
+    margin-bottom: 16px;
+    color: var(--text-main);
+  }
+  .help-hero-container p {
+    font-size: 1.25rem;
+    color: var(--text-muted);
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .help-content-shell {
+    padding: 60px 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  .help-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+  .help-article h2 {
+    font-size: 1.5rem;
+    margin-bottom: 16px;
+    color: var(--text-main);
+  }
+  .help-article p {
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+  .help-article ul {
+    margin-bottom: 24px;
+    padding-left: 20px;
+  }
+  .help-article li {
+    margin-bottom: 8px;
+    color: var(--text-muted);
+  }
+
+  .help-cta-shell {
+    padding: 80px 20px;
+    background: var(--bg-surface);
+  }
+  .help-cta-card {
+    background: var(--bg-surface-alt);
+    padding: 60px;
+    border-radius: 24px;
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+    border: 1px solid var(--border-subtle);
+  }
+  .help-cta-card h2 {
+    font-size: 2rem;
+    margin-bottom: 16px;
+  }
+  .help-cta-card p {
+    margin-bottom: 32px;
+    color: var(--text-muted);
+  }
+  .help-cta-actions {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+  }
+
+  @media (max-width: 768px) {
+    .help-grid {
+      grid-template-columns: 1fr;
+    }
+    .help-hero-container h1 {
+      font-size: 2.25rem;
+    }
+  }
+</style>

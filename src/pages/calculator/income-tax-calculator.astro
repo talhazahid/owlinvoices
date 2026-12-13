@@ -1,0 +1,4 @@
+---
+import Page from "../../components/calculator/FocusedCalculatorPage.astro";
+---
+<Page title="Income Tax Calculator" description="Estimate taxable income, federal and local tax, total effective tax, and the amount due or refunded using editable assumptions." operation="income-tax" fields={[{id:"income",label:"Annual taxable income",value:80000,prefix:"$"},{id:"deductions",label:"Deductions",value:5000,prefix:"$"},{id:"federal_rate",label:"Effective federal tax rate",value:18,suffix:"%",max:100},{id:"local_rate",label:"State / local tax rate",value:4,suffix:"%",max:100},{id:"paid",label:"Tax already paid",value:12000,prefix:"$"}]} note="Use effective rates from a recent return or official estimator. This is a planning estimate, not a tax filing calculation." />

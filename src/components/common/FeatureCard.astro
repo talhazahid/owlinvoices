@@ -1,0 +1,14 @@
+---
+interface Props {
+  title: string;
+  body: string;
+}
+
+const { title, body } = Astro.props as Props;
+---
+
+<article class="feature-card-panel">
+  <span class="feature-card-dot"></span>
+  <h3>{title}</h3>
+  <p>{body}</p>
+</article>

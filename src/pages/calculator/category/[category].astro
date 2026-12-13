@@ -1,0 +1,207 @@
+---
+import MarketingLayout from "../../../layouts/MarketingLayout.astro";
+import {
+  focusedCalculatorCategories,
+  focusedCalculatorRoutes
+} from "../../../data/calculatorRoutePolicy";
+
+export function getStaticPaths() {
+  return focusedCalculatorCategories.map((category) => ({
+    params: { category: category.slug },
+    props: { category }
+  }));
+}
+
+const { category } = Astro.props;
+const categoryItems = focusedCalculatorRoutes.filter((item) => item.category === category.slug);
+const groups = [{ heading: category.label, items: categoryItems }];
+const pageTitle = `${category.label} | Owl Invoices`;
+const pageDescription = category.description;
+---
+
+<MarketingLayout title={pageTitle} description={pageDescription}>
+  <main class="calculator-category-page">
+    <nav class="calculator-breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="/calculator">Calculators</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{category.label}</span>
+    </nav>
+
+    <header class="calculator-category-header">
+      <span>{categoryItems.length} calculators</span>
+      <h1>{category.label}</h1>
+      <p>{category.description}</p>
+    </header>
+
+    <section class="calculator-group-list" aria-label={`${category.label} calculator groups`}>
+      {groups.map((group) => (
+        <article class="calculator-group-section">
+          <h2>{group.heading}</h2>
+          <div class="calculator-link-columns">
+            {group.items.map((item) => (
+              <a href={item.path}>
+                <strong>{item.name}</strong>
+                <span>{item.description}</span>
+              </a>
+            ))}
+          </div>
+        </article>
+      ))}
+    </section>
+  </main>
+</MarketingLayout>
+
+<style>
+  .calculator-category-page {
+    width: min(calc(100% - 32px), var(--container-width));
+    margin: 0 auto;
+    padding: 48px 0 90px;
+  }
+
+  .calculator-breadcrumbs {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 22px;
+    color: #64748b;
+    font-size: .9rem;
+    font-weight: 800;
+  }
+
+  .calculator-breadcrumbs a {
+    color: #475569;
+  }
+
+  .calculator-breadcrumbs a:hover {
+    color: #2563eb;
+  }
+
+  .calculator-breadcrumbs span[aria-hidden="true"] {
+    color: #cbd5e1;
+    font-weight: 400;
+  }
+
+  .calculator-breadcrumbs [aria-current="page"] {
+    color: #0f172a;
+  }
+
+  .calculator-category-header {
+    max-width: 920px;
+    margin-bottom: 48px;
+  }
+
+  .calculator-category-header span {
+    display: inline-flex;
+    margin-bottom: 10px;
+    color: #64748b;
+    font-size: .92rem;
+    font-weight: 800;
+  }
+
+  .calculator-category-header h1 {
+    margin: 0 0 18px;
+    color: #0f172a;
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+    line-height: 1.02;
+    letter-spacing: 0;
+  }
+
+  .calculator-category-header p {
+    margin: 0;
+    color: #334155;
+    font-size: 1.04rem;
+    line-height: 1.75;
+  }
+
+  .calculator-category-header p + p {
+    margin-top: 14px;
+    color: #475569;
+  }
+
+  .calculator-group-list {
+    display: grid;
+    gap: 44px;
+  }
+
+  .calculator-group-section {
+    display: grid;
+    gap: 20px;
+  }
+
+  .calculator-group-section h2 {
+    margin: 0;
+    color: #0f172a;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    line-height: 1.18;
+    letter-spacing: 0;
+  }
+
+  .calculator-group-guide {
+    max-width: 980px;
+    margin: -8px 0 2px;
+    color: #475569;
+    font-size: .98rem;
+    line-height: 1.7;
+  }
+
+  .calculator-link-columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 42px;
+  }
+
+  .calculator-link-columns a {
+    display: grid;
+    gap: 5px;
+    padding: 2px 0 2px 20px;
+    color: #1d4ed8;
+    position: relative;
+  }
+
+  .calculator-link-columns a::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: .72em;
+    width: 5px;
+    height: 5px;
+    border-radius: 999px;
+    background: #0f172a;
+  }
+
+  .calculator-link-columns a:hover strong,
+  .calculator-link-columns a:focus-visible strong {
+    text-decoration: underline;
+  }
+
+  .calculator-link-columns strong {
+    font-size: .98rem;
+    line-height: 1.4;
+    font-weight: 500;
+  }
+
+  .calculator-link-columns span {
+    color: #64748b;
+    font-size: .88rem;
+    line-height: 1.5;
+  }
+
+  @media (max-width: 760px) {
+    .calculator-category-page {
+      width: min(calc(100% - 24px), var(--container-width));
+      padding-top: 32px;
+    }
+
+    .calculator-link-columns {
+      grid-template-columns: 1fr;
+      gap: 13px;
+    }
+
+    .calculator-category-header {
+      margin-bottom: 36px;
+    }
+  }
+</style>

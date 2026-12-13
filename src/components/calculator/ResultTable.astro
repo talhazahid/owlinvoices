@@ -1,0 +1,85 @@
+---
+interface Props {
+  rows: Array<{ label: string; value: unknown; highlight?: boolean; relevant?: boolean }>;
+  className?: string;
+  hidden?: boolean;
+}
+
+const { rows, className = "", hidden = false } = Astro.props as Props;
+const visibleRows = rows.filter((row) => {
+  const label = String(row?.label ?? "").trim();
+  const value = row?.value;
+  if (!label || label.toLowerCase() === "calculated" || row?.relevant === false) return false;
+  return value !== undefined && value !== null && String(value).trim() !== "";
+});
+---
+
+<div class={`generic-result-table ${className}`.trim()} data-result-table hidden={hidden || visibleRows.length === 0}>
+  {visibleRows.map((row) => (
+    <div class:list={["generic-result-row", { "is-highlight": row.highlight }]} data-row={row.label}>
+      <span class="generic-result-row-label">{row.label}</span>
+      <strong class="generic-result-row-value">{row.value}</strong>
+    </div>
+  ))}
+</div>
+
+<style>
+  .generic-result-table {
+    background: #fff;
+    border: 1px solid var(--line-soft);
+    border-radius: 16px;
+    margin-top: 16px;
+    overflow: hidden;
+    width: 100%;
+  }
+
+  .generic-result-table[hidden],
+  .generic-result-table:empty {
+    display: none;
+  }
+
+  .generic-result-row {
+    align-items: start;
+    border-bottom: 1px solid var(--line-soft);
+    color: var(--text-secondary);
+    display: grid;
+    font-size: .92rem;
+    gap: 20px;
+    grid-template-columns: minmax(0, 1fr) minmax(96px, auto);
+    min-height: 52px;
+    padding: 14px 16px;
+  }
+
+  .generic-result-row:last-child {
+    border-bottom: 0;
+  }
+
+  .generic-result-row-label {
+    line-height: 1.4;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .generic-result-row-value {
+    color: var(--text-primary);
+    font-size: .94rem;
+    font-weight: 700;
+    line-height: 1.4;
+    max-width: 240px;
+    overflow-wrap: anywhere;
+    text-align: right;
+  }
+
+  .generic-result-row.is-highlight {
+    background: #f4f6fb;
+    color: var(--text-primary);
+  }
+
+  @media (max-width: 520px) {
+    .generic-result-row {
+      gap: 12px;
+      grid-template-columns: minmax(0, 1fr) minmax(84px, auto);
+      padding-inline: 12px;
+    }
+  }
+</style>

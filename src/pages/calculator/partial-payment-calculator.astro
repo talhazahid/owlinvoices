@@ -1,0 +1,4 @@
+---
+import Page from "../../components/calculator/FocusedCalculatorPage.astro";
+---
+<Page title="Partial Payment Calculator" description="Subtract payments received from an invoice total, calculate the balance still due, and review the percentage already paid by the customer." operation="partial-payment" fields={[{id:"total",label:"Invoice total",value:5000,prefix:"$"},{id:"paid",label:"Payments received",value:2000,prefix:"$"}]} note="Record each payment date and reference alongside the invoice." />

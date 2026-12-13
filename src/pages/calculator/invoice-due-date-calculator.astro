@@ -1,0 +1,4 @@
+---
+import Page from "../../components/calculator/FocusedCalculatorPage.astro";
+---
+<Page title="Invoice Due Date Calculator" description="Calculate an invoice due date from the issue date and Net 7, 14, 30, 45, 60, or custom payment terms for clearer billing schedules." operation="invoice-due-date" fields={[{id:"invoice_date",label:"Invoice date",type:"date",value:"2026-07-26"},{id:"terms",label:"Payment terms",value:30,suffix:"days"}]} note="Use the payment terms agreed with your customer." />

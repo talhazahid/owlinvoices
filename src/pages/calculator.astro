@@ -1,0 +1,524 @@
+---
+import MarketingLayout from "../layouts/MarketingLayout.astro";
+import {
+  focusedCalculatorCategories,
+  focusedCalculatorRoutes
+} from "../data/calculatorRoutePolicy";
+
+const pageTitle = "Invoice & Business Calculators for Freelancers | Owl Invoices";
+const pageDescription = "Use 26 focused invoice, tax, pricing, salary, and business calculators for freelance work and small-business billing.";
+
+const iconPaths: Record<string, string[]> = {
+  finance: ["M12 2v20", "M17 5H9.5a3.5 3.5 0 0 0 0 7H14a3.5 3.5 0 0 1 0 7H5"],
+  food: ["M4 12h16", "M6 12c0 4.4 2.7 8 6 8s6-3.6 6-8", "M7 6c1.4 0 2.5 1.1 2.5 2.5V12", "M14.5 6v6"],
+  health: ["M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8Z"],
+  biology: ["M12 3c4.4 0 8 2.7 8 6 0 2.6-1.8 4.8-4.4 5.7V21l-3.6-2-3.6 2v-6.3C5.8 13.8 4 11.6 4 9c0-3.3 3.6-6 8-6Z", "M12 6c-1.6 0-3 1.1-3 2.5S10.4 11 12 11s3-1.1 3-2.5S13.6 6 12 6Z"],
+  chemistry: ["M10 2v7.5L4.5 19a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9.5V2", "M8 2h8", "M7 16h10"],
+  ecology: ["M12 3C7.6 3 4 6.4 4 10.8c0 5.2 4.1 9.2 8 10.2 3.9-1 8-5 8-10.2C20 6.4 16.4 3 12 3Z", "M12 7c-2.3 0-4 1.8-4 4 0 2.9 2.1 5.1 4 6 1.9-.9 4-3.1 4-6 0-2.2-1.7-4-4-4Z"],
+  math: ["M4 7h10", "M9 2v10", "M17 15h6", "M17 19h6", "M4 18l6-6", "M10 18l-6-6"],
+  construction: ["M14 7 21 14", "M3 21l8.5-8.5", "M12 3l9 9-3 3-9-9Z", "M6 18l3 3"],
+  conversion: ["M7 7h11l-3-3", "M18 7l-3 3", "M17 17H6l3 3", "M6 17l3-3"],
+  physics: ["M12 2 6 10h4l-2 12 8-10h-4l2-10Z"],
+  sports: ["M6 20c0-2.2 2.2-4 5-4h2c2.8 0 5 1.8 5 4", "M12 4a3 3 0 1 1 0 6 3 3 0 0 1 0-6Z", "M8 13l2-2 2 2 4-1"],
+  statistics: ["M4 20V10", "M10 20V4", "M16 20v-7", "M22 20V8"],
+  "everyday-life": ["M8 2v4", "M16 2v4", "M3 10h18", "M5 5h14a2 2 0 0 1 2 2v15H3V7a2 2 0 0 1 2-2Z"],
+  other: ["M12 5v.01", "M12 12v.01", "M12 19v.01"]
+};
+
+const categoryCards = focusedCalculatorCategories.map((category) => ({
+  ...category,
+  count: focusedCalculatorRoutes.filter((item) => item.category === category.slug).length,
+  href: `/calculator/category/${category.slug}`
+}));
+
+const featuredCalculatorItems = focusedCalculatorRoutes.slice(0, 8);
+---
+
+<MarketingLayout title={pageTitle} description={pageDescription}>
+  <main class="calculator-home-shell">
+    <section class="calculator-directory-hero" aria-labelledby="calculator-directory-title">
+      <div class="calculator-directory-top">
+        <div class="calculator-title-block">
+          <span>Your numbers in</span>
+          <h1 id="calculator-directory-title"><strong>{focusedCalculatorRoutes.length}</strong> focused calculators</h1>
+        </div>
+
+        <form class="calculator-search" role="search" action="/calculator">
+          <label class="sr-only" for="calculator-search-input">Search calculator</label>
+          <input id="calculator-search-input" type="search" placeholder="Search calculator..." autocomplete="off" data-calculator-search />
+          <button type="submit" aria-label="Search calculator">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.3-4.3M10.8 18a7.2 7.2 0 1 1 0-14.4 7.2 7.2 0 0 1 0 14.4Z" /></svg>
+          </button>
+          <div class="calculator-search-results" data-search-results hidden>
+            {focusedCalculatorRoutes.map((item) => (
+              <a href={item.path} data-search-result data-search-text={`${item.name} ${item.category} ${item.description}`}>
+                <strong>{item.name}</strong>
+                <span>{item.category}</span>
+              </a>
+            ))}
+          </div>
+        </form>
+      </div>
+
+      <div class="calculator-category-panel">
+        <div class="calculator-category-grid" aria-label="Calculator categories">
+          {categoryCards.map((category) => (
+            <a class="calculator-category-tile" href={category.href} data-category-card data-search-text={`${category.label} ${category.description}`}>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                {iconPaths.finance.map((path) => <path d={path} />)}
+              </svg>
+              <strong>{category.label}</strong>
+              <span>{category.count} calculators</span>
+            </a>
+          ))}
+        </div>
+
+        <section class="signin-push-section calculator-signin-section" aria-label="Account sign in prompt">
+          <div class="calculator-account-cta signin-push-container">
+            <div class="signin-push-content">
+              <p><strong>Unlock full features:</strong> Sign in with Google to manage invoices, track customers, and access your billing history from a professional dashboard.</p>
+            </div>
+            <div class="signin-push-action">
+              <a class="site-google-signin" href="/create-an-invoice-free#new">
+                <img src="/icons/google.svg" alt="Google" width="18" height="18" aria-hidden="true" />
+                <span>Continue with Google</span>
+              </a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="calculator-featured-section" aria-labelledby="featured-calculators-heading">
+      <div class="section-heading-block is-centered">
+        <h2 id="featured-calculators-heading">Most popular calculators</h2>
+      </div>
+      <div class="featured-calculator-grid">
+        {featuredCalculatorItems.map((item) => (
+          <a href={item.path} data-search-text={`${item.name} ${item.description}`}>
+            <div class="featured-calculator-card-head">
+              <strong>{item.name}</strong>
+              <span aria-hidden="true">-></span>
+            </div>
+            <p>{item.description}</p>
+            <small>{item.category}</small>
+          </a>
+        ))}
+      </div>
+    </section>
+  </main>
+</MarketingLayout>
+
+<style>
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .calculator-home-shell {
+    width: min(calc(100% - 32px), var(--container-width));
+    margin: 0 auto;
+    padding: 44px 0 90px;
+  }
+
+  .calculator-directory-hero {
+    display: grid;
+    gap: 24px;
+  }
+
+  .calculator-directory-top {
+    display: grid;
+    grid-template-columns: minmax(220px, 300px) minmax(0, 1fr);
+    gap: 56px;
+    align-items: end;
+    min-height: 136px;
+    padding: 10px 0 28px;
+  }
+
+  .calculator-title-block span {
+    display: block;
+    color: #0f172a;
+    font-weight: 800;
+    line-height: 1.1;
+  }
+
+  .calculator-title-block h1 {
+    margin: 4px 0 0;
+    max-width: 300px;
+    color: #0f172a;
+    font-size: clamp(2.35rem, 5vw, 3.9rem);
+    font-weight: 800;
+    line-height: .98;
+    letter-spacing: 0;
+  }
+
+  .calculator-title-block h1 strong {
+    display: inline;
+    color: #2563eb;
+    font-weight: 800;
+  }
+
+  .calculator-search {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 54px;
+    min-height: 56px;
+    border: 1px solid #cbd7f0;
+    border-radius: 999px;
+    background: #fff;
+    box-shadow: 0 16px 38px rgba(37, 99, 235, .12);
+  }
+
+  .calculator-search input {
+    min-width: 0;
+    border: 0;
+    border-radius: 999px 0 0 999px;
+    padding: 0 24px;
+    color: #0f172a;
+    background: transparent;
+    outline: 0;
+  }
+
+  .calculator-search button {
+    display: grid;
+    place-items: center;
+    width: 54px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: #2563eb;
+  }
+
+  .calculator-search svg,
+  .calculator-category-tile svg,
+  .account-cta-icon svg {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .calculator-search-results {
+    position: absolute;
+    z-index: 4;
+    top: calc(100% + 10px);
+    left: 18px;
+    right: 18px;
+    max-height: 340px;
+    overflow: auto;
+    padding: 8px;
+    border: 1px solid #dbe4ef;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 24px 70px rgba(15, 23, 42, .16);
+  }
+
+  .calculator-search-results a {
+    display: grid;
+    gap: 3px;
+    padding: 12px 14px;
+    border-radius: 12px;
+  }
+
+  .calculator-search-results a:hover,
+  .calculator-search-results a:focus-visible {
+    background: #f5f8ff;
+    outline: none;
+  }
+
+  .calculator-search-results strong {
+    color: #0f172a;
+    font-size: .95rem;
+  }
+
+  .calculator-search-results span {
+    color: #64748b;
+    font-size: .82rem;
+  }
+
+  .calculator-category-panel {
+    display: grid;
+    gap: 22px;
+    padding: 28px;
+    border-radius: 10px;
+    background: #fff;
+  }
+
+  .calculator-category-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .calculator-category-tile {
+    display: grid;
+    place-items: center;
+    gap: 11px;
+    min-height: 150px;
+    padding: 20px 16px;
+    border: 1px solid #b9c7dd;
+    border-radius: 8px;
+    background: #fbfcff;
+    color: #2563eb;
+    text-align: center;
+    transition: border-color .18s ease, background .18s ease, transform .18s ease;
+  }
+
+  .calculator-category-tile:hover,
+  .calculator-category-tile:focus-visible {
+    border-color: #2563eb;
+    background: #f5f8ff;
+    transform: translateY(-2px);
+    outline: none;
+  }
+
+  .calculator-category-tile strong {
+    color: #0f172a;
+    font-size: 1rem;
+    line-height: 1.25;
+  }
+
+  .calculator-category-tile span {
+    color: #64748b;
+    font-size: .82rem;
+  }
+
+  .calculator-account-cta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 10px 18px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #4f46e5 0%, #4338ca 100%);
+    box-shadow: 0 10px 24px rgba(67, 56, 202, 0.25);
+  }
+
+  .signin-push-content p {
+    margin: 0;
+    font-size: 0.94rem;
+    color: #fff;
+    line-height: 1.25;
+  }
+
+  .signin-push-content strong {
+    color: #fff;
+  }
+
+  .signin-push-action {
+    flex-shrink: 0;
+  }
+
+  .site-google-signin {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 18px;
+    height: 42px;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 12px;
+    background: #fff;
+    color: #0f172a;
+    font-size: 0.94rem;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: background .2s ease, box-shadow .2s ease, transform .2s ease;
+  }
+
+  .site-google-signin:hover,
+  .site-google-signin:focus-visible {
+    background: #eef2ff;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+    transform: translateY(-1px);
+    outline: none;
+  }
+
+  .site-google-signin img {
+    width: 20px;
+    height: 20px;
+  }
+
+  .calculator-featured-section {
+    padding-top: 56px;
+  }
+
+  .section-heading-block.is-centered {
+    max-width: 760px;
+    margin: 0 auto 28px;
+    text-align: center;
+  }
+
+  .section-heading-block h2 {
+    margin: 0;
+    font-size: clamp(1.6rem, 3vw, 2.1rem);
+    line-height: 1.15;
+  }
+
+  .section-heading-block p {
+    margin: 0 auto;
+    color: var(--text-secondary);
+    line-height: 1.7;
+  }
+
+  .featured-calculator-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+  .featured-calculator-grid a {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: 18px;
+    min-height: 202px;
+    padding: 22px 24px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    background: #fff;
+    color: inherit;
+    text-decoration: none;
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
+  }
+
+  .featured-calculator-grid a:hover,
+  .featured-calculator-grid a:focus-visible {
+    border-color: #2563eb;
+    box-shadow: 0 14px 30px rgba(15, 23, 42, 0.08);
+    transform: translateY(-1px);
+    outline: none;
+  }
+
+  .featured-calculator-card-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 14px;
+    align-items: start;
+  }
+
+  .featured-calculator-grid strong {
+    color: #0f172a;
+    font-size: 1.02rem;
+    line-height: 1.45;
+  }
+
+  .featured-calculator-card-head span {
+    color: #334155;
+    font-size: 1.25rem;
+    line-height: 1.1;
+  }
+
+  .featured-calculator-grid p {
+    margin: 0;
+    color: #334155;
+    font-size: .92rem;
+    line-height: 1.55;
+  }
+
+  .featured-calculator-grid small {
+    color: #64748b;
+    font-size: .86rem;
+    font-weight: 500;
+  }
+
+  @media (max-width: 1020px) {
+    .calculator-directory-top {
+      grid-template-columns: 1fr;
+    }
+
+    .calculator-category-grid,
+    .featured-calculator-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .calculator-directory-top {
+      gap: 22px;
+    }
+
+    .calculator-account-cta {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .signin-push-action,
+    .site-google-signin {
+      width: 100%;
+    }
+
+    .site-google-signin {
+      justify-content: center;
+    }
+  }
+
+  @media (max-width: 680px) {
+    .calculator-home-shell {
+      width: min(calc(100% - 24px), var(--container-width));
+      padding-top: 28px;
+    }
+
+    .calculator-directory-top {
+      gap: 18px;
+    }
+
+    .calculator-category-panel {
+      padding: 18px;
+    }
+
+    .calculator-category-grid,
+    .featured-calculator-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .calculator-category-tile {
+      min-height: 126px;
+    }
+  }
+</style>
+
+<script is:inline>
+  (() => {
+    const input = document.querySelector("[data-calculator-search]");
+    const results = document.querySelector("[data-search-results]");
+    const resultLinks = Array.from(document.querySelectorAll("[data-search-result]"));
+    const categoryCards = Array.from(document.querySelectorAll("[data-category-card]"));
+    if (!(input instanceof HTMLInputElement) || !(results instanceof HTMLElement)) return;
+
+    const normalize = (value) => String(value || "").toLowerCase().trim();
+    const filter = () => {
+      const query = normalize(input.value);
+      const matches = query
+        ? resultLinks.filter((link) => normalize(link.getAttribute("data-search-text")).includes(query)).slice(0, 8)
+        : [];
+
+      resultLinks.forEach((link) => {
+        link.hidden = !matches.includes(link);
+      });
+      categoryCards.forEach((card) => {
+        const text = normalize(card.getAttribute("data-search-text"));
+        card.toggleAttribute("hidden", Boolean(query) && !text.includes(query));
+      });
+      results.hidden = !query || matches.length === 0;
+    };
+
+    input.addEventListener("input", filter);
+    input.closest("form")?.addEventListener("submit", (event) => {
+      const firstVisible = resultLinks.find((link) => !link.hidden);
+      if (firstVisible) {
+        event.preventDefault();
+        window.location.href = firstVisible.getAttribute("href") || "/calculator";
+      }
+    });
+    document.addEventListener("click", (event) => {
+      if (!input.closest(".calculator-search")?.contains(event.target)) results.hidden = true;
+    });
+  })();
+</script>

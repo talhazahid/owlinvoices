@@ -1,0 +1,4 @@
+---
+import Page from "../../components/calculator/FocusedCalculatorPage.astro";
+---
+<Page title="Freelance Project Rate Calculator" description="Build a freelance project quote from delivery hours, hourly rate, revisions, expenses, and contingency before sending a proposal." operation="project-rate" fields={[{id:"hours",label:"Delivery hours",value:60,suffix:"hours"},{id:"rate",label:"Hourly rate",value:85,prefix:"$"},{id:"revisions",label:"Revision hours",value:8,suffix:"hours"},{id:"expenses",label:"Project expenses",value:350,prefix:"$"},{id:"contingency",label:"Contingency",value:10,suffix:"%"}]} note="Define scope and revision limits in writing before work begins." />

@@ -1,0 +1,36 @@
+---
+import MarketingLayout from "../layouts/MarketingLayout.astro";
+import HeroSection from "../components/landing/HeroSection.astro";
+import IntroVideo from "../components/landing/IntroVideo.astro";
+import FeaturesSection from "../components/landing/FeaturesSection.astro";
+import HomeSeoSummary from "../components/landing/HomeSeoSummary.astro";
+---
+
+<MarketingLayout
+  title="Free Invoice Generator | How to Create an Invoice | Owl Invoices"
+  description="Create and send professional invoices online with Owl Invoices. Customize invoice templates, add your logo, and download polished PDF invoices in minutes."
+>
+  <script is:inline>
+    (() => {
+      const sluggedMatch = window.location.pathname.match(/^\/share\/(?:[a-z0-9-]+--)?([a-z0-9_-]{8,80})$/i);
+      const slashMatch = window.location.pathname.match(/^\/share\/([a-z0-9_-]{8,80})$/i);
+      const compactMatch = window.location.pathname.match(/^\/share([a-z0-9_-]{8,80})$/i);
+      const token = sluggedMatch?.[1] || slashMatch?.[1] || compactMatch?.[1] || "";
+      if (token) window.location.replace(`/share?token=${encodeURIComponent(token)}`);
+    })();
+  </script>
+  <HeroSection />
+  <IntroVideo />
+  <FeaturesSection />
+  <HomeSeoSummary />
+</MarketingLayout>
+
+<style>
+  :global(main > .hero-section-shell) {
+    padding-bottom: 0;
+  }
+
+  :global(main > .home-intro-video ~ .feature-section-shell) {
+    padding-top: 0;
+  }
+</style>

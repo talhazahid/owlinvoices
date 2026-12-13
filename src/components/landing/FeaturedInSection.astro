@@ -1,0 +1,118 @@
+---
+const badges = [
+  {
+    href: "https://aitoolzs.com/ai/owlinvoices",
+    src: "https://aitoolzs.com/assets/images/badge.png",
+    alt: "AI Toolz",
+    width: "200",
+    height: "54"
+  },
+  {
+    href: "https://acidtools.com/ai/owlinvoices",
+    src: "https://acidtools.com/assets/images/badge.png",
+    alt: "Acid Tools",
+    width: "200",
+    height: "54"
+  },
+  {
+    href: "https://saasstate.com/products/owlinvoices",
+    src: "https://saasstate.com/assets/images/badge.png",
+    alt: "SaaS State",
+    width: "200",
+    height: "54"
+  },
+  {
+    href: "https://latestaiupdates.com/ai/owlinvoices",
+    src: "https://latestaiupdates.com/assets/images/badge.png",
+    alt: "Latest AI Updates",
+    width: "200",
+    height: "54"
+  },
+  {
+    href: "https://thatappshow.com/product/owlinvoices",
+    src: "https://thatappshow.com/assets/images/badge.png",
+    alt: "That App Show",
+    width: "200",
+    height: "54"
+  },
+  {
+    href: "https://poweruptools.com/ai/owlinvoices",
+    src: "https://poweruptools.com/assets/images/badge.png",
+    alt: "Power Up Tools",
+    width: "200",
+    height: "54"
+  },
+  {
+    href: "https://saasfield.com/ai/owlinvoices",
+    src: "https://saasfield.com/assets/images/badge.png",
+    alt: "SaaS Field",
+    width: "200",
+    height: "54"
+  },
+  {
+    href: "https://beamtools.com/tool/owlinvoices",
+    src: "https://beamtools.com/assets/images/badge.png",
+    alt: "Beam Tools",
+    width: "200",
+    height: "54"
+  },
+  {
+    href: "https://saaswheel.com/product/owlinvoices",
+    src: "https://saaswheel.com/assets/images/badge.png",
+    alt: "SaaS Wheel",
+    width: "200",
+    height: "54"
+  },
+  {
+    href: "https://sourcedir.com/product/owlinvoices",
+    src: "https://sourcedir.com/assets/images/badge.png",
+    alt: "Source Dir",
+    width: "200",
+    height: "54"
+  },
+  {
+    href: "https://toshilist.com/product/owlinvoices",
+    src: "https://toshilist.com/assets/images/badge.png",
+    alt: "Toshi List",
+    width: "200",
+    height: "54"
+  },
+  {
+    href: "https://stackdirectory.com/product/owlinvoices",
+    src: "https://stackdirectory.com/assets/images/badge.png",
+    alt: "Stack Directory",
+    width: "200",
+    height: "54"
+  },
+  {
+    href: "https://codetrendy.com/?utm_source=owlinvoices.com&utm_medium=badge",
+    src: "https://codetrendy.com/api/badge?style=classic",
+    alt: "From the CodeTrendy directory",
+    width: "200",
+    height: "54",
+    nofollow: true
+  }
+];
+---
+
+<section class="featured-in-shell">
+  <div class="section-heading-block is-centered">
+    <span>Recognition</span>
+    <h2>Also Featured In</h2>
+  </div>
+
+  <div class="featured-in-badges-grid">
+    {
+      badges.map((badge) => (
+        <a
+          href={badge.href}
+          target="_blank"
+          rel={badge.nofollow ? "nofollow noopener noreferrer" : "noopener noreferrer"}
+          class="featured-in-badge-link"
+        >
+          <img src={badge.src} alt={badge.alt} width={badge.width} height={badge.height} loading="lazy" />
+        </a>
+      ))
+    }
+  </div>
+</section>

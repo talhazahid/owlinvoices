@@ -1,0 +1,235 @@
+---
+interface Props {
+  defaultAmount?: number;
+  defaultRate?: number;
+  currency?: string;
+}
+
+const { defaultAmount = 1000, defaultRate = 11, currency = "USD" } = Astro.props as Props;
+const currencySymbols: Record<string, string> = {
+  USD: "$",
+  EUR: "\u20AC",
+  GBP: "\u00A3",
+  CAD: "CA$",
+  AUD: "A$",
+  INR: "\u20B9",
+  NOK: "kr",
+  CNY: "\u00A5"
+};
+const currencySymbol = currencySymbols[currency] || `${currency} `;
+const radioName = `vat-mode-${currency.toLowerCase()}-${String(defaultRate).replace(/[^0-9]/g, "")}`;
+const amountId = `${radioName}-amount`;
+const rateId = `${radioName}-rate`;
+---
+
+<aside class="vat-widget" data-vat-widget data-currency-symbol={currencySymbol} aria-label="VAT calculator widget">
+  <label for={amountId}>Amount</label>
+  <div class="vat-affix-field" data-prefix={currencySymbol}>
+    <input id={amountId} data-vat-amount type="number" value={defaultAmount} min="0" step="0.01" inputmode="decimal" />
+  </div>
+
+  <label for={rateId}>VAT rate</label>
+  <div class="vat-affix-field vat-rate-input" data-suffix="%">
+    <input id={rateId} data-vat-rate type="number" value={defaultRate} min="0" max="100" step="0.01" inputmode="decimal" />
+  </div>
+
+  <label class="vat-choice">
+    <input type="radio" name={radioName} value="include" checked />
+    <span>Include VAT</span>
+  </label>
+  <label class="vat-choice">
+    <input type="radio" name={radioName} value="exclude" />
+    <span>Exclude VAT</span>
+  </label>
+
+  <div class="vat-result-box">
+    <div>
+      <span>VAT amount</span>
+      <strong data-vat-tax>0.00</strong>
+    </div>
+    <div>
+      <span data-vat-total-label>Amount before VAT</span>
+      <strong data-vat-total>0.00</strong>
+    </div>
+  </div>
+</aside>
+
+<script is:inline>
+  (() => {
+    const widgets = document.querySelectorAll("[data-vat-widget]");
+    if (!widgets.length) return;
+
+    const parseNumber = (value, fallback = 0) => {
+      const parsed = Number(value);
+      return Number.isFinite(parsed) ? parsed : fallback;
+    };
+
+    const format = (value, symbol) => `${symbol}${Number(value || 0).toFixed(2)}`;
+
+    widgets.forEach((widget) => {
+      if (widget.dataset.initialized === "1") return;
+      widget.dataset.initialized = "1";
+
+      const amountInput = widget.querySelector("[data-vat-amount]");
+      const rateInput = widget.querySelector("[data-vat-rate]");
+      const taxEl = widget.querySelector("[data-vat-tax]");
+      const totalEl = widget.querySelector("[data-vat-total]");
+      const totalLabelEl = widget.querySelector("[data-vat-total-label]");
+      const modeInputs = Array.from(widget.querySelectorAll('input[type="radio"]'));
+      if (!amountInput || !rateInput || !taxEl || !totalEl || !totalLabelEl || modeInputs.length === 0) return;
+
+      const calculate = () => {
+        const symbol = widget.dataset.currencySymbol || "";
+        const amount = Math.max(parseNumber(amountInput.value), 0);
+        const rate = Math.min(Math.max(parseNumber(rateInput.value), 0), 100);
+        const mode = modeInputs.find((item) => item.checked)?.value || "include";
+
+        if (mode === "include") {
+          const base = rate > 0 ? amount / (1 + rate / 100) : amount;
+          taxEl.textContent = format(amount - base, symbol);
+          totalLabelEl.textContent = "Amount before VAT";
+          totalEl.textContent = format(base, symbol);
+          return;
+        }
+
+        const vat = (amount * rate) / 100;
+        taxEl.textContent = format(vat, symbol);
+        totalLabelEl.textContent = "Amount including VAT";
+        totalEl.textContent = format(amount + vat, symbol);
+      };
+
+      amountInput.addEventListener("input", calculate);
+      rateInput.addEventListener("input", calculate);
+      modeInputs.forEach((item) => item.addEventListener("change", calculate));
+      calculate();
+    });
+  })();
+</script>
+
+<style>
+  .vat-widget {
+    background: #ffffff;
+    border: 1px solid #d8deea;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+  }
+
+  .vat-widget label {
+    display: block;
+    color: #334155;
+    margin-bottom: 8px;
+    font-weight: 500;
+    font-size: 0.92rem;
+  }
+
+  .vat-widget input[type="number"] {
+    width: 100%;
+    min-height: 46px;
+    border: 1px solid #cfd8e6;
+    border-radius: 10px;
+    padding: 0 12px;
+    font-size: 1.05rem;
+    margin-bottom: 16px;
+    color: #0f172a;
+    appearance: textfield;
+    -moz-appearance: textfield;
+  }
+
+  .vat-affix-field {
+    position: relative;
+    margin-bottom: 16px;
+  }
+
+  .vat-affix-field input[type="number"] {
+    margin-bottom: 0;
+  }
+
+  .vat-affix-field::before,
+  .vat-affix-field::after {
+    position: absolute;
+    top: 23px;
+    transform: translateY(-50%);
+    color: #64748b;
+    font-size: 0.9rem;
+    font-weight: 500;
+    pointer-events: none;
+  }
+
+  .vat-affix-field[data-prefix]::before {
+    content: attr(data-prefix);
+    left: 14px;
+  }
+
+  .vat-affix-field[data-suffix]::after {
+    content: attr(data-suffix);
+    right: 14px;
+  }
+
+  .vat-affix-field[data-prefix] input {
+    padding-left: 28px;
+  }
+
+  .vat-affix-field[data-suffix] input {
+    padding-right: 32px;
+  }
+
+  .vat-widget input[type="number"]::-webkit-outer-spin-button,
+  .vat-widget input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  .vat-rate-input {
+    position: relative;
+  }
+
+  .vat-choice {
+    display: flex !important;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid #cfd8e6;
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    background: #ffffff;
+  }
+
+  .vat-choice input {
+    width: 20px;
+    height: 20px;
+    accent-color: #4f46e5;
+    margin: 0;
+  }
+
+  .vat-choice span {
+    font-size: 1.02rem;
+    color: #0f172a;
+    font-weight: 500;
+  }
+
+  .vat-result-box {
+    margin-top: 14px;
+    border-radius: 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    padding: 16px;
+    display: grid;
+    gap: 14px;
+  }
+
+  .vat-result-box div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    color: #334155;
+    font-size: 1rem;
+  }
+
+  .vat-result-box strong {
+    font-size: 1.9rem;
+    color: #0f172a;
+  }
+</style>

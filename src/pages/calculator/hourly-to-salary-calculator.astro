@@ -1,0 +1,17 @@
+---
+import Page from "../../components/calculator/FocusedCalculatorPage.astro";
+---
+<Page
+  title="Hourly to Salary Calculator"
+  description="Convert an hourly rate into weekly, monthly, and annual gross pay using your regular weekly hours and paid working weeks."
+  operation="hourly-to-salary"
+  inputEyebrow="Your pay details"
+  inputTitle="Tell us about your work week"
+  resultEyebrow="Your pay at a glance"
+  fields={[
+    {id:"rate",label:"What is your hourly rate?",value:35,prefix:"$",suffix:"/hour"},
+    {id:"hours",label:"How many hours do you work each week?",value:40,suffix:"hours"},
+    {id:"weeks",label:"How many weeks are you paid for? (optional)",value:52,suffix:"weeks",max:53}
+  ]}
+  note="Leave paid weeks blank and we’ll use 52. Results are rounded to the nearest dollar and show gross pay before taxes, benefits, unpaid leave, or overtime."
+/>

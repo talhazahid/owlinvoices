@@ -1,0 +1,4 @@
+---
+import Page from "../../components/calculator/FocusedCalculatorPage.astro";
+---
+<Page title="Contractor vs Employee Calculator" description="Compare employee salary and benefits with contractor revenue and business expenses to review the financial difference before taxes." operation="contractor-employee" fields={[{id:"salary",label:"Employee salary",value:80000,prefix:"$"},{id:"benefits",label:"Employee benefits value",value:20000,prefix:"$"},{id:"contractor",label:"Contractor revenue",value:120000,prefix:"$"},{id:"expenses",label:"Contractor expenses",value:18000,prefix:"$"}]} note="Taxes, paid leave, risk, insurance, and legal worker classification also affect the comparison." />

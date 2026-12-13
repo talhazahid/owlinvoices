@@ -1,0 +1,73 @@
+---
+interface Props {
+  value: unknown;
+  title?: string;
+  helperText?: string;
+  invalid?: boolean;
+  className?: string;
+}
+
+const {
+  value,
+  title = "Result",
+  helperText = "Automatically updated",
+  invalid = false,
+  className = ""
+} = Astro.props as Props;
+const displayValue = invalid || value === undefined || value === null || String(value).trim() === ""
+  ? "—"
+  : String(value);
+---
+
+<section
+  class={`generic-result ${className}`.trim()}
+  data-result-summary
+  data-result-state={invalid ? "invalid" : "ready"}
+  aria-live="polite"
+>
+  <strong data-result>{displayValue}</strong>
+  <div class="result-label">
+    <span data-result-label>{title}</span>
+    <small data-result-note>{helperText}</small>
+  </div>
+</section>
+
+<style>
+  .generic-result {
+    margin-top: 28px;
+    background: #f8fafc;
+    border: 1px solid var(--line-soft);
+    border-radius: 18px;
+    padding: 22px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 10px;
+    text-align: left;
+  }
+
+  .generic-result[data-result-state="invalid"] [data-result] {
+    color: var(--text-secondary);
+  }
+
+  .generic-result [data-result] {
+    min-width: 0;
+    font-size: clamp(1.7rem, 4vw, 2.2rem);
+    letter-spacing: -.02em;
+    color: #4f46e5;
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+
+  .generic-result .result-label {
+    min-width: 0;
+    width: 100%;
+    text-align: left;
+  }
+
+  .generic-result .result-label span,
+  .generic-result .result-label small {
+    overflow-wrap: anywhere;
+  }
+</style>

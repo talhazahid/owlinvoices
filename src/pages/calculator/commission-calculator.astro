@@ -1,0 +1,4 @@
+---
+import Page from "../../components/calculator/FocusedCalculatorPage.astro";
+---
+<Page title="Commission Calculator" description="Calculate commission per sale and total commission from the sale value, commission percentage, and number of completed sales." operation="commission" fields={[{id:"amount",label:"Sale amount",value:10000,prefix:"$"},{id:"rate",label:"Commission rate",value:8,suffix:"%",max:100},{id:"sales",label:"Number of sales",value:1,step:"1"}]} note="For tiered or profit-based plans, calculate each tier separately and add the commission amounts." />

@@ -1,0 +1,256 @@
+---
+import MarketingLayout from "../layouts/MarketingLayout.astro";
+import CalculatorDashboardSection from "../components/common/CalculatorDashboardSection.astro";
+import { calculatorDashboardPromos } from "../data/calculatorDashboardPromos";
+import CalculatorArticle from "../components/calculator/CalculatorArticle.astro";
+
+const paycheckFaqs = [
+  { question: "What is the difference between gross pay and net pay?", answer: "Gross pay is your earnings before taxes and deductions. Net pay, often called take-home pay, is what remains after income taxes, payroll contributions, pre-tax deductions, post-tax deductions, and any additional withholding entered in the calculator." },
+  { question: "Why is my actual paycheck different from this estimate?", answer: "Actual payroll may use progressive tax brackets, contribution caps, tax credits, rounding rules, benefit plans, year-to-date earnings, or employer-specific adjustments. For a closer estimate, replace the preset rates and deductions with figures from a recent payslip." },
+  { question: "How do weekly, biweekly, semimonthly, and monthly pay differ?", answer: "Weekly pay normally has 52 paychecks per year, biweekly pay has 26, semimonthly pay has 24, and monthly pay has 12. A fixed annual salary is divided by those periods, so paycheck size changes even when annual gross pay stays the same." },
+  { question: "How do I calculate an hourly paycheck with overtime?", answer: "Choose Hourly pay, enter the regular hours worked in this pay period, then add overtime hours and your overtime multiplier. The calculator adds regular pay, overtime pay, bonus, and commission to produce gross pay." },
+  { question: "Are bonuses and commissions taxed differently?", answer: "This calculator adds bonus and commission to the current paycheck and applies the same effective tax assumptions to the combined taxable amount. Employers and countries may use special withholding methods, so your payslip may show a different result." },
+  { question: "What is the difference between pre-tax and post-tax deductions?", answer: "Pre-tax deductions are removed before income tax is estimated, which can lower taxable pay. Post-tax deductions are removed after taxes and do not reduce taxable income. Examples depend on local law and the rules of each benefit or deduction." },
+  { question: "What effective tax rate should I enter?", answer: "Use total tax divided by the income base shown on a recent payslip or official estimate. Do not automatically enter your highest tax bracket: a marginal tax rate applies only to part of income, while an effective rate represents the overall percentage paid." },
+  { question: "Does the calculator support progressive tax brackets?", answer: "Not directly. It uses editable effective rates so it can work across many countries without claiming to reproduce every tax code. Use an official estimator first, then enter the resulting effective rates for a practical paycheck estimate." },
+  { question: "Can I use this paycheck calculator outside the United States?", answer: "Yes. Select a listed country or choose Custom, then choose your currency and enter local effective rates for income tax, regional tax, social security or pension, and health contributions. Presets are starting assumptions rather than official rates." },
+  { question: "Can contractors or freelancers use this calculator?", answer: "It can provide a rough cash-flow estimate if you enter appropriate self-employment tax and contribution rates, but it is designed around employee-style paychecks. Contractors should also account for business expenses, employer-equivalent contributions, and estimated tax payments." },
+  { question: "How can I compare the result with my payslip?", answer: "Match the pay frequency, gross earnings, bonus, commission, tax rates, and deductions to one payslip. Then compare gross pay, taxable pay, total taxes, deductions, and net pay separately to identify which assumption needs adjustment." },
+  { question: "Does changing the currency convert the paycheck amount?", answer: "No. The currency setting labels the amounts you enter and does not perform exchange-rate conversion. Enter salary, bonus, commission, and deductions in the selected currency." },
+  { question: "Does this calculator store my salary or tax information?", answer: "The calculator runs in your browser and does not require an account to produce an estimate. Avoid entering personally identifying information because only amounts and rates are needed." },
+  { question: "Is this an official payroll or tax calculator?", answer: "No. It is a planning tool and does not file payroll returns or replace current government tables, payroll software, or professional advice. Confirm important payroll and tax decisions with an official source for your country and tax year." }
+];
+const dashboardPromo = calculatorDashboardPromos["paycheck-calculator"];
+const paycheckArticleContent = {
+  seoTitle: "Paycheck Calculator",
+  seoDescription: "Professional guidance for estimating gross pay, taxable pay, deductions, contributions, and take-home income.",
+  sections: [
+    { heading: "How the paycheck calculation works", paragraphs: ["The calculation starts with gross pay for one pay period. Pre-tax deductions and non-taxable allowances reduce taxable income. Income taxes use the taxable amount, while social security, pension, health, or Medicare-style contributions may use gross pay.", "Net paycheck equals gross pay minus taxes, contributions, pre-tax deductions, post-tax deductions, and any additional withholding. Monthly and annual results are annualized from the selected pay frequency."] },
+    { heading: "Salary pay versus hourly pay", paragraphs: ["Salary mode divides annual gross salary by the selected number of pay periods. Hourly mode multiplies regular hours by the hourly rate, then adds overtime using its separate hours and multiplier.", "Bonus and commission are added to the current paycheck. For a useful hourly estimate, enter only the hours and extra income expected in the pay period being reviewed."] },
+    { heading: "Taxes, contributions, and deductions", paragraphs: ["The tax fields use effective rates rather than progressive brackets. An effective rate is total tax divided by the relevant income base, and a recent payslip or current official payroll estimator is normally the best source.", "Pre-tax deductions may include eligible pension, retirement, insurance, or benefit contributions. Post-tax deductions may include loan repayments, garnishments, and other amounts removed after tax."] },
+    { heading: "How pay frequency changes a paycheck", paragraphs: ["Weekly pay commonly uses 52 periods per year, biweekly pay uses 26, semimonthly pay uses 24, every four weeks uses 13, and monthly pay uses 12.", "The amount of each paycheck changes with frequency, but the same annual salary and assumptions should produce the same annualized net estimate."] },
+    { heading: "Using the paycheck calculator internationally", paragraphs: ["Country presets are editable starting points rather than official tax tables. Choose a preset or Custom, select a currency, and replace every rate with assumptions appropriate to the country, region, residency, benefits, and tax year.", "Progressive brackets, contribution ceilings, personal allowances, credits, and employer-specific rules are simplified through effective rates. Confirm important decisions against current official guidance or a payroll professional."] },
+    { heading: "Paycheck formulas and calculation order", paragraphs: ["Gross pay is established first from salary or hourly earnings, overtime, bonus, and commission. Eligible pre-tax deductions and non-taxable allowances then adjust the income base, taxes and contributions are estimated, and post-tax deductions plus additional withholding are removed to produce take-home pay.", "Calculation order matters because a pre-tax deduction can reduce taxable income while a post-tax deduction cannot. Keep all fixed deductions in the selected pay period; entering a monthly benefit deduction against a biweekly paycheck will distort both the current result and its annualized equivalent."] },
+    { heading: "Worked paycheck calculation example", paragraphs: ["Suppose biweekly gross pay is $3,000, pre-tax deductions are $150, combined effective taxes and contributions are 25%, and post-tax deductions are $75. If tax applies to $2,850, estimated tax is $712.50 and take-home pay is $2,062.50.", "With 26 biweekly periods, that example annualizes to $53,625 net if every paycheck is identical. Real annual results can differ when bonuses, overtime, benefit elections, contribution caps, unpaid leave, or year-to-date tax adjustments change during the year."] },
+    { heading: "Reading and validating paycheck results", paragraphs: ["Start with gross paycheck and taxable pay, then inspect total taxes and deductions before relying on the net figure. This sequence makes it easier to identify whether a difference from a payslip comes from earnings, tax assumptions, or deductions.", "Compare one real pay period using the same frequency and inputs. If gross pay matches but net pay does not, review effective rates, contribution bases, caps, credits, benefit treatment, and additional withholding rather than changing the salary solely to force a match."] },
+    { heading: "Paycheck planning and review checklist", paragraphs: ["Verify pay type, frequency, regular and overtime hours, bonus, commission, currency, pre-tax deductions, post-tax deductions, allowances, and current effective rates. Use a recent payslip and official estimator as evidence instead of relying indefinitely on starter presets.", "Save only the assumptions needed for planning and avoid recording personal identifiers in a calculator. Recalculate after a raise, location change, benefit enrollment, tax-year update, or major bonus, and use official payroll documents for filing or employment disputes."] }
+  ],
+  faqs: paycheckFaqs,
+  faqIntro: "Detailed answers about gross pay, net pay, tax assumptions, deductions, overtime, and pay frequency.",
+  relatedCalculators: [],
+  faqSchema: {}
+};
+---
+
+<MarketingLayout   title="Paycheck Calculator | Estimate Take-Home Pay | Owl Invoices"
+  description="Estimate net take-home pay from salary or hourly income. Factor in pay frequency, tax rates, social contributions, deductions, overtime, and bonuses.">
+  <main class="paycheck-shell" data-paycheck-root>
+    <header class="paycheck-hero">
+      <span>Global payroll planner</span>
+      <h1>Paycheck Calculator</h1>
+      <p>Estimate one paycheck, monthly take-home pay, and annual net income using transparent assumptions you can adapt to any country.</p>
+    </header>
+
+    <section class="paycheck-workbench">
+      <form class="paycheck-form" onsubmit="return false">
+        <div class="paycheck-section-head">
+          <span>1</span><div><h2>Location and pay</h2><p>Choose a useful preset, then adjust every assumption to match your payslip.</p></div>
+        </div>
+
+        <div class="pay-grid pay-grid-three">
+          <label><span>Country or tax system</span><select data-country>
+            <option value="US">United States</option><option value="AE">United Arab Emirates</option><option value="IN">India</option><option value="GR">Greece</option><option value="GB">United Kingdom</option><option value="CA">Canada</option><option value="AU">Australia</option><option value="CUSTOM">Custom / other country</option>
+          </select></label>
+          <label><span>Currency</span><select data-currency>
+            <option value="USD">USD</option><option value="AED">AED</option><option value="INR">INR</option><option value="EUR">EUR</option><option value="GBP">GBP</option><option value="CAD">CAD</option><option value="AUD">AUD</option><option value="PKR">PKR</option><option value="SAR">SAR</option>
+          </select></label>
+          <label><span>Pay frequency</span><select data-frequency>
+            <option value="52">Weekly</option><option value="26" selected>Every 2 weeks</option><option value="24">Twice a month</option><option value="12">Monthly</option><option value="13">Every 4 weeks</option><option value="1">Yearly</option>
+          </select></label>
+        </div>
+
+        <div class="pay-mode" role="radiogroup" aria-label="Pay type">
+          <label><input type="radio" name="pay-type" value="salary" data-pay-type checked /><span>Annual salary</span></label>
+          <label><input type="radio" name="pay-type" value="hourly" data-pay-type /><span>Hourly pay</span></label>
+        </div>
+
+        <div class="pay-grid pay-grid-two">
+          <label data-salary-wrap><span>Annual gross salary</span><div class="pay-money"><i data-currency-symbol>$</i><input type="number" data-annual-salary value="72000" min="0" step="100" /></div></label>
+          <label data-hourly-wrap hidden><span>Hourly rate</span><div class="pay-money"><i data-currency-symbol>$</i><input type="number" data-hourly-rate value="35" min="0" step="0.01" /></div></label>
+          <label data-hourly-wrap hidden><span>Regular hours this paycheck</span><input type="number" data-hours value="80" min="0" step="0.25" /></label>
+          <label data-hourly-wrap hidden><span>Overtime hours</span><input type="number" data-overtime-hours value="0" min="0" step="0.25" /></label>
+          <label data-hourly-wrap hidden><span>Overtime multiplier</span><div class="pay-suffix"><input type="number" data-overtime-multiplier value="1.5" min="1" step="0.1" /><i>x</i></div></label>
+        </div>
+
+        <details class="pay-details pay-section-spaced">
+          <summary>Extra earnings</summary>
+          <div class="pay-grid pay-grid-two">
+            <label><span>Bonus this paycheck</span><div class="pay-money"><i data-currency-symbol>$</i><input type="number" data-bonus value="0" min="0" step="10" /></div></label>
+            <label><span>Commission this paycheck</span><div class="pay-money"><i data-currency-symbol>$</i><input type="number" data-commission value="0" min="0" step="10" /></div></label>
+          </div>
+        </details>
+
+        <details class="pay-details">
+          <summary>Tax assumptions</summary>
+          <div class="pay-details-body">
+            <p class="pay-details-help">Starter rates are selected from the chosen country preset. Open this section only when you need to match a payslip more closely.</p>
+            <div class="preset-note" data-preset-note></div>
+            <div class="pay-grid pay-grid-two">
+              <label><span>Primary income tax</span><div class="pay-suffix"><input type="number" data-income-tax min="0" max="100" step="0.01" /><i>%</i></div></label>
+              <label><span>Secondary / regional tax</span><div class="pay-suffix"><input type="number" data-local-tax min="0" max="100" step="0.01" /><i>%</i></div></label>
+              <label><span>Social security / pension</span><div class="pay-suffix"><input type="number" data-social-tax min="0" max="100" step="0.01" /><i>%</i></div></label>
+              <label><span>Health / Medicare</span><div class="pay-suffix"><input type="number" data-health-tax min="0" max="100" step="0.01" /><i>%</i></div></label>
+            </div>
+          </div>
+        </details>
+
+        <details class="pay-details">
+          <summary>Additional deductions and adjustments</summary>
+          <div class="pay-grid pay-grid-two">
+            <label><span>Pre-tax deductions</span><div class="pay-money"><i data-currency-symbol>$</i><input type="number" data-pretax value="0" min="0" step="10" /></div></label>
+            <label><span>Post-tax deductions</span><div class="pay-money"><i data-currency-symbol>$</i><input type="number" data-posttax value="0" min="0" step="10" /></div></label>
+            <label><span>Employer or payroll withholding</span><div class="pay-money"><i data-currency-symbol>$</i><input type="number" data-additional value="0" min="0" step="10" /></div></label>
+            <label><span>Non-taxable allowance</span><div class="pay-money"><i data-currency-symbol>$</i><input type="number" data-allowance value="0" min="0" step="10" /></div></label>
+          </div>
+        </details>
+      </form>
+
+      <aside class="paycheck-results" aria-live="polite">
+        <div class="result-kicker"><span>Estimated take-home</span><small data-frequency-label>Every 2 weeks</small></div>
+        <strong class="net-result" data-net>--</strong>
+        <div class="net-rate"><span data-net-rate>0%</span> of gross pay retained</div>
+
+        <div class="pay-bar" aria-label="Pay allocation"><i data-net-bar></i><b data-tax-bar></b><em data-deduction-bar></em></div>
+        <div class="pay-legend"><span><i class="net"></i>Net</span><span><i class="tax"></i>Taxes</span><span><i class="deduction"></i>Deductions</span></div>
+
+        <div class="result-table">
+          <div><span>Gross paycheck</span><strong data-gross>--</strong></div>
+          <div><span>Taxable pay</span><strong data-taxable>--</strong></div>
+          <details class="tax-breakdown">
+            <summary><span>Total taxes</span><strong data-total-tax>--</strong></summary>
+            <div><span>Primary income tax</span><strong data-income-tax-output>--</strong></div>
+            <div><span>Secondary / regional tax</span><strong data-local-output>--</strong></div>
+            <div><span>Social security / pension</span><strong data-social-output>--</strong></div>
+            <div><span>Health / Medicare</span><strong data-health-output>--</strong></div>
+          </details>
+          <div><span>Deductions and withholding</span><strong data-deductions>--</strong></div>
+        </div>
+
+        <div class="result-comparison">
+          <div><span>Monthly net</span><strong data-monthly-net>--</strong></div>
+          <div><span>Annual net</span><strong data-annual-net>--</strong></div>
+        </div>
+        <p class="result-disclaimer">Planning estimate based on your effective-rate assumptions. Confirm current payroll rules for your location.</p>
+      </aside>
+    </section>
+  </main>
+  <section class="paycheck-article-shell"><CalculatorArticle content={paycheckArticleContent} /></section>
+  <CalculatorDashboardSection {...dashboardPromo} />
+</MarketingLayout>
+
+<script>
+  import { calculatePaycheck } from "../lib/calculators/paycheck-engine.mjs";
+  (() => {
+    const root = document.querySelector('[data-paycheck-root]');
+    if (!root) return;
+    const $ = (selector) => root.querySelector(selector);
+    const presets = {
+      US: { currency: 'USD', income: 12, social: 6.2, local: 5, note: 'US starter assumption: Social Security and Medicare are separated. Replace income and state/local rates with your expected effective rates.' },
+      AE: { currency: 'AED', income: 0, social: 0, local: 0, note: 'UAE starter assumption: no personal income tax for most employment income. Enter pension or social contributions if they apply to your nationality and employment.' },
+      IN: { currency: 'INR', income: 10, social: 12, local: 0, note: 'India starter assumption: editable effective income-tax and employee provident-fund rates. Actual treatment depends on regime, salary structure, exemptions, and contribution caps.' },
+      GR: { currency: 'EUR', income: 18, social: 13.87, local: 0, note: 'Greece starter assumption: editable effective income-tax and employee social-insurance rates. Actual payroll depends on annual income and current contribution rules.' },
+      GB: { currency: 'GBP', income: 15, social: 8, local: 0, note: 'UK starter assumption: editable effective income-tax and employee National Insurance rates. Use a recent payslip for a closer estimate.' },
+      CA: { currency: 'CAD', income: 18, social: 7, local: 5, note: 'Canada starter assumption: federal and provincial tax are represented as effective income and regional rates; social contributions approximate employee CPP/EI.' },
+      AU: { currency: 'AUD', income: 20, social: 2, local: 0, note: 'Australia starter assumption: editable effective income-tax rate and a 2% contribution placeholder. Adjust for Medicare levy exemptions and your circumstances.' },
+      CUSTOM: { currency: 'USD', income: 0, social: 0, local: 0, note: 'Custom mode: enter effective rates from your payslip, payroll department, or a current official estimator.' }
+    };
+    const symbols = { USD: '$', AED: 'AED', INR: '₹', EUR: '€', GBP: '£', CAD: 'C$', AUD: 'A$', PKR: 'Rs', SAR: 'SAR' };
+    const frequencyNames = { 52: 'Weekly', 26: 'Every 2 weeks', 24: 'Twice a month', 12: 'Monthly', 13: 'Every 4 weeks', 1: 'Yearly' };
+    const inputs = {
+      country: $('[data-country]'), currency: $('[data-currency]'), frequency: $('[data-frequency]'),
+      annualSalary: $('[data-annual-salary]'), hourlyRate: $('[data-hourly-rate]'), hours: $('[data-hours]'), bonus: $('[data-bonus]'), commission: $('[data-commission]'), overtimeHours: $('[data-overtime-hours]'), overtimeMultiplier: $('[data-overtime-multiplier]'),
+      incomeTax: $('[data-income-tax]'), socialTax: $('[data-social-tax]'), localTax: $('[data-local-tax]'), healthTax: $('[data-health-tax]'), pretax: $('[data-pretax]'), posttax: $('[data-posttax]'), additional: $('[data-additional]'), allowance: $('[data-allowance]')
+    };
+    const number = (node) => Math.max(Number(node?.value || 0), 0);
+    const payType = () => root.querySelector('[data-pay-type]:checked')?.value || 'salary';
+    const format = (value) => new Intl.NumberFormat(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Number(value || 0));
+    const setText = (selector, value) => { const node = $(selector); if (node) node.textContent = value; };
+    const updateCurrency = () => root.querySelectorAll('[data-currency-symbol]').forEach((node) => node.textContent = symbols[inputs.currency.value] || inputs.currency.value);
+    const applyPreset = () => {
+      const preset = presets[inputs.country.value] || presets.CUSTOM;
+      inputs.currency.value = preset.currency;
+      inputs.incomeTax.value = preset.income;
+      inputs.socialTax.value = preset.social;
+      inputs.localTax.value = preset.local;
+      inputs.healthTax.value = inputs.country.value === 'US' ? 1.45 : 0;
+      $('[data-preset-note]').textContent = preset.note;
+      updateCurrency(); calculate();
+    };
+    const calculate = () => {
+      const periods = number(inputs.frequency) || 26;
+      const salaryMode = payType() === 'salary';
+      root.querySelectorAll('[data-salary-wrap]').forEach((node) => node.hidden = !salaryMode);
+      root.querySelectorAll('[data-hourly-wrap]').forEach((node) => node.hidden = salaryMode);
+      const result = calculatePaycheck({
+        payType: salaryMode ? 'salary' : 'hourly', periods,
+        annualSalary: number(inputs.annualSalary), hourlyRate: number(inputs.hourlyRate), hours: number(inputs.hours),
+        overtimeHours: number(inputs.overtimeHours), overtimeMultiplier: number(inputs.overtimeMultiplier),
+        bonus: number(inputs.bonus), commission: number(inputs.commission),
+        incomeTaxRate: number(inputs.incomeTax), regionalTaxRate: number(inputs.localTax),
+        socialTaxRate: number(inputs.socialTax), healthTaxRate: number(inputs.healthTax),
+        pretax: number(inputs.pretax), posttax: number(inputs.posttax),
+        additionalWithholding: number(inputs.additional), allowance: number(inputs.allowance)
+      });
+      const { gross, taxable, incomeTax, regionalTax: local, socialTax: social, healthTax: health, deductions: otherDeductions, totalTax, net, annualNet, netPercent, taxPercent, deductionPercent } = result;
+      setText('[data-net]', format(net)); setText('[data-gross]', format(gross)); setText('[data-taxable]', format(taxable)); setText('[data-total-tax]', format(totalTax)); setText('[data-income-tax-output]', format(incomeTax)); setText('[data-social-output]', format(social)); setText('[data-health-output]', format(health)); setText('[data-local-output]', format(local)); setText('[data-deductions]', format(otherDeductions)); setText('[data-monthly-net]', format(annualNet / 12)); setText('[data-annual-net]', format(annualNet)); setText('[data-net-rate]', `${netPercent.toFixed(1)}%`); setText('[data-frequency-label]', frequencyNames[periods] || `${periods} pay periods`);
+      $('[data-net-bar]').style.width = `${netPercent}%`; $('[data-tax-bar]').style.width = `${taxPercent}%`; $('[data-deduction-bar]').style.width = `${deductionPercent}%`;
+    };
+    inputs.country.addEventListener('change', applyPreset);
+    inputs.currency.addEventListener('change', () => { updateCurrency(); calculate(); });
+    root.querySelectorAll('input, select').forEach((node) => { if (node !== inputs.country && node !== inputs.currency) { node.addEventListener('input', calculate); node.addEventListener('change', calculate); } });
+    applyPreset();
+  })();
+</script>
+
+<style>
+  .paycheck-shell { box-sizing:border-box; width:min(calc(100% - 32px),1180px); max-width:100%; margin:0 auto; padding:54px 0 76px; color:#111827; overflow-x:clip; }
+  .paycheck-hero { max-width:760px; margin-bottom:34px; }
+  .paycheck-hero > span { color:#b4442b; font-size:.78rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; }
+  .paycheck-hero h1 { margin:10px 0 12px; font-family:var(--font-sans); font-size:clamp(2.4rem,6vw,5.4rem); font-weight:500; line-height:.95; letter-spacing:-.045em; }
+  .paycheck-hero p { margin:0; max-width:64ch; color:#596579; font-size:1.05rem; line-height:1.65; }
+  .paycheck-workbench { display:grid; grid-template-columns:minmax(0,1.55fr) minmax(330px,.85fr); min-width:0; max-width:100%; gap:24px; align-items:start; }
+  .paycheck-form,.paycheck-results { min-width:0; max-width:100%; border:1px solid #dce3ec; border-radius:22px; background:#fff; box-shadow:0 24px 70px rgba(34,45,67,.07); }
+  .paycheck-form { min-width:0; padding:clamp(22px,4vw,38px); overflow-x:hidden; }
+  .paycheck-form * { box-sizing:border-box; }
+  .paycheck-results { position:sticky; top:24px; overflow:hidden; padding:28px; background:radial-gradient(circle at 100% 0,rgba(214,107,67,.13),transparent 38%),#fff; }
+  .paycheck-section-head { display:flex; gap:13px; align-items:flex-start; margin-bottom:20px; }
+  .paycheck-section-head > span { display:grid; place-items:center; width:28px; height:28px; flex:none; border-radius:50%; background:#16223d; color:#fff; font-size:.8rem; font-weight:800; }
+  .paycheck-section-head h2 { margin:0 0 3px; font-size:1.2rem; font-weight:500; }.paycheck-section-head p { margin:0; color:#6b7688; font-size:.88rem; }.pay-section-spaced { margin-top:32px; }
+  .pay-grid { display:grid; min-width:0; gap:14px; }.pay-grid > *,.pay-money,.pay-suffix,.pay-mode label { min-width:0; }.pay-grid-two { grid-template-columns:repeat(2,minmax(0,1fr)); }.pay-grid-three { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .paycheck-form label > span { display:block; margin-bottom:7px; color:#374151; font-size:.82rem; font-weight:650; }
+  .paycheck-form input,.paycheck-form select { width:100%; height:48px; border:1px solid #cfd9e8; border-radius:11px; background:#fbfcfe; padding:0 13px; color:#111827; font:inherit; outline:0; }
+  .paycheck-form input:focus,.paycheck-form select:focus { border-color:#c45e3d; box-shadow:0 0 0 3px rgba(196,94,61,.11); }
+  .pay-money,.pay-suffix { position:relative; }.pay-money i,.pay-suffix i { position:absolute; top:50%; transform:translateY(-50%); color:#657188; font-style:normal; font-size:.82rem; pointer-events:none; }.pay-money i { left:13px; }.pay-suffix i { right:13px; }.pay-money input { padding-left:48px; }.pay-suffix input { padding-right:34px; }
+  .pay-money > i[data-currency-symbol] { display:none; }.pay-money input { padding-left:13px; }
+  .pay-mode { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin:18px 0; padding:5px; border-radius:13px; background:#eef2f7; }.pay-mode label { position:relative; margin:0; }.pay-mode input { position:absolute; width:1px; height:1px; opacity:0; pointer-events:none; }.pay-mode span { display:grid!important; place-items:center; min-height:42px; margin:0!important; border-radius:9px; cursor:pointer; }.pay-mode input:checked + span { background:#fff; color:#b4442b; box-shadow:0 4px 14px rgba(26,38,62,.09); }
+  .preset-note { margin:-2px 0 16px; border-left:3px solid #cf6a48; background:#fff7f2; padding:11px 13px; color:#6b4a3e; font-size:.8rem; line-height:1.5; }
+  .pay-details { margin-top:18px; border:1px solid #dce3ec; border-radius:14px; overflow:hidden; }.pay-details:not([open]) > :not(summary){display:none}.pay-details summary { padding:16px 18px; cursor:pointer; font-weight:500; }.pay-details[open] summary { border-bottom:1px solid #e3e8f0; }.pay-details .pay-grid { padding:18px; }.pay-details-body .pay-grid{padding-top:10px}.pay-details-help{margin:16px 18px 0;color:#64748b;font-size:.84rem;line-height:1.55}
+  .result-kicker { display:flex; justify-content:space-between; gap:12px; color:#596579; }.result-kicker small { color:#b4442b; font-weight:500; }.net-result { display:block; margin:18px 0 4px; font-family:var(--font-sans); font-size:clamp(2.5rem,5vw,4rem); font-weight:500; line-height:1; letter-spacing:-.04em; }.net-rate { color:#667085; font-size:.84rem; }.net-rate span { color:#16223d; font-weight:500; }
+  .pay-bar { display:flex; height:11px; overflow:hidden; margin:24px 0 10px; border-radius:999px; background:#e8edf4; }.pay-bar i,.pay-bar b,.pay-bar em { display:block; height:100%; }.pay-bar i { background:#167b68; }.pay-bar b { background:#cf6a48; }.pay-bar em { background:#e2b75d; }.pay-legend { display:flex; gap:14px; color:#677386; font-size:.76rem; }.pay-legend span { display:flex; align-items:center; gap:5px; }.pay-legend i { width:8px; height:8px; border-radius:50%; }.pay-legend .net { background:#167b68; }.pay-legend .tax { background:#cf6a48; }.pay-legend .deduction { background:#e2b75d; }
+  .result-table { min-width:0; margin-top:24px; border-top:1px solid #e1e6ee; }.result-table div { display:flex; min-width:0; justify-content:space-between; gap:18px; padding:12px 0; border-bottom:1px solid #e8ecf2; color:#647084; font-size:.84rem; }.result-table span { min-width:0; overflow-wrap:anywhere; }.result-table strong { flex:none; color:#182237; text-align:right; }
+  .tax-breakdown { border-bottom:1px solid #e8ecf2; }.tax-breakdown summary { display:flex; justify-content:space-between; gap:18px; padding:12px 20px 12px 0; color:#465268; font-size:.84rem; font-weight:700; cursor:pointer; list-style:none; position:relative; }.tax-breakdown summary::-webkit-details-marker { display:none; }.tax-breakdown summary::after { content:'+'; position:absolute; right:0; top:11px; color:#b4442b; }.tax-breakdown[open] summary::after { content:'−'; }.tax-breakdown > div { padding:9px 12px; background:#f8fafc; }.tax-breakdown > div:last-child { padding-bottom:12px; border-bottom:0; }
+  .result-comparison { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:20px; }.result-comparison div { padding:14px; border-radius:12px; background:#f2f5f9; }.result-comparison span { display:block; color:#687487; font-size:.75rem; }.result-comparison strong { display:block; margin-top:5px; color:#16223d; font-size:1rem; }.result-disclaimer { margin:18px 0 0; color:#778195; font-size:.72rem; line-height:1.5; }
+  .paycheck-guide { box-sizing:border-box; max-width:100%; border-top:1px solid #e1e6ee; background:#fff; padding:76px 16px; color:#182237; overflow-x:clip; }
+  .paycheck-article-shell{width:min(calc(100% - 32px),var(--container-width));margin:0 auto 64px}
+  .guide-layout { display:grid; grid-template-columns:220px minmax(0,760px); gap:64px; width:min(100%,1080px); max-width:100%; margin:0 auto; align-items:start; }
+  .guide-toc { position:sticky; top:100px; display:grid; gap:10px; padding:20px; border:1px solid #dedbd2; border-radius:16px; background:#fff; }
+  .guide-toc strong { margin-bottom:4px; font-size:.82rem; text-transform:uppercase; letter-spacing:.08em; }
+  .guide-toc a { color:#596579; font-size:.84rem; line-height:1.35; text-decoration:none; }.guide-toc a:hover { color:#b4442b; }
+  .guide-article header { padding-bottom:30px; border-bottom:1px solid #d9d5cb; }.guide-article header span { color:#b4442b; font-size:.78rem; font-weight:800; letter-spacing:.11em; text-transform:uppercase; }
+  .guide-article h2 { margin:9px 0 14px; font-family:var(--font-sans); font-size:clamp(2rem,4vw,3.5rem); font-weight:500; line-height:1.05; letter-spacing:-.035em; }.guide-article h3 { margin:0 0 13px; font-size:1.4rem; }
+  .guide-article p { color:#536074; line-height:1.75; }.guide-article section { scroll-margin-top:24px; padding:32px 0; border-bottom:1px solid #d9d5cb; }
+  .formula-card { box-sizing:border-box; min-width:0; max-width:100%; margin:20px 0; border-left:4px solid #167b68; background:#fff; padding:18px 20px; box-shadow:0 10px 30px rgba(34,45,67,.05); }.formula-card code { display:block; max-width:100%; color:#243249; font-family:var(--font-sans); font-size:1rem; line-height:1.8; white-space:normal; overflow-wrap:anywhere; }
+  @media(max-width:900px){.paycheck-workbench{grid-template-columns:1fr}.paycheck-results{position:static}.pay-grid-three{grid-template-columns:1fr 1fr}}
+  @media(max-width:760px){.guide-layout{grid-template-columns:1fr;gap:28px}.guide-toc{position:static;display:flex;gap:8px;overflow-x:auto;padding:12px;border-radius:13px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.guide-toc::-webkit-scrollbar{display:none}.guide-toc strong{display:none}.guide-toc a{flex:0 0 auto;padding:9px 12px;border:1px solid #dedbd2;border-radius:999px;background:#fff;white-space:nowrap}.paycheck-guide{padding:54px 16px}.guide-article h2{font-size:2.25rem}.guide-article section{padding:26px 0}}
+  @media(max-width:600px){.paycheck-shell{width:min(calc(100% - 20px),1180px);padding-top:32px}.pay-grid-two,.pay-grid-three{grid-template-columns:minmax(0,1fr)}.paycheck-form{padding:20px 16px}.paycheck-form,.paycheck-results{max-width:100%;border-radius:16px}.paycheck-hero h1{font-size:2.75rem}.pay-details .pay-grid{padding:16px 12px}}
+</style>

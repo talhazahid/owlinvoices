@@ -1,0 +1,18 @@
+---
+import MarketingLayout from "../layouts/MarketingLayout.astro";
+import SeoLandingHero from "../components/landing/SeoLandingHero.astro";
+import FeaturesSection from "../components/landing/FeaturesSection.astro";
+import PricingSection from "../components/landing/PricingSection.astro";
+---
+
+<MarketingLayout
+  title="Free Invoice Generator & PDF Maker | Owl Invoices"
+  description="Generate professional invoices online for free. Customize templates, add line items, set tax and discount rules, and download polished PDFs in minutes."
+>
+  <SeoLandingHero
+    headline="Free Invoice Generator for Fast, Modern Client Billing"
+    body="Create polished invoices in a cleaner workflow than traditional accounting software. Edit inline, switch templates, and export to PDF in seconds."
+  />
+  <FeaturesSection />
+  <PricingSection />
+</MarketingLayout>

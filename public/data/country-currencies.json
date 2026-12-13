@@ -1,0 +1,1484 @@
+[
+  {
+    "countryCode": "AF",
+    "country": "Afghanistan",
+    "code": "AFN",
+    "symbol": "؋"
+  },
+  {
+    "countryCode": "AX",
+    "country": "Åland Islands",
+    "code": "EUR",
+    "symbol": "€"
+  },
+  {
+    "countryCode": "AL",
+    "country": "Albania",
+    "code": "ALL",
+    "symbol": "L"
+  },
+  {
+    "countryCode": "DZ",
+    "country": "Algeria",
+    "code": "DZD",
+    "symbol": "د.ج"
+  },
+  {
+    "countryCode": "AS",
+    "country": "American Samoa",
+    "code": "USD",
+    "symbol": "$"
+  },
+  {
+    "countryCode": "AD",
+    "country": "Andorra",
+    "code": "EUR",
+    "symbol": "€"
+  },
+  {
+    "countryCode": "AO",
+    "country": "Angola",
+    "code": "AOA",
+    "symbol": "Kz"
+  },
+  {
+    "countryCode": "AI",
+    "country": "Anguilla",
+    "code": "XCD",
+    "symbol": "$"
+  },
+  {
+    "countryCode": "AG",
+    "country": "Antigua and Barbuda",
+    "code": "XCD",
+    "symbol": "$"
+  },
+  {
+    "countryCode": "AR",
+    "country": "Argentina",
+    "code": "ARS",
+    "symbol": "$"
+  },
+  {
+    "countryCode": "AM",
+    "country": "Armenia",
+    "code": "AMD",
+    "symbol": "֏"
+  },
+  {
+    "countryCode": "AW",
+    "country": "Aruba",
+    "code": "AWG",
+    "symbol": "ƒ"
+  },
+  {
+    "countryCode": "AU",
+    "country": "Australia",
+    "code": "AUD",
+    "symbol": "$"
+  },
+  {
+    "countryCode": "AT",
+    "country": "Austria",
+    "code": "EUR",
+    "symbol": "€"
+  },
+  {
+    "countryCode": "AZ",
+    "country": "Azerbaijan",
+    "code": "AZN",
+    "symbol": "₼"
+  },
+  {
+    "countryCode": "BS",
+    "country": "Bahamas",
+    "code": "BSD",
+    "symbol": "$"
+  },
+  {
+    "countryCode": "BH",
+    "country": "Bahrain",
+    "code": "BHD",
+    "symbol": ".د.ب"
+  },
+  {
+    "countryCode": "BD",
+    "country": "Bangladesh",
+    "code": "BDT",
+    "symbol": "৳"
+  },
+  {
+    "countryCode": "BB",
+    "country": "Barbados",
+    "code": "BBD",
+    "symbol": "$"
+  },
+  {
+    "countryCode": "BY",
+    "country": "Belarus",
+    "code": "BYN",
+    "symbol": "Br"
+  },
+  {
+    "countryCode": "BE",
+    "country": "Belgium",
+    "code": "EUR",
+    "symbol": "€"
+  },
+  {
+    "countryCode": "BZ",
+    "country": "Belize",
+    "code": "BZD",
+    "symbol": "$"
+  },
+  {
+    "countryCode": "BJ",
+    "country": "Benin",
+    "code": "XOF",
+    "symbol": "Fr"
+  },
+  {
+    "countryCode": "BM",
+    "country": "Bermuda",
+    "code": "BMD",
+    "symbol": "$"
+  },
+  {
+    "countryCode": "BT",
+    "country": "Bhutan",
+    "code": "BTN",
+    "symbol": "Nu."
+  },
+  {
+    "countryCode": "BO",
+    "country": "Bolivia",
+    "code": "BOB",
+    "symbol": "Bs."
+  },
+  {
+    "countryCode": "BA",
+    "country": "Bosnia and Herzegovina",
+    "code": "BAM",
+    "symbol": "KM"
+  },
+  {
+    "countryCode": "BW",
+    "country": "Botswana",
+    "code": "BWP",
+    "symbol": "P"
+  },
+  {
+    "countryCode": "BR",
+    "country": "Brazil",
+    "code": "BRL",
+    "symbol": "R$"
+  },
+  {
+    "countryCode": "IO",
+    "country": "British Indian Ocean Territory",
+    "code": "USD",
+    "symbol": "$"
+  },
+  {
+    "countryCode": "VG",
+    "country": "British Virgin Islands",
+    "code": "USD",
+    "symbol": "$"
+  },
+  {
+    "countryCode": "BN",
+    "country": "Brunei",
+    "code": "BND",
+    "symbol": "$"
+  },
+  {
+    "countryCode": "BG",
+    "country": "Bulgaria",
+    "code": "BGN",
+    "symbol": "лв"
+  },
+  {
+    "countryCode": "BF",
+    "country": "Burkina Faso",
+    "code": "XOF",
+    "symbol": "Fr"
+  },
+  {
+    "countryCode": "BI",
+    "country": "Burundi",
+    "code": "BIF",
+    "symbol": "Fr"
+  },
+  {
+    "countryCode": "KH",
+    "country": "Cambodia",
+    "code": "KHR",
+    "symbol": "៛"
+  },
+  {
+    "countryCode": "CM",
+    "country": "Cameroon",
+    "code": "XAF",
+    "symbol": "Fr"
+  },
+  {
+    "countryCode": "CA",
+    "country": "Canada",
+    "code": "CAD",
+    "symbol": "$"
+  },
+  {
+    "countryCode": "CV",
+    "country": "Cape Verde",
+    "code": "CVE",
+    "symbol": "Esc"
+  },
+  {
+    "countryCode": "BQ",
+    "country": "Caribbean Netherlands",
+    "code": "USD",
+    "symbol": "$"
+  },
+  {
+    "countryCode": "KY",
+    "country": "Cayman Islands",
+    "code": "KYD",
+    "symbol": "$"
+  },
+  {
+    "countryCode": "CF",
+    "country": "Central African Republic",
+    "code": "XAF",
+    "symbol": "Fr"
+  },
+  {
+    "countryCode": "TD",
+    "country": "Chad",
+    "code": "XAF",
+    "symbol": "Fr"
+  },
+  {
+    "countryCode": "CL",
+    "country": "Chile",
+    "code": "CLP",
+    "symbol": "$"
+  },
+  {
+    "countryCode": "CN",
+    "country": "China",
+    "code": "CNY",
+    "symbol": "¥"
+  },
+  {
+    "countryCode": "CX",
+    "country": "Christmas Island",
+    "code": "AUD",
+    "symbol": "$"
+  },
+  {
+    "countryCode": "CC",
+    "country": "Cocos (Keeling) Islands",
+    "code": "AUD",
+    "symbol": "$"
+  },
+  {
+    "countryCode": "CO",
+    "country": "Colombia",
+    "code": "COP",
+    "symbol": "$"
+  },
+  {
+    "countryCode": "KM",
+    "country": "Comoros",
+    "code": "KMF",
+    "symbol": "Fr"
+  },
+  {
+    "countryCode": "CK",
+    "country": "Cook Islands",
+    "code": "CKD",
+    "symbol": "$"
+  },
+  {
+    "countryCode": "CR",
+    "country": "Costa Rica",
+    "code": "CRC",
+    "symbol": "₡"
+  },
+  {
+    "countryCode": "HR",
+    "country": "Croatia",
+    "code": "EUR",
+    "symbol": "€"
+  },
+  {
+    "countryCode": "CU",
+    "country": "Cuba",
+    "code": "CUC",
+    "symbol": "$"
+  },
+  {
+    "countryCode": "CW",
+    "country": "Curaçao",
+    "code": "ANG",
+    "symbol": "ƒ"
+  },
+  {
+    "countryCode": "CY",
+    "country": "Cyprus",
+    "code": "EUR",
+    "symbol": "€"
+  },
+  {
+    "countryCode": "CZ",
+    "country": "Czechia",
+    "code": "CZK",
+    "symbol": "Kč"
+  },
+  {
+    "countryCode": "DK",
+    "country": "Denmark",
+    "code": "DKK",
+    "symbol": "kr"
+  },
+  {
+    "countryCode": "DJ",
+    "country": "Djibouti",
+    "code": "DJF",
+    "symbol": "Fr"
+  },
+  {
+    "countryCode": "DM",
+    "country": "Dominica",
+    "code": "XCD",
+    "symbol": "$"
+  },
+  {
+    "countryCode": "DO",
+    "country": "Dominican Republic",
+    "code": "DOP",
+    "symbol": "$"
+  },
+  {
+    "countryCode": "CD",
+    "country": "DR Congo",
+    "code": "CDF",
+    "symbol": "FC"
+  },
+  {
+    "countryCode": "EC",
+    "country": "Ecuador",
+    "code": "USD",
+    "symbol": "$"
+  },
+  {
+    "countryCode": "EG",
+    "country": "Egypt",
+    "code": "EGP",
+    "symbol": "£"
+  },
+  {
+    "countryCode": "SV",
+    "country": "El Salvador",
+    "code": "USD",
+    "symbol": "$"
+  },
+  {
+    "countryCode": "GQ",
+    "country": "Equatorial Guinea",
+    "code": "XAF",
+    "symbol": "Fr"
+  },
+  {
+    "countryCode": "ER",
+    "country": "Eritrea",
+    "code": "ERN",
+    "symbol": "Nfk"
+  },
+  {
+    "countryCode": "EE",
+    "country": "Estonia",
+    "code": "EUR",
+    "symbol": "€"
+  },
+  {
+    "countryCode": "SZ",
+    "country": "Eswatini",
+    "code": "SZL",
+    "symbol": "L"
+  },
+  {
+    "countryCode": "ET",
+    "country": "Ethiopia",
+    "code": "ETB",
+    "symbol": "Br"
+  },
+  {
+    "countryCode": "FK",
+    "country": "Falkland Islands",
+    "code": "FKP",
+    "symbol": "£"
+  },
+  {
+    "countryCode": "FO",
+    "country": "Faroe Islands",
+    "code": "DKK",
+    "symbol": "kr"
+  },
+  {
+    "countryCode": "FJ",
+    "country": "Fiji",
+    "code": "FJD",
+    "symbol": "$"
+  },
+  {
+    "countryCode": "FI",
+    "country": "Finland",
+    "code": "EUR",
+    "symbol": "€"
+  },
+  {
+    "countryCode": "FR",
+    "country": "France",
+    "code": "EUR",
+    "symbol": "€"
+  },
+  {
+    "countryCode": "GF",
+    "country": "French Guiana",
+    "code": "EUR",
+    "symbol": "€"
+  },
+  {
+    "countryCode": "PF",
+    "country": "French Polynesia",
+    "code": "XPF",
+    "symbol": "₣"
+  },
+  {
+    "countryCode": "TF",
+    "country": "French Southern and Antarctic Lands",
+    "code": "EUR",
+    "symbol": "€"
+  },
+  {
+    "countryCode": "GA",
+    "country": "Gabon",
+    "code": "XAF",
+    "symbol": "Fr"
+  },
+  {
+    "countryCode": "GM",
+    "country": "Gambia",
+    "code": "GMD",
+    "symbol": "D"
+  },
+  {
+    "countryCode": "GE",
+    "country": "Georgia",
+    "code": "GEL",
+    "symbol": "₾"
+  },
+  {
+    "countryCode": "DE",
+    "country": "Germany",
+    "code": "EUR",
+    "symbol": "€"
+  },
+  {
+    "countryCode": "GH",
+    "country": "Ghana",
+    "code": "GHS",
+    "symbol": "₵"
+  },
+  {
+    "countryCode": "GI",
+    "country": "Gibraltar",
+    "code": "GIP",
+    "symbol": "£"
+  },
+  {
+    "countryCode": "GR",
+    "country": "Greece",
+    "code": "EUR",
+    "symbol": "€"
+  },
+  {
+    "countryCode": "GL",
+    "country": "Greenland",
+    "code": "DKK",
+    "symbol": "kr."
+  },
+  {
+    "countryCode": "GD",
+    "country": "Grenada",
+    "code": "XCD",
+    "symbol": "$"
+  },
+  {
+    "countryCode": "GP",
+    "country": "Guadeloupe",
+    "code": "EUR",
+    "symbol": "€"
+  },
+  {
+    "countryCode": "GU",
+    "country": "Guam",
+    "code": "USD",
+    "symbol": "$"
+  },
+  {
+    "countryCode": "GT",
+    "country": "Guatemala",
+    "code": "GTQ",
+    "symbol": "Q"
+  },
+  {
+    "countryCode": "GG",
+    "country": "Guernsey",
+    "code": "GBP",
+    "symbol": "£"
+  },
+  {
+    "countryCode": "GN",
+    "country": "Guinea",
+    "code": "GNF",
+    "symbol": "Fr"
+  },
+  {
+    "countryCode": "GW",
+    "country": "Guinea-Bissau",
+    "code": "XOF",
+    "symbol": "Fr"
+  },
+  {
+    "countryCode": "GY",
+    "country": "Guyana",
+    "code": "GYD",
+    "symbol": "$"
+  },
+  {
+    "countryCode": "HT",
+    "country": "Haiti",
+    "code": "HTG",
+    "symbol": "G"
+  },
+  {
+    "countryCode": "HN",
+    "country": "Honduras",
+    "code": "HNL",
+    "symbol": "L"
+  },
+  {
+    "countryCode": "HK",
+    "country": "Hong Kong",
+    "code": "HKD",
+    "symbol": "$"
+  },
+  {
+    "countryCode": "HU",
+    "country": "Hungary",
+    "code": "HUF",
+    "symbol": "Ft"
+  },
+  {
+    "countryCode": "IS",
+    "country": "Iceland",
+    "code": "ISK",
+    "symbol": "kr"
+  },
+  {
+    "countryCode": "IN",
+    "country": "India",
+    "code": "INR",
+    "symbol": "₹"
+  },
+  {
+    "countryCode": "ID",
+    "country": "Indonesia",
+    "code": "IDR",
+    "symbol": "Rp"
+  },
+  {
+    "countryCode": "IR",
+    "country": "Iran",
+    "code": "IRR",
+    "symbol": "﷼"
+  },
+  {
+    "countryCode": "IQ",
+    "country": "Iraq",
+    "code": "IQD",
+    "symbol": "ع.د"
+  },
+  {
+    "countryCode": "IE",
+    "country": "Ireland",
+    "code": "EUR",
+    "symbol": "€"
+  },
+  {
+    "countryCode": "IM",
+    "country": "Isle of Man",
+    "code": "GBP",
+    "symbol": "£"
+  },
+  {
+    "countryCode": "IL",
+    "country": "Israel",
+    "code": "ILS",
+    "symbol": "₪"
+  },
+  {
+    "countryCode": "IT",
+    "country": "Italy",
+    "code": "EUR",
+    "symbol": "€"
+  },
+  {
+    "countryCode": "CI",
+    "country": "Ivory Coast",
+    "code": "XOF",
+    "symbol": "Fr"
+  },
+  {
+    "countryCode": "JM",
+    "country": "Jamaica",
+    "code": "JMD",
+    "symbol": "$"
+  },
+  {
+    "countryCode": "JP",
+    "country": "Japan",
+    "code": "JPY",
+    "symbol": "¥"
+  },
+  {
+    "countryCode": "JE",
+    "country": "Jersey",
+    "code": "GBP",
+    "symbol": "£"
+  },
+  {
+    "countryCode": "JO",
+    "country": "Jordan",
+    "code": "JOD",
+    "symbol": "د.ا"
+  },
+  {
+    "countryCode": "KZ",
+    "country": "Kazakhstan",
+    "code": "KZT",
+    "symbol": "₸"
+  },
+  {
+    "countryCode": "KE",
+    "country": "Kenya",
+    "code": "KES",
+    "symbol": "Sh"
+  },
+  {
+    "countryCode": "KI",
+    "country": "Kiribati",
+    "code": "AUD",
+    "symbol": "$"
+  },
+  {
+    "countryCode": "XK",
+    "country": "Kosovo",
+    "code": "EUR",
+    "symbol": "€"
+  },
+  {
+    "countryCode": "KW",
+    "country": "Kuwait",
+    "code": "KWD",
+    "symbol": "د.ك"
+  },
+  {
+    "countryCode": "KG",
+    "country": "Kyrgyzstan",
+    "code": "KGS",
+    "symbol": "с"
+  },
+  {
+    "countryCode": "LA",
+    "country": "Laos",
+    "code": "LAK",
+    "symbol": "₭"
+  },
+  {
+    "countryCode": "LV",
+    "country": "Latvia",
+    "code": "EUR",
+    "symbol": "€"
+  },
+  {
+    "countryCode": "LB",
+    "country": "Lebanon",
+    "code": "LBP",
+    "symbol": "ل.ل"
+  },
+  {
+    "countryCode": "LS",
+    "country": "Lesotho",
+    "code": "LSL",
+    "symbol": "L"
+  },
+  {
+    "countryCode": "LR",
+    "country": "Liberia",
+    "code": "LRD",
+    "symbol": "$"
+  },
+  {
+    "countryCode": "LY",
+    "country": "Libya",
+    "code": "LYD",
+    "symbol": "ل.د"
+  },
+  {
+    "countryCode": "LI",
+    "country": "Liechtenstein",
+    "code": "CHF",
+    "symbol": "Fr"
+  },
+  {
+    "countryCode": "LT",
+    "country": "Lithuania",
+    "code": "EUR",
+    "symbol": "€"
+  },
+  {
+    "countryCode": "LU",
+    "country": "Luxembourg",
+    "code": "EUR",
+    "symbol": "€"
+  },
+  {
+    "countryCode": "MO",
+    "country": "Macau",
+    "code": "MOP",
+    "symbol": "P"
+  },
+  {
+    "countryCode": "MG",
+    "country": "Madagascar",
+    "code": "MGA",
+    "symbol": "Ar"
+  },
+  {
+    "countryCode": "MW",
+    "country": "Malawi",
+    "code": "MWK",
+    "symbol": "MK"
+  },
+  {
+    "countryCode": "MY",
+    "country": "Malaysia",
+    "code": "MYR",
+    "symbol": "RM"
+  },
+  {
+    "countryCode": "MV",
+    "country": "Maldives",
+    "code": "MVR",
+    "symbol": ".ރ"
+  },
+  {
+    "countryCode": "ML",
+    "country": "Mali",
+    "code": "XOF",
+    "symbol": "Fr"
+  },
+  {
+    "countryCode": "MT",
+    "country": "Malta",
+    "code": "EUR",
+    "symbol": "€"
+  },
+  {
+    "countryCode": "MH",
+    "country": "Marshall Islands",
+    "code": "USD",
+    "symbol": "$"
+  },
+  {
+    "countryCode": "MQ",
+    "country": "Martinique",
+    "code": "EUR",
+    "symbol": "€"
+  },
+  {
+    "countryCode": "MR",
+    "country": "Mauritania",
+    "code": "MRU",
+    "symbol": "UM"
+  },
+  {
+    "countryCode": "MU",
+    "country": "Mauritius",
+    "code": "MUR",
+    "symbol": "₨"
+  },
+  {
+    "countryCode": "YT",
+    "country": "Mayotte",
+    "code": "EUR",
+    "symbol": "€"
+  },
+  {
+    "countryCode": "MX",
+    "country": "Mexico",
+    "code": "MXN",
+    "symbol": "$"
+  },
+  {
+    "countryCode": "FM",
+    "country": "Micronesia",
+    "code": "USD",
+    "symbol": "$"
+  },
+  {
+    "countryCode": "MD",
+    "country": "Moldova",
+    "code": "MDL",
+    "symbol": "L"
+  },
+  {
+    "countryCode": "MC",
+    "country": "Monaco",
+    "code": "EUR",
+    "symbol": "€"
+  },
+  {
+    "countryCode": "MN",
+    "country": "Mongolia",
+    "code": "MNT",
+    "symbol": "₮"
+  },
+  {
+    "countryCode": "ME",
+    "country": "Montenegro",
+    "code": "EUR",
+    "symbol": "€"
+  },
+  {
+    "countryCode": "MS",
+    "country": "Montserrat",
+    "code": "XCD",
+    "symbol": "$"
+  },
+  {
+    "countryCode": "MA",
+    "country": "Morocco",
+    "code": "MAD",
+    "symbol": "د.م."
+  },
+  {
+    "countryCode": "MZ",
+    "country": "Mozambique",
+    "code": "MZN",
+    "symbol": "MT"
+  },
+  {
+    "countryCode": "MM",
+    "country": "Myanmar",
+    "code": "MMK",
+    "symbol": "Ks"
+  },
+  {
+    "countryCode": "NA",
+    "country": "Namibia",
+    "code": "NAD",
+    "symbol": "$"
+  },
+  {
+    "countryCode": "NR",
+    "country": "Nauru",
+    "code": "AUD",
+    "symbol": "$"
+  },
+  {
+    "countryCode": "NP",
+    "country": "Nepal",
+    "code": "NPR",
+    "symbol": "₨"
+  },
+  {
+    "countryCode": "NL",
+    "country": "Netherlands",
+    "code": "EUR",
+    "symbol": "€"
+  },
+  {
+    "countryCode": "NC",
+    "country": "New Caledonia",
+    "code": "XPF",
+    "symbol": "₣"
+  },
+  {
+    "countryCode": "NZ",
+    "country": "New Zealand",
+    "code": "NZD",
+    "symbol": "$"
+  },
+  {
+    "countryCode": "NI",
+    "country": "Nicaragua",
+    "code": "NIO",
+    "symbol": "C$"
+  },
+  {
+    "countryCode": "NE",
+    "country": "Niger",
+    "code": "XOF",
+    "symbol": "Fr"
+  },
+  {
+    "countryCode": "NG",
+    "country": "Nigeria",
+    "code": "NGN",
+    "symbol": "₦"
+  },
+  {
+    "countryCode": "NU",
+    "country": "Niue",
+    "code": "NZD",
+    "symbol": "$"
+  },
+  {
+    "countryCode": "NF",
+    "country": "Norfolk Island",
+    "code": "AUD",
+    "symbol": "$"
+  },
+  {
+    "countryCode": "KP",
+    "country": "North Korea",
+    "code": "KPW",
+    "symbol": "₩"
+  },
+  {
+    "countryCode": "MK",
+    "country": "North Macedonia",
+    "code": "MKD",
+    "symbol": "den"
+  },
+  {
+    "countryCode": "MP",
+    "country": "Northern Mariana Islands",
+    "code": "USD",
+    "symbol": "$"
+  },
+  {
+    "countryCode": "NO",
+    "country": "Norway",
+    "code": "NOK",
+    "symbol": "kr"
+  },
+  {
+    "countryCode": "OM",
+    "country": "Oman",
+    "code": "OMR",
+    "symbol": "ر.ع."
+  },
+  {
+    "countryCode": "PK",
+    "country": "Pakistan",
+    "code": "PKR",
+    "symbol": "₨"
+  },
+  {
+    "countryCode": "PW",
+    "country": "Palau",
+    "code": "USD",
+    "symbol": "$"
+  },
+  {
+    "countryCode": "PS",
+    "country": "Palestine",
+    "code": "EGP",
+    "symbol": "E£"
+  },
+  {
+    "countryCode": "PA",
+    "country": "Panama",
+    "code": "PAB",
+    "symbol": "B/."
+  },
+  {
+    "countryCode": "PG",
+    "country": "Papua New Guinea",
+    "code": "PGK",
+    "symbol": "K"
+  },
+  {
+    "countryCode": "PY",
+    "country": "Paraguay",
+    "code": "PYG",
+    "symbol": "₲"
+  },
+  {
+    "countryCode": "PE",
+    "country": "Peru",
+    "code": "PEN",
+    "symbol": "S/ "
+  },
+  {
+    "countryCode": "PH",
+    "country": "Philippines",
+    "code": "PHP",
+    "symbol": "₱"
+  },
+  {
+    "countryCode": "PN",
+    "country": "Pitcairn Islands",
+    "code": "NZD",
+    "symbol": "$"
+  },
+  {
+    "countryCode": "PL",
+    "country": "Poland",
+    "code": "PLN",
+    "symbol": "zł"
+  },
+  {
+    "countryCode": "PT",
+    "country": "Portugal",
+    "code": "EUR",
+    "symbol": "€"
+  },
+  {
+    "countryCode": "PR",
+    "country": "Puerto Rico",
+    "code": "USD",
+    "symbol": "$"
+  },
+  {
+    "countryCode": "QA",
+    "country": "Qatar",
+    "code": "QAR",
+    "symbol": "ر.ق"
+  },
+  {
+    "countryCode": "CG",
+    "country": "Republic of the Congo",
+    "code": "XAF",
+    "symbol": "Fr"
+  },
+  {
+    "countryCode": "RE",
+    "country": "Réunion",
+    "code": "EUR",
+    "symbol": "€"
+  },
+  {
+    "countryCode": "RO",
+    "country": "Romania",
+    "code": "RON",
+    "symbol": "lei"
+  },
+  {
+    "countryCode": "RU",
+    "country": "Russia",
+    "code": "RUB",
+    "symbol": "₽"
+  },
+  {
+    "countryCode": "RW",
+    "country": "Rwanda",
+    "code": "RWF",
+    "symbol": "Fr"
+  },
+  {
+    "countryCode": "BL",
+    "country": "Saint Barthélemy",
+    "code": "EUR",
+    "symbol": "€"
+  },
+  {
+    "countryCode": "SH",
+    "country": "Saint Helena, Ascension and Tristan da Cunha",
+    "code": "GBP",
+    "symbol": "£"
+  },
+  {
+    "countryCode": "KN",
+    "country": "Saint Kitts and Nevis",
+    "code": "XCD",
+    "symbol": "$"
+  },
+  {
+    "countryCode": "LC",
+    "country": "Saint Lucia",
+    "code": "XCD",
+    "symbol": "$"
+  },
+  {
+    "countryCode": "MF",
+    "country": "Saint Martin",
+    "code": "EUR",
+    "symbol": "€"
+  },
+  {
+    "countryCode": "PM",
+    "country": "Saint Pierre and Miquelon",
+    "code": "EUR",
+    "symbol": "€"
+  },
+  {
+    "countryCode": "VC",
+    "country": "Saint Vincent and the Grenadines",
+    "code": "XCD",
+    "symbol": "$"
+  },
+  {
+    "countryCode": "WS",
+    "country": "Samoa",
+    "code": "WST",
+    "symbol": "T"
+  },
+  {
+    "countryCode": "SM",
+    "country": "San Marino",
+    "code": "EUR",
+    "symbol": "€"
+  },
+  {
+    "countryCode": "ST",
+    "country": "São Tomé and Príncipe",
+    "code": "STN",
+    "symbol": "Db"
+  },
+  {
+    "countryCode": "SA",
+    "country": "Saudi Arabia",
+    "code": "SAR",
+    "symbol": "ر.س"
+  },
+  {
+    "countryCode": "SN",
+    "country": "Senegal",
+    "code": "XOF",
+    "symbol": "Fr"
+  },
+  {
+    "countryCode": "RS",
+    "country": "Serbia",
+    "code": "RSD",
+    "symbol": "дин."
+  },
+  {
+    "countryCode": "SC",
+    "country": "Seychelles",
+    "code": "SCR",
+    "symbol": "₨"
+  },
+  {
+    "countryCode": "SL",
+    "country": "Sierra Leone",
+    "code": "SLE",
+    "symbol": "Le"
+  },
+  {
+    "countryCode": "SG",
+    "country": "Singapore",
+    "code": "SGD",
+    "symbol": "$"
+  },
+  {
+    "countryCode": "SX",
+    "country": "Sint Maarten",
+    "code": "ANG",
+    "symbol": "ƒ"
+  },
+  {
+    "countryCode": "SK",
+    "country": "Slovakia",
+    "code": "EUR",
+    "symbol": "€"
+  },
+  {
+    "countryCode": "SI",
+    "country": "Slovenia",
+    "code": "EUR",
+    "symbol": "€"
+  },
+  {
+    "countryCode": "SB",
+    "country": "Solomon Islands",
+    "code": "SBD",
+    "symbol": "$"
+  },
+  {
+    "countryCode": "SO",
+    "country": "Somalia",
+    "code": "SOS",
+    "symbol": "Sh"
+  },
+  {
+    "countryCode": "ZA",
+    "country": "South Africa",
+    "code": "ZAR",
+    "symbol": "R"
+  },
+  {
+    "countryCode": "GS",
+    "country": "South Georgia",
+    "code": "GBP",
+    "symbol": "£"
+  },
+  {
+    "countryCode": "KR",
+    "country": "South Korea",
+    "code": "KRW",
+    "symbol": "₩"
+  },
+  {
+    "countryCode": "SS",
+    "country": "South Sudan",
+    "code": "SSP",
+    "symbol": "£"
+  },
+  {
+    "countryCode": "ES",
+    "country": "Spain",
+    "code": "EUR",
+    "symbol": "€"
+  },
+  {
+    "countryCode": "LK",
+    "country": "Sri Lanka",
+    "code": "LKR",
+    "symbol": "Rs  රු"
+  },
+  {
+    "countryCode": "SD",
+    "country": "Sudan",
+    "code": "SDG",
+    "symbol": "ج.س"
+  },
+  {
+    "countryCode": "SR",
+    "country": "Suriname",
+    "code": "SRD",
+    "symbol": "$"
+  },
+  {
+    "countryCode": "SJ",
+    "country": "Svalbard and Jan Mayen",
+    "code": "NOK",
+    "symbol": "kr"
+  },
+  {
+    "countryCode": "SE",
+    "country": "Sweden",
+    "code": "SEK",
+    "symbol": "kr"
+  },
+  {
+    "countryCode": "CH",
+    "country": "Switzerland",
+    "code": "CHF",
+    "symbol": "Fr."
+  },
+  {
+    "countryCode": "SY",
+    "country": "Syria",
+    "code": "SYP",
+    "symbol": "£"
+  },
+  {
+    "countryCode": "TW",
+    "country": "Taiwan",
+    "code": "TWD",
+    "symbol": "$"
+  },
+  {
+    "countryCode": "TJ",
+    "country": "Tajikistan",
+    "code": "TJS",
+    "symbol": "ЅМ"
+  },
+  {
+    "countryCode": "TZ",
+    "country": "Tanzania",
+    "code": "TZS",
+    "symbol": "Sh"
+  },
+  {
+    "countryCode": "TH",
+    "country": "Thailand",
+    "code": "THB",
+    "symbol": "฿"
+  },
+  {
+    "countryCode": "TL",
+    "country": "Timor-Leste",
+    "code": "USD",
+    "symbol": "$"
+  },
+  {
+    "countryCode": "TG",
+    "country": "Togo",
+    "code": "XOF",
+    "symbol": "Fr"
+  },
+  {
+    "countryCode": "TK",
+    "country": "Tokelau",
+    "code": "NZD",
+    "symbol": "$"
+  },
+  {
+    "countryCode": "TO",
+    "country": "Tonga",
+    "code": "TOP",
+    "symbol": "T$"
+  },
+  {
+    "countryCode": "TT",
+    "country": "Trinidad and Tobago",
+    "code": "TTD",
+    "symbol": "$"
+  },
+  {
+    "countryCode": "TN",
+    "country": "Tunisia",
+    "code": "TND",
+    "symbol": "د.ت"
+  },
+  {
+    "countryCode": "TR",
+    "country": "Turkey",
+    "code": "TRY",
+    "symbol": "₺"
+  },
+  {
+    "countryCode": "TM",
+    "country": "Turkmenistan",
+    "code": "TMT",
+    "symbol": "m"
+  },
+  {
+    "countryCode": "TC",
+    "country": "Turks and Caicos Islands",
+    "code": "USD",
+    "symbol": "$"
+  },
+  {
+    "countryCode": "TV",
+    "country": "Tuvalu",
+    "code": "AUD",
+    "symbol": "$"
+  },
+  {
+    "countryCode": "UG",
+    "country": "Uganda",
+    "code": "UGX",
+    "symbol": "Sh"
+  },
+  {
+    "countryCode": "UA",
+    "country": "Ukraine",
+    "code": "UAH",
+    "symbol": "₴"
+  },
+  {
+    "countryCode": "AE",
+    "country": "United Arab Emirates",
+    "code": "AED",
+    "symbol": "د.إ"
+  },
+  {
+    "countryCode": "GB",
+    "country": "United Kingdom",
+    "code": "GBP",
+    "symbol": "£"
+  },
+  {
+    "countryCode": "US",
+    "country": "United States",
+    "code": "USD",
+    "symbol": "$"
+  },
+  {
+    "countryCode": "UM",
+    "country": "United States Minor Outlying Islands",
+    "code": "USD",
+    "symbol": "$"
+  },
+  {
+    "countryCode": "VI",
+    "country": "United States Virgin Islands",
+    "code": "USD",
+    "symbol": "$"
+  },
+  {
+    "countryCode": "UY",
+    "country": "Uruguay",
+    "code": "UYU",
+    "symbol": "$"
+  },
+  {
+    "countryCode": "UZ",
+    "country": "Uzbekistan",
+    "code": "UZS",
+    "symbol": "so'm"
+  },
+  {
+    "countryCode": "VU",
+    "country": "Vanuatu",
+    "code": "VUV",
+    "symbol": "Vt"
+  },
+  {
+    "countryCode": "VA",
+    "country": "Vatican City",
+    "code": "EUR",
+    "symbol": "€"
+  },
+  {
+    "countryCode": "VE",
+    "country": "Venezuela",
+    "code": "VES",
+    "symbol": "Bs.S."
+  },
+  {
+    "countryCode": "VN",
+    "country": "Vietnam",
+    "code": "VND",
+    "symbol": "₫"
+  },
+  {
+    "countryCode": "WF",
+    "country": "Wallis and Futuna",
+    "code": "XPF",
+    "symbol": "₣"
+  },
+  {
+    "countryCode": "EH",
+    "country": "Western Sahara",
+    "code": "DZD",
+    "symbol": "دج"
+  },
+  {
+    "countryCode": "YE",
+    "country": "Yemen",
+    "code": "YER",
+    "symbol": "﷼"
+  },
+  {
+    "countryCode": "ZM",
+    "country": "Zambia",
+    "code": "ZMW",
+    "symbol": "ZK"
+  },
+  {
+    "countryCode": "ZW",
+    "country": "Zimbabwe",
+    "code": "ZWL",
+    "symbol": "$"
+  }
+]

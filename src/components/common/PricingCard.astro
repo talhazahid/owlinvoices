@@ -1,0 +1,30 @@
+---
+interface Props {
+  name: string;
+  price: string;
+  note: string;
+  featured?: boolean;
+  items: string[];
+}
+
+const { name, price, note, featured = false, items } = Astro.props as Props;
+---
+
+<article class={`pricing-card-panel ${featured ? "pricing-card-featured" : ""}`}>
+  <div class="pricing-card-head">
+    <span class="pricing-card-plan">{name}</span>
+    <h3>{price}<small>/mo</small></h3>
+    <p>{note}</p>
+  </div>
+
+  <ul class="pricing-card-list">
+    {items.map((item) => <li>{item}</li>)}
+  </ul>
+
+  <a
+    class={`ui-button ${featured ? "ui-button-primary" : "ui-button-secondary"}`}
+    href={featured ? "/dashboard" : "/create-an-invoice-free#new"}
+  >
+    {featured ? "Upgrade to Pro" : "Start Free"}
+  </a>
+</article>

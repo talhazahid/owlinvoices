@@ -1,0 +1,62 @@
+# Owl Invoices
+
+> Owl Invoices is a web app for creating invoices online, signing in with Google, landing in a dashboard, and using a large library of calculators for finance, tax, pricing, payroll, and everyday business workflows.
+
+Owl Invoices supports two main product paths:
+
+1. Free invoice creation for guests and signed-in users.
+2. A calculator library with thousands of routes, including VAT, paycheck, mortgage, loan, discount, and reimbursement tools.
+
+Users can start from the homepage, create a free invoice, or continue with Google. After sign-up or sign-in, users are directed to the dashboard experience at `/invoices`, and can create a new invoice from `/dashboard` or `/create-an-invoice-free#new`.
+
+## Core product pages
+
+- [Homepage](https://owlinvoices.com/): Main overview of invoice creation, sign-in, dashboard workflow, and calculators.
+- [Create Free Invoice](https://owlinvoices.com/create-an-invoice-free): Guest-friendly invoice editor and the main entry point for invoice creation.
+- [Invoice Dashboard](https://owlinvoices.com/invoices): Signed-in dashboard where users manage invoices after continuing with Google.
+- [New Invoice Dashboard](https://owlinvoices.com/dashboard): Signed-in invoice workspace for starting a new invoice.
+- [Invoice Generator](https://owlinvoices.com/invoice-generator): Product page for the invoice-generation workflow.
+- [Free Invoice Template](https://owlinvoices.com/free-invoice-template): Landing page for template-led invoice creation.
+- [Freelance Invoice Template](https://owlinvoices.com/freelance-invoice-template): Template page tailored to freelancers.
+- [Consulting Invoice Template](https://owlinvoices.com/consulting-invoice-template): Template page tailored to consultants.
+- [Pricing](https://owlinvoices.com/pricing): Product pricing and plan information.
+- [Help](https://owlinvoices.com/help): Support and product guidance page.
+
+## Dashboard and auth flow
+
+- [Continue with Google entry point](https://owlinvoices.com/): Primary sign-up and sign-in entry point from the header.
+- [Post-sign-in dashboard](https://owlinvoices.com/invoices): Users land here after sign-up or sign-in and can manage invoice records.
+- [Customers](https://owlinvoices.com/customers): Signed-in customer list view for invoice workflows.
+- [Settings](https://owlinvoices.com/settings): Signed-in account and workspace settings.
+
+## Calculator hub
+
+- [Calculator Hub](https://owlinvoices.com/calculator): Main calculator index and discovery page.
+
+## Top calculators
+
+- [VAT Calculator](https://owlinvoices.com/vat-calculator): General VAT calculation workflow and country-specific VAT entry points.
+- [Paycheck Calculator](https://owlinvoices.com/paycheck-calculator): Estimate paycheck outcomes from payroll inputs.
+- [Discount Calculator](https://owlinvoices.com/discount-calculator): Calculate discounts, sale prices, and savings.
+- [Mortgage Calculator](https://owlinvoices.com/calculator/mortgage-calculator): Monthly payment, interest, amortization, and mortgage breakdowns.
+- [Loan Calculator](https://owlinvoices.com/calculator/loan-calculator): Loan payment and borrowing cost calculations.
+- [Auto Loan Calculator](https://owlinvoices.com/calculator/auto-loan-calculator): Vehicle financing payment and total-cost estimation.
+- [Retirement Calculator](https://owlinvoices.com/calculator/retirement-calculator): Savings growth and retirement projection planning.
+- [Sales Tax Calculator](https://owlinvoices.com/calculator/sales-tax-calculator): Sales-tax additions and reverse-calculation workflows.
+- [Take-Home Paycheck Calculator](https://owlinvoices.com/calculator/take-home-paycheck-calculator): Net-pay estimation with paycheck-style outputs.
+
+## VAT guidance
+
+The [VAT Calculator](https://owlinvoices.com/vat-calculator) accepts the rate that applies to the relevant country or transaction. Country-specific legacy URLs redirect to this canonical calculator and should not be treated as separate pages.
+
+## Policies and trust pages
+
+- [Privacy](https://owlinvoices.com/privacy): Privacy policy.
+- [Terms](https://owlinvoices.com/terms): Terms of service.
+
+## Notes for agents
+
+- The invoice product and the calculator library are both first-class parts of the site.
+- If the user asks about creating, editing, saving, downloading, or managing invoices, prioritize invoice and dashboard pages.
+- If the user asks about numeric estimators, payroll, tax, mortgage, loan, discount, reimbursement, or VAT, prioritize the calculator hub and calculator detail pages.
+- For account creation or sign-in questions, note that users typically continue with Google and then land in the dashboard at `/invoices`.

@@ -1,0 +1,366 @@
+---
+import type { CalculatorPageContent } from "../../data/calculatorContent";
+
+interface Props {
+  content: CalculatorPageContent;
+  similarCalculators?: { name: string; href: string }[];
+  hideFaqCard?: boolean;
+}
+
+const { content, similarCalculators = [], hideFaqCard = false } = Astro.props as Props;
+const toId = (value: string) =>
+  value
+    .toLowerCase()
+    .replace(/&/g, "and")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+const sectionsWithIds = content.sections.map((section) => ({
+  ...section,
+  id: section.id || toId(section.heading)
+}));
+---
+
+<section class="calculator-article-shell">
+  <div class:list={["calculator-article-sidebar-row", { "has-similar-calculators": similarCalculators.length > 0 }]}>
+    <nav class="calculator-toc-card calculator-article-table-of-contents" aria-labelledby="calculator-toc-heading">
+      <h2 id="calculator-toc-heading">Table of contents</h2>
+      <ul>
+        {sectionsWithIds.map((section) => (
+          <li><a href={`#${section.id}`}>{section.heading}</a></li>
+        ))}
+        {!hideFaqCard && <li><a href="#calculator-faq-heading">FAQs</a></li>}
+      </ul>
+    </nav>
+
+    {similarCalculators.length > 0 && (
+      <aside class="calculator-similar-card" aria-label="Similar calculators">
+        <h2>Check out {similarCalculators.length} similar calculators</h2>
+        <div>
+          {similarCalculators.map((related) => (
+            <a href={related.href}>
+              <span>{related.name}</span>
+              <strong aria-hidden="true">-></strong>
+            </a>
+          ))}
+        </div>
+      </aside>
+    )}
+  </div>
+
+  <article class="calculator-article-card">
+    {
+      sectionsWithIds.map((section) => (
+        <section class="calculator-article-section" id={section.id}>
+          <h2>{section.heading}</h2>
+          {section.paragraphs?.map((paragraph) => <p>{paragraph}</p>)}
+          {section.bullets && section.bullets.length > 0 && (
+            <ul>
+              {section.bullets.map((bullet) => <li>{bullet}</li>)}
+            </ul>
+          )}
+          {section.links && section.links.length > 0 && (
+            <div class="calculator-article-links" aria-label={`${section.heading} links`}>
+              {section.links.map((link) => (
+                <a href={link.href} class="calculator-article-link">
+                  <strong>{link.label}</strong>
+                  <span>{link.description}</span>
+                </a>
+              ))}
+            </div>
+          )}
+          {section.subSections?.map((subSection) => (
+            <div class="calculator-article-subsection">
+              <h3>{subSection.heading}</h3>
+              {subSection.paragraphs?.map((paragraph) => <p>{paragraph}</p>)}
+              {subSection.bullets && subSection.bullets.length > 0 && (
+                <ul>
+                  {subSection.bullets.map((bullet) => <li>{bullet}</li>)}
+                </ul>
+              )}
+            </div>
+          ))}
+        </section>
+      ))
+    }
+  </article>
+
+  {!hideFaqCard && (
+    <section class="calculator-faq-card" aria-labelledby="calculator-faq-heading">
+      <div class="calculator-faq-header">
+        <h2 id="calculator-faq-heading">Frequently asked questions</h2>
+        <p>{content.faqIntro}</p>
+      </div>
+      <div class="calculator-faq-list">
+        {
+          content.faqs.map((item, index) => (
+            <details class="calculator-faq-item" name="calculator-faq">
+              <summary id={`calculator-faq-summary-${index}`}>{item.question}</summary>
+              <div class="calculator-faq-answer" aria-labelledby={`calculator-faq-summary-${index}`}>
+                {item.answer.split("\n\n").map((paragraph) => <p>{paragraph}</p>)}
+              </div>
+            </details>
+          ))
+        }
+      </div>
+    </section>
+  )}
+</section>
+
+<style>
+  .calculator-article-shell {
+    display: grid;
+    gap: 28px;
+    margin-top: 36px;
+    grid-column: 1 / -1;
+  }
+  .calculator-article-sidebar-row {
+    display: grid;
+    gap: 20px;
+  }
+  .calculator-article-card,
+  .calculator-toc-card,
+  .calculator-faq-card,
+  .calculator-similar-card {
+    border: 1px solid #e5ebf5;
+    border-radius: 28px;
+    background: #fff;
+    padding: clamp(24px, 3vw, 40px);
+    box-shadow: 0 16px 48px rgba(15, 23, 42, 0.05);
+  }
+  .calculator-faq-card {
+    width: min(100%, 700px);
+    margin-right: auto;
+    margin-left: auto;
+  }
+  .calculator-toc-card {
+    padding-top: 28px;
+    padding-bottom: 28px;
+  }
+  .calculator-similar-card {
+    display: grid;
+    gap: 8px;
+    align-content: start;
+    padding-top: 18px;
+    padding-bottom: 18px;
+  }
+  .calculator-toc-card h2 {
+    margin: 0 0 14px;
+    color: #0f172a;
+    font-size: 1.35rem;
+    font-weight: 500;
+    line-height: 1.25;
+  }
+  .calculator-similar-card h2 {
+    margin: 0 0 10px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: #fff4cc;
+    color: #1f2937;
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.3;
+  }
+  .calculator-toc-card ul {
+    display: grid;
+    gap: 9px;
+    margin: 0;
+    padding-left: 18px;
+  }
+  .calculator-toc-card li {
+    color: #c7d2fe;
+  }
+  .calculator-toc-card a {
+    color: #1d4ed8;
+    font-size: .95rem;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .calculator-toc-card a:hover,
+  .calculator-toc-card a:focus-visible {
+    color: #0f172a;
+  }
+  .calculator-similar-card div {
+    display: grid;
+  }
+  .calculator-similar-card a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 0;
+    color: #0f172a;
+    text-decoration: none;
+  }
+  .calculator-similar-card a + a {
+    border-top: 1px solid #edf2f7;
+  }
+  .calculator-similar-card a span {
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.35;
+  }
+  .calculator-similar-card a strong {
+    color: #2563eb;
+    font-size: 1rem;
+    font-weight: 500;
+    flex: 0 0 auto;
+  }
+  .calculator-similar-card a:hover span,
+  .calculator-similar-card a:focus-visible span {
+    color: #2563eb;
+  }
+  .calculator-similar-card a:focus-visible {
+    outline: none;
+  }
+  .calculator-article-section + .calculator-article-section {
+    margin-top: 34px;
+    padding-top: 34px;
+    border-top: 1px solid #edf2f7;
+  }
+  .calculator-article-section {
+    scroll-margin-top: calc(var(--site-header-height, 72px) + 20px);
+  }
+  .calculator-article-card h2,
+  .calculator-faq-card h2 {
+    margin: 0 0 14px;
+    color: #0f172a;
+    font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+    font-weight: 500;
+    line-height: 1.18;
+    letter-spacing: -0.02em;
+  }
+  .calculator-article-card h3 {
+    margin: 22px 0 10px;
+    color: #1e293b;
+    font-size: 1.15rem;
+    font-weight: 500;
+    line-height: 1.3;
+  }
+  .calculator-article-card p,
+  .calculator-faq-card p {
+    margin: 0 0 14px;
+    color: #475569;
+    font-size: 1rem;
+    line-height: 1.78;
+  }
+  .calculator-article-card ul {
+    margin: 0;
+    padding-left: 20px;
+    color: #334155;
+    display: grid;
+    gap: 10px;
+    line-height: 1.72;
+  }
+  .calculator-article-subsection:last-child p:last-child,
+  .calculator-article-section > p:last-child {
+    margin-bottom: 0;
+  }
+  .calculator-article-links {
+    display: grid;
+    gap: 12px;
+    margin-top: 18px;
+  }
+  .calculator-article-link {
+    display: grid;
+    gap: 4px;
+    padding: 16px 18px;
+    border-radius: 16px;
+    border: 1px solid #dbe4f0;
+    background: #f8fbff;
+    color: inherit;
+    text-decoration: none;
+    transition: border-color .18s ease, transform .18s ease, box-shadow .18s ease;
+  }
+  .calculator-article-link strong {
+    color: #0f172a;
+    font-size: 1rem;
+  }
+  .calculator-article-link span {
+    color: #475569;
+    font-size: .95rem;
+    line-height: 1.6;
+  }
+  .calculator-article-link:hover,
+  .calculator-article-link:focus-visible {
+    border-color: #4f46e5;
+    box-shadow: 0 12px 28px rgba(79, 70, 229, 0.12);
+    transform: translateY(-1px);
+    outline: none;
+  }
+  .calculator-faq-header {
+    margin-bottom: 18px;
+  }
+  .calculator-faq-list {
+    display: grid;
+    gap: 12px;
+  }
+  .calculator-faq-item {
+    border: 1px solid #d8e0ec;
+    border-radius: 16px;
+    background: #fcfdff;
+    overflow: hidden;
+  }
+  .calculator-faq-item summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 18px 20px;
+    color: #0f172a;
+    font-weight: 500;
+    line-height: 1.45;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .calculator-faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+  .calculator-faq-item summary:focus-visible {
+    outline: 2px solid #4f46e5;
+    outline-offset: -2px;
+  }
+  .calculator-faq-item summary::after {
+    content: "+";
+    color: #4f46e5;
+    font-size: 1.2rem;
+    font-weight: 500;
+    flex: 0 0 auto;
+  }
+  .calculator-faq-item[open] summary::after {
+    content: "-";
+  }
+  .calculator-faq-item[open] summary {
+    border-bottom: 1px solid #e4eaf4;
+    background: #f8fbff;
+  }
+  .calculator-faq-answer {
+    padding: 16px 20px 18px;
+  }
+  .calculator-faq-answer p:last-child {
+    margin-bottom: 0;
+  }
+  @media (min-width: 920px) {
+    .calculator-article-sidebar-row.has-similar-calculators {
+      grid-template-columns: minmax(0, 1.55fr) minmax(280px, .85fr);
+      align-items: start;
+    }
+  }
+  @media (max-width: 680px) {
+    .calculator-article-shell {
+      margin-top: 28px;
+      gap: 20px;
+    }
+    .calculator-article-card,
+    .calculator-toc-card,
+    .calculator-faq-card,
+    .calculator-similar-card {
+      border-radius: 22px;
+      padding: 22px 18px;
+    }
+    .calculator-faq-item summary,
+    .calculator-faq-answer {
+      padding-left: 16px;
+      padding-right: 16px;
+    }
+  }
+</style>

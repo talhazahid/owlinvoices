@@ -1,0 +1,4 @@
+---
+import Page from "../../components/calculator/FocusedCalculatorPage.astro";
+---
+<Page title="Hourly Rate Calculator" description="Set a sustainable freelance hourly rate from your income goal, expenses, schedule, and billable utilization." operation="hourly-rate" fields={[{id:"income",label:"Desired annual income",value:75000,prefix:"$"},{id:"expenses",label:"Annual business expenses",value:15000,prefix:"$"},{id:"weeks",label:"Working weeks",value:46,suffix:"weeks"},{id:"hours",label:"Hours per week",value:40,suffix:"hours"},{id:"utilization",label:"Billable utilization",value:65,suffix:"%"}]} note="Include non-billable administration, sales, leave, and professional development time." />

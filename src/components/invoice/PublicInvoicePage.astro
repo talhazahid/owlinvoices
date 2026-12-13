@@ -1,0 +1,96 @@
+---
+import { siteIdentity } from "../../data/site";
+---
+
+<section class="public-invoice-shell" data-public-invoice-root>
+  <header class="public-invoice-topbar">
+    <a class="site-brandmark" href="/">
+      <img class="site-brandmark-logo" src={siteIdentity.logoPath} alt={siteIdentity.name} width="129" height="40" />
+    </a>
+    <p class="public-invoice-note" data-public-status>Loading invoice...</p>
+  </header>
+
+  <div class="public-invoice-card">
+    <div class="public-invoice-empty" data-public-empty>
+      <h1>Hosted Invoice</h1>
+      <p>
+        Open this page with a valid invoice token after saving from the invoice editor, for example
+        `/invoice?token=abc123` or `/invoice/abc123`.
+      </p>
+    </div>
+
+    <article class="public-invoice-document" hidden data-public-document>
+      <div class="public-invoice-header">
+        <div class="public-invoice-brand">
+          <img class="public-invoice-logo" alt="Company logo" data-public-logo hidden />
+          <div class="public-invoice-logo-fallback" data-public-logo-fallback>IN</div>
+        </div>
+        <div class="public-invoice-titleblock">
+          <div class="invoice-theme-badge" data-public-invoice-number>INV-001</div>
+          <h1 data-public-title>INVOICE</h1>
+        </div>
+      </div>
+
+      <div class="public-invoice-meta-grid">
+        <section class="public-invoice-section">
+          <span>From</span>
+          <h2 data-public-company-name>Your Company</h2>
+          <p data-public-company-owner></p>
+          <p data-public-company-address></p>
+          <p data-public-company-country></p>
+        </section>
+
+        <section class="public-invoice-section">
+          <span>Bill To</span>
+          <h2 data-public-client-name>Client Company</h2>
+          <p data-public-client-address></p>
+          <p data-public-client-country></p>
+        </section>
+
+        <section class="public-invoice-section">
+          <span>Dates</span>
+          <p><strong>Invoice:</strong> <span data-public-invoice-date></span></p>
+          <p><strong>Due:</strong> <span data-public-due-date></span></p>
+        </section>
+      </div>
+
+      <div class="public-invoice-table-wrap">
+        <table class="public-invoice-table">
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Qty</th>
+              <th>Rate</th>
+              <th>Tax</th>
+              <th>Amount</th>
+            </tr>
+          </thead>
+          <tbody data-public-items></tbody>
+        </table>
+      </div>
+
+      <div class="public-invoice-summary">
+        <div class="public-invoice-notes">
+          <span>Notes</span>
+          <p data-public-notes></p>
+        </div>
+        <div class="public-invoice-totals">
+          <div>
+            <span>Subtotal</span>
+            <strong data-public-subtotal></strong>
+          </div>
+          <div>
+            <span>Tax</span>
+            <strong data-public-tax></strong>
+          </div>
+          <div class="public-invoice-total-row">
+            <span>Total</span>
+            <strong data-public-grand></strong>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<script type="module" src="/scripts/public-invoice.js"></script>

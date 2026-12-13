@@ -1,0 +1,608 @@
+---
+import { siteIdentity } from "../../data/site";
+
+interface Props {
+  createHref?: string;
+  sticky?: boolean;
+}
+
+const { createHref = "/create-an-invoice-free#new", sticky = true } = Astro.props as Props;
+const pathname = Astro.url.pathname === "/" ? "/" : Astro.url.pathname.replace(/\/+$/, "");
+const createPath = createHref.split(/[?#]/)[0] || "/create-an-invoice-free";
+const calculatorPaths = ["/calculator", "/vat-calculator", "/discount-calculator", "/paycheck-calculator"];
+const isActive = (path: string) => {
+  const normalized = path === "/" ? "/" : path.replace(/\/+$/, "");
+  return pathname === normalized;
+};
+const isCalculatorActive = calculatorPaths.includes(pathname) || pathname.startsWith("/calculator/");
+---
+
+<header class="site-header-shell" data-site-header>
+  <div class="site-header-frame">
+    <a class="site-brandmark" href="/">
+      <img class="site-brandmark-logo" src={siteIdentity.logoPath} alt={siteIdentity.name} width="129" height="40" />
+    </a>
+
+    <nav class="site-header-nav" aria-label="Primary">
+      <a class={`site-header-link ${isActive("/") ? "is-active" : ""}`} href="/">Home</a>
+      <a class={`site-header-link ${isActive(createPath) ? "is-active" : ""}`} href={createHref}>
+        Create Free Invoice
+      </a>
+      <a class={`site-header-link ${isCalculatorActive ? "is-active" : ""}`} href="/calculator">Calculators</a>
+    </nav>
+
+    <div class="site-header-actions">
+      <button class="site-google-signin" type="button" data-google-signin>
+        <img src="/icons/google.svg" alt="Google" width="18" height="18" aria-hidden="true" />
+        <span data-google-signin-label>Continue with Google</span>
+      </button>
+
+      <div class="site-account-menu" data-dashboard-menu hidden>
+        <a class="site-dashboard-link" href="/invoices" rel="nofollow">Dashboard</a>
+        <div class="site-account-dropdown">
+          <button type="button" data-google-logout>Logout</button>
+        </div>
+      </div>
+
+      <button
+        class="site-mobile-menu-toggle"
+        type="button"
+        data-mobile-menu-open
+        aria-label="Open menu"
+        aria-controls="site-mobile-menu"
+        aria-expanded="false"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="site-mobile-menu-overlay" data-mobile-menu-overlay hidden></div>
+<aside class="site-mobile-menu" id="site-mobile-menu" data-mobile-menu hidden aria-hidden="true">
+  <div class="site-mobile-menu-head">
+    <a class="site-brandmark" href="/">
+      <img class="site-brandmark-logo" src={siteIdentity.logoPath} alt={siteIdentity.name} width="129" height="40" />
+    </a>
+    <button class="site-mobile-menu-close" type="button" data-mobile-menu-close aria-label="Close menu">×</button>
+  </div>
+
+  <nav class="site-mobile-menu-nav" aria-label="Mobile primary">
+    <a class={`site-mobile-link ${isActive("/") ? "is-active" : ""}`} href="/" data-mobile-nav-link>Home</a>
+    <a class={`site-mobile-link ${isActive(createPath) ? "is-active" : ""}`} href={createHref} data-mobile-nav-link>
+      Create Free Invoice
+    </a>
+
+    <a class={`site-mobile-link ${isCalculatorActive ? "is-active" : ""}`} href="/calculator" data-mobile-nav-link>
+      Calculators
+    </a>
+
+    <a class="site-mobile-link" href="/invoices" rel="nofollow" data-mobile-dashboard-link hidden data-mobile-nav-link>
+      Dashboard
+    </a>
+  </nav>
+
+  <div class="site-mobile-menu-footer">
+    <button class="site-google-signin site-mobile-signin" type="button" data-google-signin>
+      <img src="/icons/google.svg" alt="Google" width="18" height="18" aria-hidden="true" />
+      <span data-google-signin-label>Continue with Google</span>
+    </button>
+
+    <button class="site-mobile-logout" type="button" data-google-logout hidden>Logout</button>
+  </div>
+</aside>
+
+<script is:inline>
+  (() => {
+    const GOOGLE_CLIENT_ID = "751883954481-0miqv5p2h0s9oi930mft72d227sh6c7r.apps.googleusercontent.com";
+    const GOOGLE_SCRIPT_SRC = "https://accounts.google.com/gsi/client";
+    const STORAGE_KEY = "invos.google.session";
+    const SESSION_REFRESH_SKEW_MS = 5 * 60 * 1000;
+    const DRAFT_STORE_KEY = "invos.invoice.drafts.v2";
+    const ACTIVE_DRAFT_KEY = "invos.invoice.active.v2";
+    const API_BASE = window.__INVOS_API_BASE__ || (
+      ["localhost", "127.0.0.1"].includes(window.location.hostname)
+        ? "http://127.0.0.1:4000/api/v1"
+        : "/api/v1"
+    );
+    const buttons = Array.from(document.querySelectorAll("[data-google-signin]"));
+    const labels = Array.from(document.querySelectorAll("[data-google-signin-label]"));
+    const dashboardMenu = document.querySelector("[data-dashboard-menu]");
+    const logoutButtons = Array.from(document.querySelectorAll("[data-google-logout]"));
+    const mobileDashboardLink = document.querySelector("[data-mobile-dashboard-link]");
+    if (buttons.length === 0 || labels.length === 0 || !dashboardMenu || logoutButtons.length === 0) return;
+
+    const mobileMenu = document.querySelector("[data-mobile-menu]");
+    const mobileMenuOverlay = document.querySelector("[data-mobile-menu-overlay]");
+    const openMobileMenuButton = document.querySelector("[data-mobile-menu-open]");
+    const closeMobileMenuButton = document.querySelector("[data-mobile-menu-close]");
+    const mobileNavLinks = Array.from(document.querySelectorAll("[data-mobile-nav-link]"));
+
+    const setMenuOpen = (open) => {
+      if (!mobileMenu || !mobileMenuOverlay || !openMobileMenuButton) return;
+      openMobileMenuButton.setAttribute("aria-expanded", open ? "true" : "false");
+      mobileMenu.hidden = false;
+      mobileMenuOverlay.hidden = false;
+      mobileMenu.classList.toggle("is-open", open);
+      mobileMenuOverlay.classList.toggle("is-open", open);
+      mobileMenu.setAttribute("aria-hidden", open ? "false" : "true");
+      if (!open) {
+        window.setTimeout(() => {
+          if (!mobileMenu.classList.contains("is-open")) {
+            mobileMenu.hidden = true;
+            mobileMenuOverlay.hidden = true;
+          }
+        }, 220);
+      }
+    };
+
+    if (openMobileMenuButton && closeMobileMenuButton && mobileMenuOverlay) {
+      openMobileMenuButton.addEventListener("click", () => setMenuOpen(true));
+      closeMobileMenuButton.addEventListener("click", () => setMenuOpen(false));
+      mobileMenuOverlay.addEventListener("click", () => setMenuOpen(false));
+      mobileNavLinks.forEach((node) => {
+        node.addEventListener("click", () => setMenuOpen(false));
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+          setMenuOpen(false);
+        }
+      });
+    }
+
+    const readSession = () => {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+      } catch {
+        return null;
+      }
+    };
+
+    const writeSession = (value) => {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(value));
+    };
+
+    const clearSession = () => {
+      localStorage.removeItem(STORAGE_KEY);
+    };
+
+    let promptLogin = null;
+    let refreshSession = null;
+    let pendingTokenRequest = null;
+    let tokenClient = null;
+    let googleReadyPromise = null;
+
+    const clearSessionState = () => {
+      clearSession();
+      setLoggedInState(false);
+      setMenuOpen(false);
+    };
+
+    const sessionNeedsRefresh = (session) => {
+      const expiresAt = Number(session?.expiresAt || 0);
+      if (!expiresAt) return true;
+      return Date.now() >= expiresAt - SESSION_REFRESH_SKEW_MS;
+    };
+
+    const fetchGoogleUser = async (accessToken) => {
+      const response = await fetch("https://www.googleapis.com/oauth2/v3/userinfo", {
+        headers: {
+          Authorization: `Bearer ${accessToken}`
+        }
+      });
+      if (!response.ok) {
+        throw new Error("Google userinfo request failed.");
+      }
+      const user = await response.json();
+      const email = String(user?.email || "").trim();
+      if (!email) {
+        throw new Error("Google profile is missing email.");
+      }
+      return {
+        name: String(user?.name || "").trim(),
+        email,
+        firstName: String(user?.given_name || "").trim(),
+        lastName: String(user?.family_name || "").trim(),
+        avatarUrl: String(user?.picture || "").trim(),
+        userId: String(user?.sub || "").trim()
+      };
+    };
+
+    const syncGoogleSession = async (accessToken) => {
+      const response = await fetch(`${API_BASE}/auth/google/session`, {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          "x-user-token": accessToken
+        },
+        body: JSON.stringify({})
+      });
+      if (!response.ok) {
+        throw new Error("google_session_sync_failed");
+      }
+      const data = await response.json();
+      const user = data?.user || {};
+      return {
+        userId: String(user?.id || "").trim(),
+        name: String(user?.name || "").trim(),
+        email: String(user?.email || "").trim(),
+        firstName: String(user?.firstName || "").trim(),
+        lastName: String(user?.lastName || "").trim(),
+        avatarUrl: String(user?.avatarUrl || "").trim(),
+        isAdmin: data?.isAdmin === true,
+        isNewUser: data?.isNewUser === true
+      };
+    };
+
+    const getDraftKey = (scope) => `${DRAFT_STORE_KEY}.${scope}`;
+    const getActiveDraftKey = (scope) => `${ACTIVE_DRAFT_KEY}.${scope}`;
+
+    const getUserScope = (email) => {
+      const normalized = String(email || "").trim().toLowerCase();
+      return normalized ? `u:${encodeURIComponent(normalized)}` : "guest";
+    };
+
+    const readScopedDraftStore = (scope) => {
+      try {
+        return JSON.parse(localStorage.getItem(getDraftKey(scope)) || "{}");
+      } catch {
+        return {};
+      }
+    };
+
+    const isSeedDraftRecord = (record) => {
+      if (!record?.state || record?.remoteMeta?.id) return false;
+
+      const state = record.state;
+      const company = state.company || {};
+      const client = state.client || {};
+      const items = Array.isArray(state.items) ? state.items : [];
+      const paymentMethods = Array.isArray(state.paymentMethods) ? state.paymentMethods : [];
+      const hiddenColumns = Array.isArray(state.hiddenColumns) ? state.hiddenColumns : [];
+      const customColumns = Array.isArray(state.customColumns) ? state.customColumns : [];
+      const adjustments = Array.isArray(state.adjustments) ? state.adjustments : [];
+
+      if (
+        String(state.title || "").trim() !== "Invoice" ||
+        String(company.name || "").trim() !== "My Brand Name" ||
+        String(company.owner || "").trim() !== "Your Name" ||
+        String(company.address || "").trim() !== "123 Business Avenue" ||
+        String(company.country || "").trim() !== "United States" ||
+        String(client.company || "").trim() !== "Customer Name" ||
+        String(client.address || "").trim() !== "456 Client Street" ||
+        String(client.country || "").trim() !== "United States" ||
+        String(state.notes || "").trim() !== "Thank you for your business." ||
+        String(state.terms || "").trim() !== "Payment due within 14 days." ||
+        String(state.logo || "").trim() !== ""
+      ) {
+        return false;
+      }
+
+      if (paymentMethods.length > 0 || hiddenColumns.length > 0 || customColumns.length > 0) {
+        return false;
+      }
+
+      const hasMeaningfulAdjustment = adjustments.some((adjustment) => {
+        const value = Number(adjustment?.value || 0);
+        return Number.isFinite(value) && value !== 0;
+      });
+      if (hasMeaningfulAdjustment || items.length !== 2) {
+        return false;
+      }
+
+      const [first, second] = items;
+      return (
+        String(first?.description || "").trim() === "Brand strategy sprint" &&
+        Number(first?.quantity || 0) === 1 &&
+        Number(first?.rate || 0) === 1200 &&
+        Number(first?.tax || 0) === 0 &&
+        String(second?.description || "").trim() === "UI invoice template design" &&
+        Number(second?.quantity || 0) === 2 &&
+        Number(second?.rate || 0) === 450 &&
+        Number(second?.tax || 0) === 5
+      );
+    };
+
+    const mergeGuestDraftsIntoUser = (email) => {
+      const userScope = getUserScope(email);
+      if (userScope === "guest") return;
+
+      const guestStore = readScopedDraftStore("guest");
+      const guestDraftIds = Object.keys(guestStore).filter((id) => {
+        const draft = guestStore[id];
+        const remoteId = String(draft?.remoteMeta?.id || "").trim();
+        return !remoteId && !isSeedDraftRecord(draft);
+      });
+      if (guestDraftIds.length === 0) return;
+
+      const userStore = readScopedDraftStore(userScope);
+      guestDraftIds.forEach((id) => {
+        const guestDraft = guestStore[id];
+        const userDraft = userStore[id];
+        if (!userDraft) {
+          userStore[id] = guestDraft;
+          return;
+        }
+
+        const guestUpdated = new Date(guestDraft?.updatedAt || 0).getTime();
+        const userUpdated = new Date(userDraft?.updatedAt || 0).getTime();
+        if (guestUpdated > userUpdated) {
+          userStore[id] = guestDraft;
+        }
+      });
+
+      const guestActiveDraftId = localStorage.getItem(getActiveDraftKey("guest")) || "";
+      const userActiveDraftId = localStorage.getItem(getActiveDraftKey(userScope)) || "";
+      localStorage.setItem(getDraftKey(userScope), JSON.stringify(userStore));
+      if (!userActiveDraftId && guestActiveDraftId && userStore[guestActiveDraftId]) {
+        localStorage.setItem(getActiveDraftKey(userScope), guestActiveDraftId);
+      }
+
+      localStorage.removeItem(getDraftKey("guest"));
+      localStorage.removeItem(getActiveDraftKey("guest"));
+    };
+
+    const redirectToDashboard = () => {
+      if (window.location.pathname === "/invoices") {
+        window.location.reload();
+        return;
+      }
+      window.location.assign("/invoices");
+    };
+
+    const setLoggedInState = (loggedIn, nextLabel = "Continue with Google") => {
+      buttons.forEach((button) => {
+        button.hidden = loggedIn;
+      });
+      dashboardMenu.hidden = !loggedIn;
+      labels.forEach((label) => {
+        label.textContent = nextLabel;
+      });
+      if (mobileDashboardLink) {
+        mobileDashboardLink.hidden = !loggedIn;
+      }
+      logoutButtons.forEach((button) => {
+        button.hidden = !loggedIn;
+      });
+    };
+
+    const existing = readSession();
+    setLoggedInState(Boolean(existing?.accessToken), "Continue with Google");
+
+    const initGoogleClient = () => {
+      if (tokenClient || !window.google?.accounts?.oauth2) return Boolean(tokenClient);
+
+      tokenClient = window.google.accounts.oauth2.initTokenClient({
+        client_id: GOOGLE_CLIENT_ID,
+        scope: "openid email profile",
+        callback: async (response) => {
+          const activeRequest = pendingTokenRequest;
+
+          if (!response?.access_token || response.error) {
+            if (activeRequest) {
+              activeRequest.reject(new Error(response?.error || "google_token_error"));
+              pendingTokenRequest = null;
+            }
+            return;
+          }
+
+          try {
+            let user = null;
+            try {
+              user = await syncGoogleSession(response.access_token);
+            } catch {
+              user = await fetchGoogleUser(response.access_token);
+            }
+            mergeGuestDraftsIntoUser(user?.email || "");
+            const session = {
+              accessToken: response.access_token,
+              isAdmin: user?.isAdmin === true,
+              name: user?.name || "",
+              email: user?.email || "",
+              firstName: user?.firstName || "",
+              lastName: user?.lastName || "",
+              avatarUrl: user?.avatarUrl || "",
+              userId: user?.userId || "",
+              expiresAt: Date.now() + Math.max((Number(response.expires_in || 3600) - 60) * 1000, 60000)
+            };
+
+            writeSession(session);
+            setLoggedInState(true);
+            if (activeRequest) {
+              activeRequest.resolve(session);
+            }
+            if (activeRequest?.redirectToDashboard) {
+              redirectToDashboard();
+            }
+          } catch {
+            if (activeRequest?.interactive) {
+              clearSession();
+              setLoggedInState(false);
+              window.alert("Google sign-in could not be completed. Please try again.");
+            }
+            if (activeRequest) {
+              activeRequest.reject(new Error("google_userinfo_failed"));
+            }
+          } finally {
+            pendingTokenRequest = null;
+          }
+        }
+      });
+
+      return true;
+    };
+
+    const ensureGoogleReady = async () => {
+      if (initGoogleClient()) return true;
+
+      if (!googleReadyPromise) {
+        googleReadyPromise = new Promise((resolve, reject) => {
+          const existingScript = document.querySelector(`script[src="${GOOGLE_SCRIPT_SRC}"]`);
+          const handleLoad = () => {
+            if (initGoogleClient()) {
+              resolve(true);
+              return;
+            }
+            reject(new Error("google_sdk_unavailable"));
+          };
+          const handleError = () => reject(new Error("google_sdk_load_failed"));
+
+          if (existingScript) {
+            existingScript.addEventListener("load", handleLoad, { once: true });
+            existingScript.addEventListener("error", handleError, { once: true });
+            return;
+          }
+
+          const script = document.createElement("script");
+          script.src = GOOGLE_SCRIPT_SRC;
+          script.async = true;
+          script.addEventListener("load", handleLoad, { once: true });
+          script.addEventListener("error", handleError, { once: true });
+          document.head.appendChild(script);
+        }).catch((error) => {
+          googleReadyPromise = null;
+          throw error;
+        });
+      }
+
+      await googleReadyPromise;
+      return initGoogleClient();
+    };
+
+    const requestGoogleAccessToken = ({ prompt = "", interactive = false, redirectToDashboard = false } = {}) => {
+      if (!tokenClient) {
+        return Promise.reject(new Error("google_sdk_unavailable"));
+      }
+      if (pendingTokenRequest?.promise) {
+        return pendingTokenRequest.promise;
+      }
+
+      let requestPromise = null;
+      requestPromise = new Promise((resolve, reject) => {
+        pendingTokenRequest = {
+          resolve,
+          reject,
+          interactive,
+          redirectToDashboard,
+          promise: requestPromise
+        };
+        tokenClient.requestAccessToken({ prompt });
+      });
+      if (pendingTokenRequest) {
+        pendingTokenRequest.promise = requestPromise;
+      }
+      return requestPromise;
+    };
+
+    const getSignInReturnTo = () => {
+      const value = new URLSearchParams(window.location.search).get("returnTo") || "";
+      return value.startsWith("/") && !value.startsWith("//") ? value : "";
+    };
+
+    promptLogin = async () => {
+      const ready = await ensureGoogleReady();
+      if (!ready) {
+        throw new Error("google_sdk_unavailable");
+      }
+      const returnTo = getSignInReturnTo();
+      const session = await requestGoogleAccessToken({
+        prompt: "consent",
+        interactive: true,
+        redirectToDashboard: !returnTo
+      });
+      if (session?.accessToken && returnTo) {
+        window.location.assign(returnTo);
+      }
+      return session;
+    };
+
+    refreshSession = ({ interactive = false } = {}) => {
+      return ensureGoogleReady().then((ready) => {
+        if (!ready) return null;
+        return requestGoogleAccessToken({
+          // An empty prompt lets Google renew an already-authorized token
+          // without opening a consent dialog. Interactive refreshes still
+          // use consent below when the user explicitly signs in again.
+          prompt: interactive ? "consent" : "",
+          interactive,
+          redirectToDashboard: false
+        });
+      });
+    };
+
+    const restoreExistingSession = async () => {
+      const session = readSession();
+      if (!session?.accessToken || !sessionNeedsRefresh(session)) {
+        return;
+      }
+
+      try {
+        await refreshSession({ interactive: false });
+      } catch {
+        // Keep the existing session until an API request confirms it is
+        // invalid. This avoids logging users out when Google is temporarily
+        // unavailable during a page load.
+      }
+    };
+
+    const authReadyPromise = restoreExistingSession().catch(() => null);
+
+    window.__INVOS_AUTH__ = {
+      promptLogin: () => promptLogin?.() || Promise.resolve(null),
+      refreshSession: ({ interactive = false } = {}) => refreshSession?.({ interactive }) || Promise.resolve(null),
+      ready: () => authReadyPromise,
+      clearSession: () => {
+        clearSessionState();
+      }
+    };
+
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => {
+        void promptLogin?.().catch(() => {
+          window.alert("Google sign-in could not be loaded. Please try again.");
+        });
+      });
+    });
+
+    logoutButtons.forEach((logoutButton) => {
+      logoutButton.addEventListener("click", () => {
+        const session = readSession();
+        if (session?.accessToken && window.google?.accounts?.oauth2?.revoke) {
+          window.google.accounts.oauth2.revoke(session.accessToken, () => {});
+        }
+        clearSessionState();
+        window.location.assign("/");
+      });
+    });
+  })();
+</script>
+
+{
+  sticky && (
+    <script>
+      (() => {
+        const header = document.querySelector("[data-site-header]");
+        if (!header) return;
+
+        const onScroll = () => {
+          const sticky = window.scrollY > 50;
+          header.classList.toggle("is-sticky", sticky);
+
+          if (sticky) {
+            document.body.classList.add("has-sticky-site-header");
+            document.body.style.setProperty("--site-header-height", `${header.offsetHeight}px`);
+          } else {
+            document.body.classList.remove("has-sticky-site-header");
+            document.body.style.removeProperty("--site-header-height");
+          }
+        };
+
+        onScroll();
+        window.addEventListener("scroll", onScroll, { passive: true });
+        window.addEventListener("resize", onScroll);
+      })();
+    </script>
+  )
+}

@@ -1,0 +1,4 @@
+---
+import Page from "../../components/calculator/FocusedCalculatorPage.astro";
+---
+<Page title="Overtime Calculator" description="Calculate regular pay, overtime earnings, total hours, and gross wages for one pay period using an editable overtime multiplier." operation="overtime" fields={[{id:"rate",label:"Regular hourly rate",value:25,prefix:"$",suffix:"/hour"},{id:"regular_hours",label:"Regular hours",value:40,suffix:"hours"},{id:"overtime_hours",label:"Overtime hours",value:8,suffix:"hours"},{id:"multiplier",label:"Overtime multiplier",value:1.5,suffix:"×",step:"0.1"}]} note="Confirm the overtime multiplier and eligible hours under the applicable employment rules." />

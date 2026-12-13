@@ -1,0 +1,4 @@
+---
+import Page from "../../components/calculator/FocusedCalculatorPage.astro";
+---
+<Page title="Late Payment Fee Calculator" description="Estimate a late payment fee from an overdue invoice balance, annual rate, and number of overdue days, with the new amount due." operation="late-fee" fields={[{id:"balance",label:"Overdue balance",value:2500,prefix:"$"},{id:"annual_rate",label:"Annual late rate",value:8,suffix:"%"},{id:"days",label:"Days overdue",value:30,suffix:"days"}]} note="Only charge fees allowed by your contract and local law." />

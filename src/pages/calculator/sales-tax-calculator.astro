@@ -1,0 +1,4 @@
+---
+import Page from "../../components/calculator/FocusedCalculatorPage.astro";
+---
+<Page title="Sales Tax Calculator" description="Add sales tax to a pre-tax price, calculate the tax amount, and review the final tax-inclusive total with an editable local rate." operation="sales-tax" fields={[{id:"subtotal",label:"Price before tax",value:100,prefix:"$"},{id:"rate",label:"Sales tax rate",value:8.5,suffix:"%",max:100}]} note="Use the tax rate that applies to the customer's location and the item being sold." />

@@ -1,0 +1,131 @@
+---
+interface Props {
+  mode?: "invoices" | "customers";
+}
+
+const { mode = "invoices" } = Astro.props as Props;
+const isCustomersMode = mode === "customers";
+const assetVersion = "20261017a";
+---
+
+<section class="invoice-library-shell" data-invoice-library data-library-mode={mode}>
+  <div class="dashboard-topbar-shell">
+    <div>
+      <h1 class="dashboard-topbar-title">
+        {isCustomersMode ? "Customers" : "All Invoices"}
+      </h1>
+      <p class="dashboard-topbar-note">
+        {isCustomersMode
+          ? "Customer list is created from Bill To entries in invoices."
+          : "All saved invoices are available for edit, delete, and download."}
+      </p>
+    </div>
+
+    <div class="dashboard-topbar-actions">
+      <a class="ui-button ui-button-secondary invoice-library-new-button" href="/dashboard#new">
+        <i class="fa-solid fa-plus" aria-hidden="true"></i>
+        New Invoice
+      </a>
+      <button class="ui-button invoice-library-bulk-delete" type="button" data-bulk-delete hidden>
+        <i class="fa-regular fa-trash-can" aria-hidden="true"></i>
+        Delete Selected
+      </button>
+      <button class="ui-button ui-button-primary" type="button" data-bulk-download>
+        <i class="fa-regular fa-file-pdf" aria-hidden="true"></i>
+        Download PDF
+      </button>
+    </div>
+  </div>
+
+  <div class="invoice-library-toolbar">
+    <div class="invoice-library-search-shell">
+      <div class="invoice-library-search-inner">
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <input
+          type="text"
+          class="invoice-library-search-input"
+          placeholder={isCustomersMode ? "Search by customer name..." : "Search by invoice name or customer..."}
+          data-library-search
+        />
+      </div>
+    </div>
+
+    <div class="invoice-library-controls-shell">
+      <label class="invoice-library-control">
+        <span>Sort</span>
+        <select data-library-sort>
+          <option value="date-desc">Newest first</option>
+          <option value="date-asc">Oldest first</option>
+          <option value="invoice-number-asc">Invoice no: low to high</option>
+          <option value="invoice-number-desc">Invoice no: high to low</option>
+          <option value="customer-asc">Customer: A to Z</option>
+          <option value="customer-desc">Customer: Z to A</option>
+          <option value="amount-asc">Amount: low to high</option>
+          <option value="amount-desc">Amount: high to low</option>
+        </select>
+      </label>
+
+      <div class="invoice-library-date-group">
+        <label class="invoice-library-control">
+          <span>Date range</span>
+          <select data-library-date-range>
+            <option value="all">All dates</option>
+            <option value="today">Today</option>
+            <option value="yesterday">Yesterday</option>
+            <option value="last-7">Last 7 days</option>
+            <option value="last-30">Last 30 days</option>
+            <option value="this-week">This week</option>
+            <option value="last-week">Last week</option>
+            <option value="this-month">This month</option>
+            <option value="last-month">Last month</option>
+            <option value="this-year">This year</option>
+            <option value="custom">Custom</option>
+          </select>
+        </label>
+
+        <div class="invoice-library-date-custom" data-library-date-custom hidden>
+          <label class="invoice-library-control">
+            <span>From</span>
+            <input type="date" data-library-date-start />
+          </label>
+          <label class="invoice-library-control">
+            <span>To</span>
+            <input type="date" data-library-date-end />
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="invoice-library-table-shell">
+    <table class="invoice-library-table" data-invoice-table>
+      <thead>
+        <tr>
+          <th class="col-select">
+            <input type="checkbox" data-select-all aria-label="Select all" />
+          </th>
+          <th>{isCustomersMode ? "Customer" : "Invoice Name"}</th>
+          <th>{isCustomersMode ? "Invoice Name" : "Bill To"}</th>
+          <th>Invoice No</th>
+          <th>Due Date</th>
+          <th>Amount</th>
+          <th>Date Created</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody data-library-rows></tbody>
+    </table>
+  </div>
+
+  <div class="invoice-library-empty" data-invoice-library-empty hidden>
+    <h2>{isCustomersMode ? "No customers yet" : "No saved invoices yet"}</h2>
+    <p>
+      {isCustomersMode
+        ? "As soon as invoices are saved with Bill To names, customers will appear here."
+        : "Create a new invoice and it will appear here instantly."}
+    </p>
+    <a class="ui-button ui-button-primary" href="/dashboard#new">Create Invoice</a>
+  </div>
+</section>
+
+<script type="module" src={`/scripts/invoice-library.js?v=${assetVersion}`}></script>

@@ -1,0 +1,9 @@
+---
+import AppLayout from "../layouts/AppLayout.astro";
+import InvoiceLibraryPage from "../components/invoice/InvoiceLibraryPage.astro";
+import "../styles/invoice-library.css";
+---
+
+<AppLayout title="Customers - Owl Invoices" requireAuth={true}>
+  <InvoiceLibraryPage mode="customers" />
+</AppLayout>

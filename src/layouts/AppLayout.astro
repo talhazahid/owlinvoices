@@ -1,0 +1,220 @@
+---
+import "../styles/tokens.css";
+import "../styles/base.css";
+import "../styles/components.css";
+import "../styles/invoice-editor.css";
+import SiteHeader from "../components/common/SiteHeader.astro";
+import SiteFooter from "../components/common/SiteFooter.astro";
+import { siteIdentity } from "../data/site";
+
+interface Props {
+  title?: string;
+  description?: string;
+  freeMode?: boolean;
+  requireAuth?: boolean;
+  noindex?: boolean;
+}
+
+const {
+  title = "Owl Invoices Dashboard",
+  description = "Create, manage, and export professional invoices with Owl Invoices.",
+  freeMode = false,
+  requireAuth = false,
+  noindex = !freeMode
+} = Astro.props as Props;
+const { pathname } = Astro.url;
+const isFreeMode = freeMode || Astro.url.searchParams.get("free") === "1";
+const siteOrigin = siteIdentity.origin;
+const canonicalPath = Astro.url.pathname === "/" ? "" : Astro.url.pathname.replace(/\/+$/, "");
+const canonicalUrl = `${siteOrigin}${canonicalPath}`;
+const socialImageUrl = `${siteOrigin}${siteIdentity.socialImagePath}`;
+const socialImageAlt = `${siteIdentity.name} invoice and calculator tools`;
+
+const navItems = [
+  { href: "/dashboard", label: "New Invoice", icon: "fa-regular fa-square-plus", match: "/dashboard" },
+  { href: "/invoices", label: "All Invoice", icon: "fa-regular fa-folder-open", match: "/invoices" },
+  { href: "/customers", label: "Customers", icon: "fa-regular fa-user", match: "/customers" },
+  { href: "/settings", label: "Settings", icon: "fa-solid fa-gear", match: "/settings" },
+  { href: "/admin", label: "Stats", icon: "fa-solid fa-chart-column", match: "/admin", adminOnly: true }
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <meta property="og:site_name" content={siteIdentity.name} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={socialImageUrl} />
+    <meta property="og:image:alt" content={socialImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImageUrl} />
+    <meta name="twitter:image:alt" content={socialImageAlt} />
+    <meta name="naver-site-verification" content="f9cfa891686207677beb8e4cc12c93f7ac71481c" />
+    <meta name="yandex-verification" content="2cd6f070291fad93" />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20260525" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-Z37FWS64BH"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-Z37FWS64BH");
+    </script>
+    <script>
+      const isLocalhost = ["localhost", "127.0.0.1"].includes(window.location.hostname);
+      window.__INVOS_API_BASE__ = isLocalhost
+        ? "http://127.0.0.1:4000/api/v1"
+        : "/api/v1";
+    </script>
+  </head>
+  <body class="dashboard-body">
+    {
+      requireAuth && (
+        <script is:inline>
+          (() => {
+            const STORAGE_KEY = "invos.google.session";
+
+            try {
+              const raw = localStorage.getItem(STORAGE_KEY);
+              const session = raw ? JSON.parse(raw) : null;
+              const accessToken = typeof session?.accessToken === "string" ? session.accessToken.trim() : "";
+
+              if (!accessToken) {
+                window.location.replace("/");
+              }
+            } catch {
+              window.location.replace("/");
+            }
+          })();
+        </script>
+      )
+    }
+    <SiteHeader
+      createHref="/create-an-invoice-free#new"
+      sticky={false}
+    />
+    <div class={`app-shell app-shell-with-header ${isFreeMode ? "app-shell-free" : ""}`}>
+      {
+        !isFreeMode && (
+          <aside class="app-sidebar">
+            <nav class="app-sidebar-nav">
+              {
+                navItems.map((item) => (
+                  <>
+                    {item.label === "Settings" && <div class="app-sidebar-divider" />}
+                    <a
+                      href={item.href + (item.label === "New Invoice" ? "#new" : "")}
+                      class={`app-nav-item ${pathname.startsWith(item.match) ? "is-active" : ""}`}
+                      data-admin-nav={item.adminOnly ? "true" : undefined}
+                      hidden={item.adminOnly}
+                    >
+                      <span class="app-nav-icon">
+                        <i class={item.icon} aria-hidden="true"></i>
+                      </span>
+                      {item.label}
+                    </a>
+                  </>
+                ))
+              }
+            </nav>
+
+            <div class="app-sidebar-footer" data-app-sidebar-footer hidden>
+              <p class="app-sidebar-email-label">Signed in as</p>
+              <strong class="app-sidebar-email" data-app-sidebar-email></strong>
+              <button class="app-sidebar-logout" type="button" data-app-sidebar-logout>Logout</button>
+            </div>
+          </aside>
+        )
+      }
+
+      <main class="app-main app-main-with-header">
+        <slot />
+      </main>
+    </div>
+    <SiteFooter />
+    {
+      !isFreeMode && (
+        <script is:inline>
+          (() => {
+            const STORAGE_KEY = "invos.google.session";
+            const footer = document.querySelector("[data-app-sidebar-footer]");
+            const emailNode = document.querySelector("[data-app-sidebar-email]");
+            const logoutButton = document.querySelector("[data-app-sidebar-logout]");
+            const adminNav = document.querySelector("[data-admin-nav]");
+
+            if (!footer || !emailNode || !logoutButton) {
+              return;
+            }
+
+            const readSession = () => {
+              try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                return raw ? JSON.parse(raw) : null;
+              } catch {
+                return null;
+              }
+            };
+
+            const clearSession = () => {
+              try {
+                localStorage.removeItem(STORAGE_KEY);
+              } catch {
+                // no-op
+              }
+            };
+
+            const session = readSession();
+            const accessToken = typeof session?.accessToken === "string" ? session.accessToken.trim() : "";
+            const email = typeof session?.email === "string" ? session.email.trim() : "";
+
+            if (!accessToken || !email) {
+              footer.hidden = true;
+              return;
+            }
+
+            emailNode.textContent = email;
+            footer.hidden = false;
+            if (adminNav instanceof HTMLElement) {
+              adminNav.hidden = session?.isAdmin !== true;
+            }
+
+            logoutButton.addEventListener("click", () => {
+              const token = typeof session?.accessToken === "string" ? session.accessToken.trim() : "";
+              if (token && window.google?.accounts?.oauth2?.revoke) {
+                window.google.accounts.oauth2.revoke(token, () => {});
+              }
+              clearSession();
+              window.location.assign("/");
+            });
+          })();
+        </script>
+      )
+    }
+  </body>
+</html>

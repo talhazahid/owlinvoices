@@ -1,0 +1,92 @@
+---
+import Button from "../common/Button.astro";
+---
+
+<section class="hero-section-shell">
+  <div class="hero-section-grid">
+    <div class="hero-section-copy">
+      <h1 class="hero-section-kicker">Free Invoice Generator</h1>
+      <h2 class="hero-section-title">Create Professional Invoices in Seconds</h2>
+      <p>
+        Owl Invoices is the ultimate <strong>online invoice generator</strong> and <strong>invoice maker</strong>.
+        <strong>Create invoice free</strong>, download PDFs instantly, and manage your client billing with zero effort.
+      </p>
+
+      <div class="hero-section-actions">
+        <Button href="/create-an-invoice-free#new" variant="primary">Create Invoice Free</Button>
+      </div>
+
+      <div class="hero-section-metrics">
+        <div>
+          <strong>Free Invoice Generator</strong>
+          <span>Create polished invoices online in just a few clicks.</span>
+        </div>
+        <div>
+          <strong>Online Bill Creator</strong>
+          <span>Generate PDF bills and client-ready documents instantly.</span>
+        </div>
+        <div>
+          <strong>Receipt Maker Online</strong>
+          <span>Make clean professional receipts without registration.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-preview-shell" aria-hidden="true">
+      <div class="hero-preview-toolbar">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+
+      <div class="hero-preview-canvas">
+        <div class="hero-preview-brandrow">
+          <div class="hero-preview-logo">B</div>
+          <div class="hero-preview-titleblock">
+            <strong>INVOICE</strong>
+            <small>INV-1042</small>
+          </div>
+        </div>
+
+        <div class="hero-preview-columns">
+          <div>
+            <label>From</label>
+            <p>Owl Invoices Studio</p>
+            <p>Product Design Retainer</p>
+          </div>
+          <div>
+            <label>Bill To</label>
+            <p>Northwind Labs</p>
+            <p>May 19, 2026</p>
+          </div>
+        </div>
+
+        <div class="hero-preview-table">
+          <div class="hero-preview-row hero-preview-row-head">
+            <span>Item</span>
+            <span>Qty</span>
+            <span>Rate</span>
+            <span>Amount</span>
+          </div>
+          <div class="hero-preview-row">
+            <span>Brand sprint</span>
+            <span>1</span>
+            <span>$1,400</span>
+            <span>$1,400</span>
+          </div>
+          <div class="hero-preview-row">
+            <span>UI polish pass</span>
+            <span>1</span>
+            <span>$600</span>
+            <span>$600</span>
+          </div>
+        </div>
+
+        <div class="hero-preview-total">
+          <span>Total</span>
+          <strong>$2,000.00</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

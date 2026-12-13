@@ -1,0 +1,4 @@
+---
+import Page from "../../components/calculator/FocusedCalculatorPage.astro";
+---
+<Page title="Payment Processing Fee Calculator" description="Calculate a percentage-plus-fixed payment fee, net proceeds, and the amount required to net a target." operation="processing-fee" fields={[{id:"amount",label:"Payment amount",value:1000,prefix:"$"},{id:"rate",label:"Percentage fee",value:2.9,suffix:"%"},{id:"fixed",label:"Fixed fee",value:.3,prefix:"$",step:"0.01"}]} note="Use the exact fee schedule for the payment method, country, currency, and account." />

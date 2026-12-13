@@ -1,0 +1,609 @@
+---
+import MarketingLayout from "../layouts/MarketingLayout.astro";
+import CalculatorDashboardSection from "../components/common/CalculatorDashboardSection.astro";
+import CalculatorArticle from "../components/calculator/CalculatorArticle.astro";
+import { calculatorDashboardPromos } from "../data/calculatorDashboardPromos";
+
+const dashboardPromo = calculatorDashboardPromos["discount-calculator"];
+
+const discountFaqs = [
+  {
+    question: "How do I calculate discount percentage on an item?",
+    answer:
+      "Enter the original amount and set discount type to percentage. The calculator applies the discount directly and returns the post-discount total."
+  },
+  {
+    question: "When should tax be applied before or after discount?",
+    answer:
+      "It depends on local tax rules and your invoice policy. Use the toggle to compare both methods and choose the one required in your region."
+  },
+  {
+    question: "What is item-level discount mode used for?",
+    answer:
+      "Item-level mode is best when each product has a different amount, tax rate, or discount rule. It calculates line totals separately and summarizes the final amount."
+  },
+  {
+    question: "Can I use flat discount amounts instead of percentages?",
+    answer:
+      "Yes. Change discount type from % to $ in either mode to apply fixed-value discounts."
+  }
+];
+const discountArticleContent = {
+  seoTitle: "Discount Calculator",
+  seoDescription: "Professional guidance for percentage and fixed discounts, tax treatment, item-level pricing, and invoice presentation.",
+  sections: [
+    { heading: "How the discount calculator works", paragraphs: ["The calculator compares the original price with the amount after a percentage or fixed-value discount. Simple mode is designed for one subtotal, while item-level mode keeps different products or services separate.", "Results update as the amount, discount type, discount value, or optional tax rate changes. Review the subtotal, savings, tax, and final total before copying the figures into a quote or invoice."] },
+    { heading: "Percentage discounts and fixed discounts", paragraphs: ["A percentage discount scales with the original amount. For example, a 10% discount removes ten cents from every dollar of eligible price. A fixed discount removes the same monetary amount regardless of the starting price.", "Choose the method stated in the promotion, contract, or customer agreement. If a fixed discount exceeds the eligible amount, the selling total should not be allowed to become negative."] },
+    { heading: "Applying tax after a discount", paragraphs: ["Tax is commonly calculated from the discounted taxable subtotal, but the correct treatment depends on local rules and the type of discount. Manufacturer reimbursements, coupons, shipping, and exempt items can be treated differently.", "Enable sales tax only when it applies, use a current verified rate, and keep the discount and tax on separate lines so the customer can follow the calculation."] },
+    { heading: "Presenting discounts professionally", paragraphs: ["A clear invoice should show the original value, the discount description, the savings amount, the taxable subtotal, applicable tax, and the final amount due. This makes the commercial benefit visible without obscuring the payment request.", "For multiple items, calculate each line according to its own discount and tax treatment. Preserve the approved pricing terms with the invoice record to make later reconciliation easier."] },
+    { heading: "Discount formulas and calculation method", paragraphs: ["For a percentage discount, savings equal original price multiplied by the discount rate, and sale price equals original price minus savings. For a fixed discount, sale price equals original price minus the fixed amount, with the result prevented from falling below zero.", "To recover a discount percentage from known prices, divide the savings by the original price and multiply by 100. Keep quantity, currency, discount eligibility, and tax treatment consistent when applying the same method across several invoice lines."] },
+    { heading: "Worked discount calculation examples", paragraphs: ["A 15% discount on $800 produces $120 savings and a $680 discounted subtotal. If 8% tax applies after the discount, tax is $54.40 and the final total is $734.40, provided local rules treat the reduction as lowering taxable value.", "A fixed $75 discount on the same $800 amount produces a $725 subtotal. The fixed reduction does not scale when quantity or price changes, which is why percentage and flat promotions can produce materially different margins on larger orders."] },
+    { heading: "How to interpret discount results", paragraphs: ["Evaluate savings and final price together. A strong-looking percentage may still produce a small monetary benefit on a low-priced item, while a fixed reduction can consume an unexpectedly large portion of margin when applied to a lower subtotal.", "For commercial pricing, compare the discounted revenue with cost, payment fees, commission, fulfillment, and required profit. A calculator can confirm arithmetic, but it cannot determine whether the promotion is financially sustainable without those business inputs."] },
+    { heading: "Discount review checklist", paragraphs: ["Confirm the eligible items, original price, discount type, discount value, quantity, start and end dates, stacking rules, customer eligibility, and tax treatment. In item-level mode, review every line rather than assuming one promotion applies uniformly to the entire invoice.", "Document approval for negotiated discounts and preserve the original and reduced values on the quote or invoice. This gives customers a transparent saving and helps finance teams distinguish an intentional concession from an accidental pricing error."] }
+  ],
+  faqs: discountFaqs,
+  faqIntro: "Practical answers about discount types, tax treatment, and item-level calculations.",
+  relatedCalculators: [],
+  faqSchema: {}
+};
+---
+
+<MarketingLayout
+  title="Discount Calculator | Sale Price, Percent Off & Savings | Owl Invoices"
+  description="Calculate sale prices, percent-off savings, and final costs instantly. Apply fixed or percentage discounts and compare pre-tax vs post-tax totals."
+>
+  <section class="discount-calculator-shell">
+    <div class="discount-calculator-grid">
+      <div class="discount-copy">
+        <h1>Discount Calculator</h1>
+        <p>
+          Calculate final selling prices after applying flat or percentage discounts. Use simple mode for one amount
+          or item-level mode for multiple products. You can also apply tax before or after discount for cleaner pricing.
+        </p>
+        <p>
+          This tool helps freelancers, online sellers, and service businesses compare list price vs discounted price
+          quickly and keep margin decisions consistent.
+        </p>
+      </div>
+
+      <div class="discount-card" data-discount-root>
+        <div class="discount-mode-switch">
+          <button type="button" class="is-active" data-mode="simple">Simple</button>
+          <button type="button" data-mode="item">Item-level</button>
+        </div>
+
+        <section data-simple-panel>
+          <label for="discount-simple-amount">Amount</label>
+          <div class="discount-affix-field" data-prefix="$">
+            <input id="discount-simple-amount" type="number" data-simple-amount value="1000" min="0" step="0.01" inputmode="decimal" />
+          </div>
+
+          <div class="discount-row">
+            <div>
+              <label for="discount-simple-type">Discount type</label>
+              <select id="discount-simple-type" data-simple-type>
+                <option value="percent">%</option>
+                <option value="flat">$</option>
+              </select>
+            </div>
+            <div>
+              <label for="discount-simple-value">Discount</label>
+              <div class="discount-affix-field" data-simple-discount-affix data-suffix="%">
+                <input id="discount-simple-value" type="number" data-simple-discount value="10" min="0" step="0.01" inputmode="decimal" />
+              </div>
+            </div>
+          </div>
+
+          <label class="discount-check" for="discount-simple-has-tax">
+            <input id="discount-simple-has-tax" type="checkbox" data-simple-has-tax />
+            <span>Add sales tax</span>
+          </label>
+          <div data-simple-tax-wrap hidden>
+            <label for="discount-simple-tax">Tax rate</label>
+            <div class="discount-affix-field" data-suffix="%">
+              <input id="discount-simple-tax" type="number" data-simple-tax value="5" min="0" max="100" step="0.01" inputmode="decimal" />
+            </div>
+          </div>
+
+          <div class="discount-result-box">
+            <div><span>Amount</span><strong data-simple-base>$0.00</strong></div>
+            <div><span>Subtotal</span><strong data-simple-subtotal>$0.00</strong></div>
+            <div><span data-simple-tax-label>Tax</span><strong data-simple-tax-amount>$0.00</strong></div>
+            <div><span>Total</span><strong data-simple-total>$0.00</strong></div>
+            <div><span>Discount</span><strong data-simple-diff>$0.00</strong></div>
+          </div>
+        </section>
+
+        <section data-item-panel hidden>
+          <div class="discount-items-head">
+            <span>Item amount</span>
+            <span>Tax rate</span>
+            <span>Discount</span>
+            <span>Type</span>
+            <span></span>
+          </div>
+          <div data-item-list></div>
+          <button class="discount-add-item" type="button" data-add-item>+ Add Item</button>
+
+          <div class="discount-result-box">
+            <div><span>Amount</span><strong data-item-base>$0.00</strong></div>
+            <div><span>Subtotal</span><strong data-item-subtotal>$0.00</strong></div>
+            <div><span>Tax</span><strong data-item-tax>$0.00</strong></div>
+            <div><span>Total</span><strong data-item-total>$0.00</strong></div>
+            <div><span>Discount</span><strong data-item-diff>$0.00</strong></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <section class="discount-article-shell"><CalculatorArticle content={discountArticleContent} /></section>
+  <CalculatorDashboardSection {...dashboardPromo} />
+</MarketingLayout>
+
+<script is:inline>
+  (() => {
+    const root = document.querySelector("[data-discount-root]");
+    if (!root) return;
+
+    const fmt = (v) => `$${Number(v || 0).toFixed(2)}`;
+    const modeButtons = Array.from(root.querySelectorAll("[data-mode]"));
+    const simplePanel = root.querySelector("[data-simple-panel]");
+    const itemPanel = root.querySelector("[data-item-panel]");
+
+    const simpleAmount = root.querySelector("[data-simple-amount]");
+    const simpleTax = root.querySelector("[data-simple-tax]");
+    const simpleHasTax = root.querySelector("[data-simple-has-tax]");
+    const simpleTaxWrap = root.querySelector("[data-simple-tax-wrap]");
+    const simpleType = root.querySelector("[data-simple-type]");
+    const simpleDiscount = root.querySelector("[data-simple-discount]");
+    const simpleBase = root.querySelector("[data-simple-base]");
+    const simpleSubtotal = root.querySelector("[data-simple-subtotal]");
+    const simpleTaxLabel = root.querySelector("[data-simple-tax-label]");
+    const simpleTaxAmount = root.querySelector("[data-simple-tax-amount]");
+    const simpleTotal = root.querySelector("[data-simple-total]");
+    const simpleDiff = root.querySelector("[data-simple-diff]");
+    const simpleDiscountAffix = root.querySelector("[data-simple-discount-affix]");
+
+    const itemList = root.querySelector("[data-item-list]");
+    const addItem = root.querySelector("[data-add-item]");
+    const itemBase = root.querySelector("[data-item-base]");
+    const itemSubtotal = root.querySelector("[data-item-subtotal]");
+    const itemTax = root.querySelector("[data-item-tax]");
+    const itemTotal = root.querySelector("[data-item-total]");
+    const itemDiff = root.querySelector("[data-item-diff]");
+
+    const calculateSimple = () => {
+      const amount = Math.max(Number(simpleAmount.value || 0), 0);
+      const tax = simpleHasTax.checked ? Math.min(Math.max(Number(simpleTax.value || 0), 0), 100) : 0;
+      const discountValue = Math.max(Number(simpleDiscount.value || 0), 0);
+      const isPercent = simpleType.value === "percent";
+      const discountAmount = isPercent ? amount * (discountValue / 100) : Math.min(discountValue, amount);
+      const afterDiscount = Math.max(amount - discountAmount, 0);
+      const taxAmount = afterDiscount * (tax / 100);
+      const finalAmount = afterDiscount + taxAmount;
+      simpleBase.textContent = fmt(amount);
+      simpleSubtotal.textContent = fmt(afterDiscount);
+      simpleTaxLabel.textContent = `Tax (${tax}%)`;
+      simpleTaxAmount.textContent = fmt(taxAmount);
+      simpleTotal.textContent = fmt(finalAmount);
+      simpleDiff.textContent = fmt(discountAmount);
+      if (simpleDiscountAffix) {
+        simpleDiscountAffix.dataset.suffix = isPercent ? "%" : "";
+        simpleDiscountAffix.dataset.prefix = isPercent ? "" : "$";
+      }
+    };
+
+    const createItem = () => {
+      const row = document.createElement("div");
+      row.className = "discount-item-row";
+      row.innerHTML = `
+        <div class="discount-affix-field" data-prefix="$"><input type="number" data-k="amount" value="100" min="0" step="0.01" inputmode="decimal" /></div>
+        <div class="discount-affix-field" data-suffix="%"><input type="number" data-k="tax" value="5" min="0" max="100" step="0.01" inputmode="decimal" /></div>
+        <div class="discount-affix-field" data-k="discount-affix" data-suffix="%"><input type="number" data-k="discount" value="10" min="0" step="0.01" inputmode="decimal" /></div>
+        <select data-k="type"><option value="percent">%</option><option value="flat">$</option></select>
+        <button type="button" data-k="remove" aria-label="Remove item">&times;</button>
+        <div class="discount-item-total">
+          <span>Line total</span>
+          <strong data-k="total">$0.00</strong>
+        </div>
+      `;
+      row.querySelectorAll("input, select").forEach((el) => el.addEventListener("input", calculateItems));
+      row.querySelector('[data-k="remove"]').addEventListener("click", () => {
+        row.remove();
+        calculateItems();
+      });
+      return row;
+    };
+
+    const calculateItems = () => {
+      let baseSum = 0;
+      let subtotalSum = 0;
+      let taxSum = 0;
+      let finalSum = 0;
+      let discountSum = 0;
+      itemList.querySelectorAll(".discount-item-row").forEach((row) => {
+        const amount = Math.max(Number(row.querySelector('[data-k="amount"]').value || 0), 0);
+        const tax = Math.max(Number(row.querySelector('[data-k="tax"]').value || 0), 0);
+        const discount = Math.max(Number(row.querySelector('[data-k="discount"]').value || 0), 0);
+        const type = row.querySelector('[data-k="type"]').value;
+        const discountAffix = row.querySelector('[data-k="discount-affix"]');
+        const discountAmount = type === "percent" ? amount * (discount / 100) : Math.min(discount, amount);
+        const afterDiscount = Math.max(amount - discountAmount, 0);
+        const taxAmount = afterDiscount * (tax / 100);
+        const withTax = afterDiscount + taxAmount;
+        if (discountAffix) {
+          discountAffix.dataset.suffix = type === "percent" ? "%" : "";
+          discountAffix.dataset.prefix = type === "percent" ? "" : "$";
+        }
+        row.querySelector('[data-k="total"]').textContent = fmt(withTax);
+        baseSum += amount;
+        subtotalSum += afterDiscount;
+        taxSum += taxAmount;
+        finalSum += withTax;
+        discountSum += discountAmount;
+      });
+      itemBase.textContent = fmt(baseSum);
+      itemSubtotal.textContent = fmt(subtotalSum);
+      itemTax.textContent = fmt(taxSum);
+      itemTotal.textContent = fmt(finalSum);
+      itemDiff.textContent = fmt(discountSum);
+    };
+
+    modeButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        modeButtons.forEach((b) => b.classList.toggle("is-active", b === btn));
+        const mode = btn.dataset.mode;
+        simplePanel.hidden = mode !== "simple";
+        itemPanel.hidden = mode !== "item";
+      });
+    });
+
+    [simpleAmount, simpleTax, simpleType, simpleDiscount, simpleHasTax].forEach((el) => {
+      el.addEventListener("input", calculateSimple);
+      el.addEventListener("change", () => {
+        if (simpleTaxWrap) simpleTaxWrap.hidden = !simpleHasTax.checked;
+        calculateSimple();
+      });
+    });
+
+    addItem.addEventListener("click", () => {
+      if (itemList.querySelectorAll(".discount-item-row").length >= 5) return;
+      itemList.appendChild(createItem());
+      calculateItems();
+    });
+
+    itemList.appendChild(createItem());
+    itemList.appendChild(createItem());
+    calculateSimple();
+    calculateItems();
+  })();
+</script>
+
+<style>
+  .discount-calculator-shell {
+    padding: 48px 0 80px;
+  }
+
+  .discount-article-shell {
+    width: min(calc(100% - 32px), var(--container-width));
+    margin: 0 auto 64px;
+  }
+
+  .discount-calculator-grid {
+    width: min(calc(100% - 32px), var(--container-width));
+    margin: 0 auto;
+    display: grid;
+    gap: 40px;
+    grid-template-columns: minmax(0, 1fr) minmax(340px, 500px);
+    align-items: start;
+  }
+
+  .discount-copy h1 {
+    margin: 0;
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    font-weight: 500;
+  }
+
+  .discount-copy p {
+    margin: 18px 0 0;
+    color: var(--text-secondary);
+    line-height: 1.65;
+    max-width: 58ch;
+  }
+
+  .discount-card {
+    background: #fff;
+    border: 1px solid #d8deea;
+    border-radius: 16px;
+    padding: 22px;
+  }
+
+  .discount-card *,
+  .discount-card *::before,
+  .discount-card *::after {
+    box-sizing: border-box;
+  }
+
+  .discount-mode-switch {
+    display: inline-flex;
+    padding: 4px;
+    border: 1px solid #d8deea;
+    border-radius: 12px;
+    margin-bottom: 14px;
+  }
+
+  .discount-mode-switch button {
+    min-height: 36px;
+    padding: 0 14px;
+    border: 0;
+    background: transparent;
+    font-weight: 600;
+    color: #475569;
+  }
+
+  .discount-mode-switch button.is-active {
+    background: #4f46e5;
+    color: #fff;
+    border-radius: 8px;
+  }
+
+  .discount-card label {
+    display: block;
+    margin-bottom: 6px;
+    color: #334155;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .discount-card input,
+  .discount-card select {
+    width: 100%;
+    min-height: 42px;
+    border: 1px solid #cfd8e6;
+    border-radius: 10px;
+    padding: 0 10px;
+    margin-bottom: 12px;
+    font-size: 0.96rem;
+  }
+
+  .discount-row {
+    display: grid;
+    gap: 10px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .discount-affix-field {
+    position: relative;
+  }
+
+  .discount-affix-field::before,
+  .discount-affix-field::after {
+    position: absolute;
+    top: 21px;
+    transform: translateY(-50%);
+    color: #64748b;
+    font-size: 0.88rem;
+    font-weight: 500;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .discount-affix-field[data-prefix]:not([data-prefix=""])::before {
+    content: attr(data-prefix);
+    left: 12px;
+  }
+
+  .discount-affix-field[data-suffix]:not([data-suffix=""])::after {
+    content: attr(data-suffix);
+    right: 12px;
+  }
+
+  .discount-affix-field[data-prefix]:not([data-prefix=""]) input {
+    padding-left: 24px;
+  }
+
+  .discount-affix-field[data-suffix]:not([data-suffix=""]) input {
+    padding-right: 24px;
+  }
+
+  .discount-check {
+    display: flex !important;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.92rem !important;
+  }
+
+  .discount-check input {
+    width: auto;
+    margin: 0;
+  }
+
+  .discount-result-box {
+    margin-top: 8px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: #f8fafc;
+    padding: 14px;
+    display: grid;
+    gap: 10px;
+  }
+
+  .discount-result-box div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #334155;
+  }
+
+  .discount-result-box strong {
+    color: #0f172a;
+    font-size: 1.25rem;
+  }
+
+  .discount-items-head,
+  :global(.discount-item-row) {
+    display: grid;
+    grid-template-columns: minmax(110px, 1fr) 72px 90px 68px 34px;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .discount-items-head > *,
+  :global(.discount-item-row > *) {
+    min-width: 0;
+  }
+
+  .discount-items-head {
+    font-size: 0.68rem;
+    color: #64748b;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 8px;
+    padding: 0 2px;
+  }
+
+  :global(.discount-item-row) {
+    padding: 12px;
+    border: 1px solid #dfe7f3;
+    border-radius: 16px;
+    background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.04);
+  }
+
+  :global(.discount-item-row + .discount-item-row) {
+    margin-top: 10px;
+  }
+
+  :global(.discount-item-row button) {
+    width: 34px;
+    min-height: 34px;
+    border: 1px solid #fca5a5;
+    color: #dc2626;
+    background: #fff7f7;
+    border-radius: 999px;
+    font-weight: 700;
+    line-height: 1;
+    padding: 0;
+    transition:
+      background 0.18s ease,
+      border-color 0.18s ease,
+      transform 0.18s ease;
+  }
+
+  :global(.discount-item-row button:hover) {
+    background: #fee2e2;
+    border-color: #ef4444;
+    transform: translateY(-1px);
+  }
+
+  :global(.discount-item-row input),
+  :global(.discount-item-row select) {
+    width: 100%;
+    border: 1px solid #cfd8e6;
+    border-radius: 10px;
+    margin: 0;
+    min-height: 38px;
+    font-size: 0.9rem;
+    padding-inline: 10px;
+    background: #fff;
+    color: #0f172a;
+    outline: none;
+    transition:
+      border-color 0.18s ease,
+      box-shadow 0.18s ease;
+  }
+
+  :global(.discount-item-row input:focus),
+  :global(.discount-item-row select:focus) {
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+  }
+
+  :global(.discount-item-row select) {
+    padding-inline: 8px;
+  }
+
+  :global(.discount-item-total) {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 44px;
+    margin-top: 2px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: #f1f5ff;
+    border: 1px solid #dbe4ff;
+    color: #475569;
+  }
+
+  :global(.discount-item-total span) {
+    font-size: 0.84rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+
+  :global(.discount-item-total strong) {
+    color: #0f172a;
+    font-size: 1.05rem;
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .discount-add-item {
+    min-height: 40px;
+    padding: 0 12px;
+    border: 1px solid #cfd8e6;
+    background: #fff;
+    color: #334155;
+    font-weight: 700;
+    margin: 10px 0 12px;
+  }
+
+  @media (max-width: 980px) {
+    .discount-calculator-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .discount-card {
+      padding: 18px;
+    }
+
+    .discount-items-head,
+    :global(.discount-item-row) {
+      grid-template-columns: minmax(86px, 1fr) 54px 70px 56px 30px;
+      gap: 6px;
+    }
+
+    .discount-items-head {
+      font-size: 0.6rem;
+      letter-spacing: 0.035em;
+    }
+
+    :global(.discount-item-row input),
+    :global(.discount-item-row select) {
+      min-height: 34px;
+      font-size: 0.84rem;
+      padding-inline: 7px;
+    }
+
+    :global(.discount-item-row button) {
+      width: 30px;
+      min-height: 30px;
+    }
+
+    :global(.discount-item-total) {
+      min-height: 40px;
+      padding: 8px 10px;
+    }
+
+    :global(.discount-item-total strong) {
+      font-size: 0.96rem;
+    }
+  }
+</style>

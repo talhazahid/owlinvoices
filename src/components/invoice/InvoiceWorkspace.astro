@@ -1,0 +1,593 @@
+﻿---
+interface Props {
+  hideSidebar?: boolean;
+  hideStatusNote?: boolean;
+  headingLevel?: "h1" | "h2";
+  publicSaveCta?: boolean;
+}
+
+const { hideSidebar = false, hideStatusNote = false, headingLevel = "h1", publicSaveCta = false } = Astro.props as Props;
+const showSidebar = !hideSidebar;
+const assetVersion = "20260810a";
+const WorkspaceHeading = headingLevel;
+
+const initialInvoice = {
+  template: "standard",
+  theme: "black",
+  logo: "",
+  title: "Invoice",
+  company: {
+    name: "My Brand Name",
+    owner: "Your Name",
+    address: "123 Business Avenue",
+    country: "United States"
+  },
+  client: {
+    company: "Customer Name",
+    address: "456 Client Street",
+    country: "United States"
+  },
+  meta: {
+    invoiceNumber: "INV-001",
+    invoiceDate: "2026-05-19",
+    dueDate: "2026-06-02"
+  },
+  currency: {
+    countryCode: "US",
+    country: "United States",
+    code: "USD",
+    symbol: "$"
+  },
+  items: [
+    {
+      description: "Brand strategy sprint",
+      quantity: 1,
+      rate: 1200,
+      tax: 0
+    },
+    {
+      description: "UI invoice template design",
+      quantity: 2,
+      rate: 450,
+      tax: 5
+    }
+  ],
+  hiddenColumns: [],
+  customColumns: [],
+  notes: "Thank you for your business.",
+  terms: "Payment due within 14 days.",
+  hiddenSections: [],
+  paymentMethods: []
+};
+---
+
+<script is:inline>
+  (() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      if (params.has("invoice") || params.has("editToken") || params.has("publicToken")) {
+        document.documentElement.classList.add("invoice-remote-loading");
+        window.setTimeout(() => {
+          document.documentElement.classList.remove("invoice-remote-loading");
+        }, 12000);
+      }
+    } catch {}
+  })();
+</script>
+
+<section
+  class={`invoice-workspace-shell ${showSidebar ? "" : "is-no-sidebar"}`}
+  data-invoice-workspace
+  data-initial-state={JSON.stringify(initialInvoice)}
+>
+  <div class="dashboard-topbar-shell">
+    <div class="dashboard-topbar-heading">
+      <WorkspaceHeading class="dashboard-topbar-title dashboard-topbar-title-create">Create Invoice</WorkspaceHeading>
+      <button class="dashboard-reset-button" type="button" data-reset-invoice>Reset Invoice</button>
+    </div>
+  </div>
+
+  <div class={`invoice-workspace-grid ${showSidebar ? "" : "is-no-sidebar"}`}>
+    <div class="invoice-editor-shell">
+      <div class="invoice-editor-canvas" data-template="standard" data-theme="black">
+        <div class="invoice-editor-headerrow">
+          <div class="invoice-brand-shell">
+            <label class="invoice-logo-upload" for="invoice-logo-input">
+              <input id="invoice-logo-input" type="file" accept="image/*" data-logo-input />
+              <span class="invoice-logo-placeholder" data-logo-placeholder>
+                Upload logo
+              </span>
+              <img class="invoice-logo-image" data-logo-image alt="Company logo" />
+              <button class="invoice-logo-remove" type="button" data-remove-logo aria-label="Remove logo">
+                Remove
+              </button>
+            </label>
+
+            <div class="invoice-brand-inline">
+              <h2 data-mirror="company.name">{initialInvoice.company.name}</h2>
+              <p data-mirror="company.owner">{initialInvoice.company.owner}</p>
+              <p data-mirror="company.address">{initialInvoice.company.address}</p>
+            </div>
+          </div>
+
+          <div class="invoice-title-block">
+            <h1 data-invoice-title-block>{initialInvoice.title}</h1>
+            <p
+              class="invoice-number-inline"
+              contenteditable="true"
+              spellcheck="false"
+              data-bind="meta.invoiceNumber"
+            >
+              {initialInvoice.meta.invoiceNumber}
+            </p>
+          </div>
+        </div>
+
+        <div class="invoice-parties-grid">
+          <section class="invoice-party-card">
+            <span>From</span>
+            <h2 contenteditable="true" spellcheck="false" data-bind="company.name">
+              {initialInvoice.company.name}
+            </h2>
+            <p contenteditable="true" spellcheck="false" data-bind="company.owner">
+              {initialInvoice.company.owner}
+            </p>
+            <p contenteditable="true" spellcheck="false" data-bind="company.address">
+              {initialInvoice.company.address}
+            </p>
+            <p contenteditable="true" spellcheck="false" data-bind="company.country">
+              {initialInvoice.company.country}
+            </p>
+          </section>
+
+          <section class="invoice-party-card">
+            <span>Bill To</span>
+            <h2 contenteditable="true" spellcheck="false" data-bind="client.company">
+              {initialInvoice.client.company}
+            </h2>
+            <p contenteditable="true" spellcheck="false" data-bind="client.address">
+              {initialInvoice.client.address}
+            </p>
+            <p contenteditable="true" spellcheck="false" data-bind="client.country">
+              {initialInvoice.client.country}
+            </p>
+          </section>
+
+          <section class="invoice-meta-card">
+            <div>
+              <span>Invoice No.</span>
+              <p contenteditable="true" spellcheck="false" data-bind="meta.invoiceNumber">
+                {initialInvoice.meta.invoiceNumber}
+              </p>
+            </div>
+            <div>
+              <span>Invoice Date</span>
+              <input type="date" value={initialInvoice.meta.invoiceDate} data-bind-input="meta.invoiceDate" />
+              <span class="invoice-meta-date-print" data-mirror-date="meta.invoiceDate">
+                {initialInvoice.meta.invoiceDate}
+              </span>
+            </div>
+            <div>
+              <span>Due Date</span>
+              <input type="date" value={initialInvoice.meta.dueDate} data-bind-input="meta.dueDate" />
+              <span class="invoice-meta-date-print" data-mirror-date="meta.dueDate">
+                {initialInvoice.meta.dueDate}
+              </span>
+            </div>
+          </section>
+        </div>
+
+        <div class="invoice-lineitems-shell">
+          <div class="invoice-table-wrap">
+            <table class="invoice-lineitems-table">
+              <thead>
+                <tr data-line-items-head-row>
+                  <th class="invoice-th-editable" data-col="description">
+                    <span contenteditable="true" spellcheck="false">Description</span>
+                  </th>
+                  <th class="invoice-th-editable" data-col="quantity">
+                    <span contenteditable="true" spellcheck="false">Qty</span>
+                    <button class="invoice-col-remove" type="button" data-remove-col="quantity" aria-label="Remove column">&times;</button>
+                  </th>
+                  <th class="invoice-th-editable" data-col="rate">
+                    <span contenteditable="true" spellcheck="false" data-money-heading="rate" data-money-heading-base="Rate">Rate (USD)</span>
+                    <button class="invoice-col-remove" type="button" data-remove-col="rate" aria-label="Remove column">&times;</button>
+                  </th>
+                  <th class="invoice-th-editable" data-col="tax">
+                    <span contenteditable="true" spellcheck="false">Tax %</span>
+                    <button class="invoice-col-remove" type="button" data-remove-col="tax" aria-label="Remove column">&times;</button>
+                  </th>
+                  <th class="invoice-th-editable" data-col="amount">
+                    <span contenteditable="true" spellcheck="false" data-money-heading="amount" data-money-heading-base="Amount">Amount (USD)</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody data-line-items-body></tbody>
+            </table>
+          </div>
+
+          <div class="invoice-lineitems-actions-left">
+            <button class="ui-button ui-button-ghost" type="button" data-add-line-item>
+              + Line Item
+            </button>
+            <button class="ui-button ui-button-ghost" type="button" data-add-column>
+              + Add Column
+            </button>
+          </div>
+        </div>
+
+        <div class="invoice-summary-grid">
+          <div class="invoice-notes-stack">
+            <div class="invoice-notes-card" data-optional-section="notes">
+              <div class="invoice-optional-section-head">
+                <span>Notes</span>
+                <button class="invoice-optional-section-toggle" type="button" data-toggle-optional-section="notes">Remove</button>
+              </div>
+              <p contenteditable="true" spellcheck="false" data-bind="notes" data-placeholder="Add notes">
+                {initialInvoice.notes}
+              </p>
+            </div>
+
+            <div class="invoice-terms-card" data-optional-section="terms">
+              <div class="invoice-optional-section-head">
+                <span>Terms</span>
+                <button class="invoice-optional-section-toggle" type="button" data-toggle-optional-section="terms">Remove</button>
+              </div>
+              <p contenteditable="true" spellcheck="false" data-bind="terms" data-placeholder="Add terms">
+                {initialInvoice.terms}
+              </p>
+              <div class="invoice-payment-methods" data-payment-methods hidden></div>
+              <button class="invoice-add-payment-details" type="button" data-open-payment-details>
+                + Add Payment details
+              </button>
+            </div>
+          </div>
+
+          <div class="invoice-totals-card">
+            <div>
+              <span>Subtotal</span>
+              <strong data-total-subtotal>$0.00</strong>
+            </div>
+            <div class="invoice-charge-row" data-charge-row="tax">
+              <div class="invoice-charge-left invoice-charge-label-fixed">
+                <span>Tax</span>
+              </div>
+              <div class="invoice-charge-right">
+                <strong class="invoice-charge-export-value" data-charge-export-value="tax">$0.00</strong>
+              </div>
+            </div>
+            <div class="invoice-charge-row invoice-charge-row-editable" data-charge-row="discount">
+              <div class="invoice-charge-left invoice-charge-label-fixed">
+                <span>Discount</span>
+              </div>
+              <div class="invoice-charge-right">
+                <strong class="invoice-charge-export-value" data-charge-export-value="discount">$0.00</strong>
+                <div class="invoice-charge-fields">
+                  <input
+                    class="invoice-charge-value-input"
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    value="0"
+                    data-charge-value="discount"
+                  />
+                  <select class="invoice-charge-mode-select" data-charge-mode="discount">
+                    <option value="percent">%</option>
+                    <option value="amount">$</option>
+                  </select>
+                </div>
+                <button class="invoice-charge-remove" type="button" data-charge-remove="discount" aria-label="Remove discount">
+                  x
+                </button>
+              </div>
+            </div>
+            <div class="invoice-charge-shortcut" data-discount-shortcut hidden>
+              <button type="button" data-add-discount>+ Discount</button>
+            </div>
+            <div class="invoice-charge-shortcut" data-shipping-shortcut>
+              <button type="button" data-add-shipping>+ Shipping</button>
+            </div>
+            <div class="invoice-charge-row invoice-charge-row-editable" data-charge-row="shipping">
+              <div class="invoice-charge-left invoice-charge-label-fixed">
+                <span>Shipping</span>
+              </div>
+              <div class="invoice-charge-right">
+                <strong class="invoice-charge-export-value" data-charge-export-value="shipping">$0.00</strong>
+                <div class="invoice-charge-fields">
+                  <input
+                    class="invoice-charge-value-input"
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    value="0"
+                    data-charge-value="shipping"
+                  />
+                  <select class="invoice-charge-mode-select" data-charge-mode="shipping">
+                    <option value="amount">$</option>
+                    <option value="percent">%</option>
+                  </select>
+                </div>
+                <button class="invoice-charge-remove" type="button" data-charge-remove="shipping" aria-label="Remove shipping">
+                  x
+                </button>
+              </div>
+            </div>
+            <div class="invoice-grandtotal-row">
+              <span>Total</span>
+              <strong data-total-grand>$0.00</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="invoice-modal-backdrop" data-payment-details-modal hidden>
+        <div class="invoice-modal-card" role="dialog" aria-modal="true" aria-labelledby="payment-details-modal-title">
+          <h3 id="payment-details-modal-title">Add Payment details</h3>
+          <p>Select details to include under Payment Methods.</p>
+          <div class="invoice-payment-details-list" data-payment-details-list></div>
+          <div class="invoice-modal-actions">
+            <button class="ui-button ui-button-secondary" type="button" data-close-payment-details>Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {
+      showSidebar && (
+        <aside class="invoice-sidebar-shell" data-sidebar>
+          <section class="invoice-sidebar-section">
+            <div class="invoice-action-stack">
+              {
+                publicSaveCta ? (
+                  <button class="ui-button ui-button-secondary" type="button" data-google-signin>
+                    Sign in to Save Invoices
+                  </button>
+                ) : (
+                  <button class="ui-button ui-button-secondary" type="button" data-save-invoice>
+                    Save Invoice
+                  </button>
+                )
+              }
+              <button class="ui-button ui-button-primary" type="button" data-download-pdf>
+                Download PDF
+              </button>
+              <p class="invoice-validation-message" data-invoice-validation-message hidden>
+                Fix invoice errors before downloading PDF.
+              </p>
+            </div>
+          </section>
+
+          <section class="invoice-sidebar-section">
+            <div class="invoice-sidebar-head">
+              <span>Currency</span>
+            </div>
+            <select class="invoice-currency-select" data-currency-select>
+              <option value="US|USD|$">United States - USD ($)</option>
+            </select>
+          </section>
+
+          <section class="invoice-sidebar-section">
+            <div class="invoice-sidebar-head">
+              <span>Theme</span>
+              <p>Update accents without changing the document tone.</p>
+            </div>
+            <div class="invoice-theme-selector-row">
+              <button class="invoice-color-picker is-active" type="button" style="--picker-color: var(--accent-black);" aria-label="Black" data-theme-option="black"></button>
+              <button class="invoice-color-picker" type="button" style="--picker-color: var(--accent-gray);" aria-label="Gray" data-theme-option="gray"></button>
+              <button class="invoice-color-picker" type="button" style="--picker-color: var(--accent-purple);" aria-label="Purple" data-theme-option="purple"></button>
+            </div>
+          </section>
+
+          <section class="invoice-sidebar-section" hidden>
+            <div class="invoice-sidebar-head">
+              <span>Templates</span>
+            </div>
+            <div class="invoice-template-selector-grid">
+              <button class="invoice-template-card is-active" type="button" data-template-option="standard" aria-label="Standard template">
+                <span class="invoice-template-radio" aria-hidden="true"></span>
+                <svg class="invoice-template-svg" viewBox="0 0 120 164" role="presentation">
+                  <rect x="1" y="1" width="118" height="162" rx="10" fill="#ffffff" stroke="#e2e8f0" />
+                  <rect x="0" y="0" width="120" height="8" fill="currentColor" />
+                  <rect x="15" y="25" width="25" height="25" rx="4" fill="#f1f5f9" />
+                  <rect x="75" y="25" width="30" height="15" rx="2" fill="currentColor" />
+                  <rect x="15" y="65" width="40" height="4" rx="2" fill="#e2e8f0" />
+                  <rect x="65" y="65" width="40" height="4" rx="2" fill="#e2e8f0" />
+                  <rect x="15" y="85" width="90" height="30" rx="4" fill="#f8fafc" stroke="#e2e8f0" />
+                  <line x1="15" y1="95" x2="105" y2="95" stroke="#e2e8f0" />
+                </svg>
+                <strong>Standard</strong>
+              </button>
+
+              <button class="invoice-template-card" type="button" data-template-option="legacy-navy" aria-label="Legacy navy template">
+                <span class="invoice-template-radio" aria-hidden="true"></span>
+                <svg class="invoice-template-svg" viewBox="0 0 120 164" role="presentation">
+                  <rect x="1" y="1" width="118" height="162" rx="6" fill="#ffffff" stroke="#cbd5e1" />
+                  <rect x="10" y="12" width="28" height="20" rx="2" fill="#e5e7eb" />
+                  <rect x="72" y="12" width="38" height="8" rx="2" fill="#0f172a" />
+                  <rect x="10" y="44" width="100" height="1" fill="#d1d5db" />
+                  <rect x="10" y="56" width="100" height="8" fill="#0f172a" />
+                  <rect x="10" y="70" width="100" height="18" fill="#ffffff" stroke="#e2e8f0" />
+                  <rect x="10" y="98" width="48" height="18" fill="#ffffff" stroke="#e2e8f0" />
+                  <rect x="62" y="98" width="48" height="18" fill="#ffffff" stroke="#e2e8f0" />
+                </svg>
+                <strong>Navy Classic</strong>
+              </button>
+
+              <button class="invoice-template-card" type="button" data-template-option="boxed-grid" aria-label="Boxed grid template">
+                <span class="invoice-template-radio" aria-hidden="true"></span>
+                <svg class="invoice-template-svg" viewBox="0 0 120 164" role="presentation">
+                  <rect x="1" y="1" width="118" height="162" fill="#ffffff" stroke="#cbd5e1" />
+                  <rect x="10" y="12" width="20" height="20" rx="2" fill="#d1d5db" />
+                  <rect x="34" y="12" width="42" height="20" fill="none" stroke="#94a3b8" stroke-dasharray="1 1" />
+                  <rect x="80" y="12" width="30" height="8" fill="#0f172a" />
+                  <line x1="10" y1="40" x2="110" y2="40" stroke="#0f172a" />
+                  <rect x="10" y="50" width="100" height="36" fill="none" stroke="#cbd5e1" />
+                  <line x1="64" y1="50" x2="64" y2="86" stroke="#cbd5e1" />
+                  <line x1="10" y1="62" x2="110" y2="62" stroke="#cbd5e1" />
+                  <rect x="10" y="96" width="100" height="18" fill="none" stroke="#cbd5e1" stroke-dasharray="1 1" />
+                </svg>
+                <strong>Boxed Grid</strong>
+              </button>
+
+              <button class="invoice-template-card" type="button" data-template-option="mono-freight" aria-label="Mono freight template">
+                <span class="invoice-template-radio" aria-hidden="true"></span>
+                <svg class="invoice-template-svg" viewBox="0 0 120 164" role="presentation">
+                  <rect x="1" y="1" width="118" height="162" fill="#ffffff" stroke="#e2e8f0" />
+                  <rect x="10" y="12" width="40" height="8" fill="#111827" />
+                  <rect x="82" y="12" width="20" height="20" transform="rotate(35 92 22)" fill="#111827" />
+                  <rect x="10" y="42" width="100" height="1" fill="#e5e7eb" />
+                  <rect x="10" y="54" width="100" height="1" fill="#e5e7eb" />
+                  <rect x="10" y="66" width="100" height="1" fill="#e5e7eb" />
+                  <rect x="10" y="78" width="100" height="1" fill="#e5e7eb" />
+                  <rect x="70" y="90" width="40" height="2" fill="#111827" />
+                  <rect x="10" y="124" width="28" height="10" fill="#111827" />
+                </svg>
+                <strong>Mono Freight</strong>
+              </button>
+
+              <button class="invoice-template-card" type="button" data-template-option="business" aria-label="Business template">
+                <span class="invoice-template-radio" aria-hidden="true"></span>
+                <svg class="invoice-template-svg" viewBox="0 0 120 164" role="presentation">
+                  <rect x="1" y="1" width="118" height="162" rx="10" fill="#f8fafc" stroke="#e2e8f0" />
+                  <circle cx="18" cy="24" r="8" fill="#1f2937" />
+                  <rect x="30" y="17" width="42" height="6" rx="3" fill="#111827" />
+                  <rect x="30" y="27" width="32" height="4" rx="2" fill="#9ca3af" />
+                  <rect x="82" y="17" width="25" height="8" rx="2" fill="#e5e7eb" />
+                  <rect x="10" y="46" width="100" height="1" fill="#d1d5db" />
+                  <rect x="10" y="58" width="100" height="1" fill="#e5e7eb" />
+                  <rect x="10" y="70" width="100" height="1" fill="#e5e7eb" />
+                  <rect x="10" y="82" width="100" height="1" fill="#e5e7eb" />
+                  <rect x="10" y="118" width="100" height="1" fill="#d1d5db" />
+                  <rect x="80" y="125" width="30" height="8" rx="2" fill="#111827" />
+                </svg>
+                <strong>Business</strong>
+              </button>
+
+              <button class="invoice-template-card" type="button" data-template-option="spreadsheet" aria-label="Spreadsheet template">
+                <span class="invoice-template-radio" aria-hidden="true"></span>
+                <svg class="invoice-template-svg" viewBox="0 0 120 164" role="presentation">
+                  <rect x="1" y="1" width="118" height="162" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="2" />
+                  <rect x="10" y="15" width="100" height="10" rx="2" fill="#f1f5f9" />
+                  <rect x="10" y="35" width="100" height="60" fill="none" stroke="#cbd5e1" />
+                  <line x1="10" y1="50" x2="110" y2="50" stroke="#cbd5e1" />
+                  <line x1="10" y1="65" x2="110" y2="65" stroke="#cbd5e1" />
+                  <line x1="10" y1="80" x2="110" y2="80" stroke="#cbd5e1" />
+                  <line x1="40" y1="35" x2="40" y2="95" stroke="#cbd5e1" />
+                  <line x1="75" y1="35" x2="75" y2="95" stroke="#cbd5e1" />
+                  <rect x="80" y="110" width="30" height="10" rx="2" fill="currentColor" />
+                </svg>
+                <strong>Spreadsheet</strong>
+              </button>
+
+              <button class="invoice-template-card" type="button" data-template-option="compact" aria-label="Compact template">
+                <span class="invoice-template-radio" aria-hidden="true"></span>
+                <svg class="invoice-template-svg" viewBox="0 0 120 164" role="presentation">
+                  <rect x="1" y="1" width="118" height="162" rx="10" fill="#ffffff" stroke="#e2e8f0" />
+                  <rect x="10" y="15" width="40" height="40" rx="4" fill="#f1f5f9" />
+                  <rect x="60" y="15" width="50" height="10" rx="2" fill="#e2e8f0" />
+                  <rect x="60" y="30" width="50" height="25" rx="2" fill="#f8fafc" stroke="#e2e8f0" />
+                  <rect x="10" y="65" width="100" height="60" rx="2" fill="#f8fafc" stroke="#e2e8f0" />
+                  <line x1="10" y1="80" x2="110" y2="80" stroke="#e2e8f0" />
+                  <line x1="10" y1="95" x2="110" y2="95" stroke="#e2e8f0" />
+                </svg>
+                <strong>Compact</strong>
+              </button>
+
+              <button class="invoice-template-card" type="button" data-template-option="executive" aria-label="Executive template">
+                <span class="invoice-template-radio" aria-hidden="true"></span>
+                <svg class="invoice-template-svg" viewBox="0 0 120 164" role="presentation">
+                  <rect x="1" y="1" width="118" height="162" rx="10" fill="#ffffff" stroke="#e2e8f0" />
+                  <circle cx="60" cy="30" r="15" fill="#f1f5f9" />
+                  <rect x="30" y="55" width="60" height="6" rx="3" fill="currentColor" />
+                  <rect x="10" y="75" width="30" height="15" rx="2" fill="#f8fafc" stroke="#e2e8f0" />
+                  <rect x="45" y="75" width="30" height="15" rx="2" fill="#f8fafc" stroke="#e2e8f0" />
+                  <rect x="80" y="75" width="30" height="15" rx="2" fill="#f8fafc" stroke="#e2e8f0" />
+                  <rect x="10" y="100" width="100" height="2" fill="currentColor" />
+                  <rect x="10" y="105" width="100" height="30" fill="#f8fafc" />
+                </svg>
+                <strong>Executive</strong>
+              </button>
+
+              <button class="invoice-template-card" type="button" data-template-option="clean" aria-label="Clean template">
+                <span class="invoice-template-radio" aria-hidden="true"></span>
+                <svg class="invoice-template-svg" viewBox="0 0 120 164" role="presentation">
+                  <rect x="1" y="1" width="118" height="162" rx="10" fill="#ffffff" stroke="#f1f5f9" />
+                  <rect x="15" y="15" width="20" height="20" rx="10" fill="#f1f5f9" />
+                  <rect x="15" y="45" width="40" height="3" rx="1.5" fill="#f1f5f9" />
+                  <rect x="15" y="55" width="30" height="3" rx="1.5" fill="#f1f5f9" />
+                  <rect x="15" y="75" width="90" height="1" fill="#e2e8f0" />
+                  <rect x="15" y="85" width="90" height="1" fill="#e2e8f0" />
+                  <rect x="15" y="95" width="90" height="1" fill="#e2e8f0" />
+                </svg>
+                <strong>Clean</strong>
+              </button>
+
+              <button class="invoice-template-card" type="button" data-template-option="tabular" aria-label="Tabular template">
+                <span class="invoice-template-radio" aria-hidden="true"></span>
+                <svg class="invoice-template-svg" viewBox="0 0 120 164" role="presentation">
+                  <rect x="1" y="1" width="118" height="162" rx="0" fill="#ffffff" stroke="currentColor" stroke-width="2" />
+                  <rect x="10" y="15" width="30" height="30" fill="none" stroke="currentColor" />
+                  <rect x="50" y="15" width="60" height="30" fill="none" stroke="currentColor" />
+                  <rect x="10" y="55" width="100" height="80" fill="none" stroke="currentColor" stroke-width="2" />
+                  <line x1="10" y1="75" x2="110" y2="75" stroke="currentColor" stroke-width="2" />
+                </svg>
+                <strong>Tabular</strong>
+              </button>
+
+              <button class="invoice-template-card" type="button" data-template-option="minimal" aria-label="Minimal template">
+                <span class="invoice-template-radio" aria-hidden="true"></span>
+                <svg class="invoice-template-svg" viewBox="0 0 120 164" role="presentation">
+                  <rect x="1" y="1" width="118" height="162" fill="#ffffff" />
+                  <rect x="15" y="20" width="90" height="2" fill="currentColor" />
+                  <rect x="15" y="35" width="60" height="10" fill="#f1f5f9" />
+                  <rect x="15" y="60" width="90" height="1" fill="#e2e8f0" />
+                  <rect x="15" y="75" width="90" height="1" fill="#e2e8f0" />
+                  <rect x="15" y="90" width="90" height="1" fill="#e2e8f0" />
+                </svg>
+                <strong>Minimal</strong>
+              </button>
+
+              <button class="invoice-template-card" type="button" data-template-option="classic" aria-label="Classic template">
+                <span class="invoice-template-radio" aria-hidden="true"></span>
+                <svg class="invoice-template-svg" viewBox="0 0 120 164" role="presentation">
+                  <rect x="1" y="1" width="118" height="162" rx="10" fill="#f8fafc" stroke="#94a3b8" />
+                  <rect x="8" y="8" width="104" height="148" rx="6" fill="#ffffff" stroke="#cbd5e1" />
+                  <rect x="20" y="20" width="80" height="20" stroke="#cbd5e1" fill="none" stroke-dasharray="4 2" />
+                  <rect x="20" y="50" width="80" height="60" stroke="#cbd5e1" fill="none" />
+                  <line x1="20" y1="65" x2="100" y2="65" stroke="#cbd5e1" />
+                </svg>
+                <strong>Classic</strong>
+              </button>
+
+              <button class="invoice-template-card" type="button" data-template-option="ledger" aria-label="Ledger template">
+                <span class="invoice-template-radio" aria-hidden="true"></span>
+                <svg class="invoice-template-svg" viewBox="0 0 120 164" role="presentation">
+                  <rect x="1" y="1" width="118" height="162" fill="#ffffff" stroke="#e2e8f0" />
+                  <rect x="10" y="15" width="100" height="10" fill="currentColor" />
+                  <line x1="10" y1="40" x2="110" y2="40" stroke="#e2e8f0" />
+                  <line x1="10" y1="55" x2="110" y2="55" stroke="#e2e8f0" />
+                  <line x1="10" y1="70" x2="110" y2="70" stroke="#e2e8f0" />
+                  <line x1="10" y1="85" x2="110" y2="85" stroke="#e2e8f0" />
+                  <line x1="30" y1="30" x2="30" y2="100" stroke="#e2e8f0" />
+                  <line x1="90" y1="30" x2="90" y2="100" stroke="#e2e8f0" />
+                </svg>
+                <strong>Ledger</strong>
+              </button>
+            </div>
+          </section>
+
+          <section class="invoice-sidebar-section invoice-sidebar-section-pro" hidden>
+            <div class="invoice-sidebar-head">
+              <span>Payment Collection Module</span>
+              <p>Set up online payment collection gateways.</p>
+            </div>
+            <a class="ui-button ui-button-secondary" href="#">Try it now</a>
+          </section>
+        </aside>
+      )
+    }
+  </div>
+</section>
+
+<script is:inline define:vars={{ assetVersion }}>window.__INVOS_ASSET_VERSION__ = assetVersion;</script>
+<script type="module" src={`/scripts/invoice-editor.js?v=${assetVersion}`}></script>

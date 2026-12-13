@@ -1,0 +1,245 @@
+---
+import MarketingLayout from "../layouts/MarketingLayout.astro";
+import VatCalculatorWidget from "../components/vat/VatCalculatorWidget.astro";
+import CalculatorDashboardSection from "../components/common/CalculatorDashboardSection.astro";
+import CalculatorArticle from "../components/calculator/CalculatorArticle.astro";
+import { calculatorDashboardPromos } from "../data/calculatorDashboardPromos";
+
+const dashboardPromo = calculatorDashboardPromos["vat-calculator"];
+
+const vatFaqs = [
+  {
+    question: "What is the difference between include VAT and exclude VAT?",
+    answer:
+      "Include VAT means the entered amount already contains tax. Exclude VAT means VAT is added on top of the entered amount."
+  },
+  {
+    question: "Can I use this VAT calculator for any country?",
+    answer:
+      "Yes. Enter the VAT rate required for the transaction and verify it against current official guidance for the relevant country."
+  },
+  {
+    question: "Should VAT be shown separately on invoices?",
+    answer:
+      "In most regions, yes. A clear tax line improves compliance, avoids disputes, and helps clients understand totals."
+  },
+  {
+    question: "Does this tool replace formal tax advice?",
+    answer:
+      "No. It is a practical calculator for estimation and invoicing workflow. Always verify final rates and rules with local tax guidance."
+  }
+];
+const vatArticleContent = {
+  seoTitle: "VAT Calculator",
+  seoDescription: "Professional guidance for adding VAT, removing VAT from a gross amount, and presenting the result on an invoice.",
+  sections: [
+    { heading: "How the VAT calculator works", paragraphs: ["The calculator supports two common VAT workflows. Include VAT treats the entered amount as a gross total and separates the tax already contained within it. Exclude VAT treats the amount as net and adds the selected VAT rate on top.", "Enter the transaction amount and a verified VAT rate, then choose the mode that matches how the price was quoted. The result updates immediately so the net amount, VAT charge, and gross total can be reviewed together."] },
+    { heading: "Adding VAT to a net price", paragraphs: ["When a price excludes VAT, the tax amount is calculated by multiplying the net price by the VAT rate. The gross amount payable is the net price plus that calculated tax.", "This workflow is commonly used for business quotations and invoices where prices are presented before tax. Clearly label the net subtotal, VAT rate, VAT amount, and final amount due."] },
+    { heading: "Removing VAT from a gross price", paragraphs: ["Removing VAT is not the same as subtracting the VAT percentage from a tax-inclusive price. The gross amount must be divided by one plus the VAT rate expressed as a decimal to recover the net price accurately.", "Use this mode when a receipt, advertised price, or customer payment already includes VAT and you need to identify the tax component for reporting or invoice records."] },
+    { heading: "VAT invoicing and record keeping", paragraphs: ["Confirm whether the goods or services are taxable, which jurisdiction controls the transaction, and whether the customer or transaction qualifies for an exemption or reverse-charge treatment. Cross-border transactions may require additional invoice wording.", "Keep collected VAT separate from business revenue in accounting records and retain the invoice evidence supporting each calculation. This calculator provides arithmetic support and does not replace current official VAT guidance."] },
+    { heading: "VAT formulas and calculation method", paragraphs: ["To add VAT, multiply the net amount by the VAT rate expressed as a decimal, then add the tax to the net amount. To extract VAT from a gross amount, divide the gross amount by one plus the decimal rate; the difference between gross and recovered net is the included VAT.", "Keep currencies and rounding consistent throughout the calculation. Most invoice systems round monetary values to the currency's standard precision, but line-level and invoice-level rounding can produce small differences, so use the method required by your records and jurisdiction."] },
+    { heading: "Worked VAT calculation examples", paragraphs: ["For a net price of $1,000 at 20%, VAT is $200 and the gross total is $1,200. If $1,200 already includes 20% VAT, dividing by 1.20 recovers a $1,000 net price and a $200 tax component.", "The same logic works with any verified rate. At 5%, a $2,500 net sale produces $125 VAT and a $2,625 gross total; extracting 5% VAT from $2,625 returns the original $2,500 net amount rather than simply subtracting 5% of the gross figure."] },
+    { heading: "How to interpret VAT results", paragraphs: ["Read net, VAT, and gross as three connected figures. Net represents the underlying taxable value, VAT represents tax charged or included, and gross represents the customer-facing total; changing the mode should not change the economic transaction when the corresponding input is converted correctly.", "If a result looks too high or low, confirm whether the entered amount already includes tax and whether the rate was entered as a percentage. Also check exemptions, mixed-rate items, discounts, shipping, credit notes, and reverse-charge rules before using the result for reporting."] },
+    { heading: "VAT review checklist", paragraphs: ["Before issuing an invoice, verify the seller's registration details, customer information, place and date of supply, tax status of each line, current rate, currency, and required invoice wording. For multiple rates, calculate taxable groups separately instead of applying one percentage to the complete subtotal.", "Retain the source transaction, invoice, applied rate, calculation method, exemption evidence, and any later adjustment. Reconcile VAT collected and recoverable VAT with the appropriate liability or control accounts before preparing a return."] }
+  ],
+  faqs: vatFaqs,
+  faqIntro: "Clear answers about net prices, gross prices, VAT rates, and invoice presentation.",
+  relatedCalculators: [],
+  faqSchema: {}
+};
+---
+
+<MarketingLayout
+  title="VAT Calculator: Add or Remove VAT | Owl Invoices"
+  description="Calculate VAT online in seconds — add or remove VAT at any rate for any country. See net price, VAT amount, and gross total with a clear breakdown."
+>
+  <section class="vat-calculator-page">
+    <div class="vat-main-grid">
+      <div class="vat-content">
+        <h1>Online VAT Calculator</h1>
+        <p>
+          Invoicing clients and unsure how much VAT to charge? Use this VAT calculator to estimate tax in a
+          few seconds. Enter your amount, add the VAT rate, and choose whether the amount already includes VAT
+          or should have VAT added on top.
+        </p>
+        <p>
+          This tool is built for freelancers, agencies, and small businesses that want fast client-ready
+          calculations before sending invoices. Verify the rate and invoicing requirements against current
+          official guidance whenever the transaction crosses tax jurisdictions.
+        </p>
+
+        <h2>Sign in to manage invoices after calculation</h2>
+        <p>
+          Once you have your numbers, continue with Google and generate a clean invoice instantly. Your invoice
+          history and customer records stay organized in one dashboard.
+        </p>
+        <a class="vat-google-cta" href="/create-an-invoice-free#new">
+          <img src="/icons/google.svg" alt="Google" width="18" height="18" aria-hidden="true" />
+          <span>Sign in to Create Invoice</span>
+        </a>
+      </div>
+
+      <VatCalculatorWidget defaultAmount={1000} defaultRate={11} />
+    </div>
+  </section>
+
+  <section class="vat-article-shell"><CalculatorArticle content={vatArticleContent} /></section>
+  <CalculatorDashboardSection {...dashboardPromo} />
+</MarketingLayout>
+
+<style>
+  .vat-calculator-page {
+    padding: 10px 0 84px;
+  }
+
+  .vat-article-shell {
+    width: min(calc(100% - 32px), var(--container-width));
+    margin: 0 auto 64px;
+  }
+
+  .vat-country-menu {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: min(calc(100% - 32px), var(--container-width));
+    margin: 0 auto;
+    padding: 0;
+  }
+
+  .vat-menu-group {
+    position: relative;
+  }
+
+  .vat-menu-group::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    height: 10px;
+  }
+
+  .vat-menu-trigger {
+    min-height: 42px;
+    padding: 0 14px;
+    border: 1px solid #d8deea;
+    background: #ffffff;
+    color: #334155;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+
+  .vat-menu-trigger span {
+    margin-left: 6px;
+    color: #6366f1;
+    font-size: 0.85rem;
+  }
+
+  .vat-menu-dropdown {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    width: 280px;
+    display: none;
+    background: #ffffff;
+    border: 1px solid #d8deea;
+    border-radius: 12px;
+    box-shadow: 0 14px 30px rgba(15, 23, 42, 0.12);
+    padding: 14px;
+    z-index: 5;
+  }
+
+  .vat-menu-group:hover .vat-menu-dropdown,
+  .vat-menu-group:focus-within .vat-menu-dropdown {
+    display: grid;
+    gap: 8px;
+  }
+
+  .vat-menu-dropdown strong {
+    font-size: 0.9rem;
+    color: #0f172a;
+    padding: 2px 4px 8px;
+  }
+
+  .vat-menu-dropdown a {
+    color: #334155;
+    font-weight: 600;
+    font-size: 0.92rem;
+    padding: 6px 8px;
+    border-radius: 8px;
+  }
+
+  .vat-menu-dropdown a:hover {
+    background: #f1f5f9;
+    color: #0f172a;
+  }
+
+  .vat-main-grid {
+    width: min(calc(100% - 32px), var(--container-width));
+    margin: 32px auto 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(320px, 420px);
+    gap: 48px;
+    align-items: start;
+  }
+
+  .vat-content h1 {
+    margin: 0;
+    font-size: clamp(1.85rem, 3.5vw, 3rem);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    max-width: 13ch;
+  }
+
+  .vat-content p {
+    margin: 24px 0 0;
+    font-size: 1.05rem;
+    line-height: 1.65;
+    color: var(--text-secondary);
+    max-width: 56ch;
+  }
+
+  .vat-content h2 {
+    margin: 42px 0 0;
+    font-size: clamp(1.35rem, 2.25vw, 2rem);
+    line-height: 1.15;
+    font-weight: 500;
+    max-width: 24ch;
+  }
+
+  .vat-google-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 28px;
+    min-height: 46px;
+    padding: 0 18px;
+    border: 1px solid #d8deea;
+    border-radius: 12px;
+    color: #1f2937;
+    font-weight: 600;
+    font-size: 0.95rem;
+    background: #ffffff;
+  }
+
+  .vat-google-cta img {
+    width: 18px;
+    height: 18px;
+  }
+
+  @media (max-width: 980px) {
+    .vat-main-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .vat-country-menu {
+      flex-wrap: wrap;
+    }
+  }
+</style>
+
+
+
+

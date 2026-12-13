@@ -1,0 +1,71 @@
+<section class="home-intro-video" aria-label="Owl Invoices walkthrough">
+  <video
+    data-intro-video
+    width="1280"
+    height="720"
+    autoplay
+    muted
+    loop
+    playsinline
+    preload="metadata"
+    poster="/videos/owl-invoices-web-poster.webp"
+    disablepictureinpicture
+    disableremoteplayback
+    controlslist="nodownload nofullscreen noremoteplayback"
+    tabindex="0"
+    role="button"
+    aria-label="Pause invoice walkthrough"
+  >
+    <source src="/videos/owl-invoices-web.mp4" type="video/mp4" />
+  </video>
+</section>
+
+<style>
+  .home-intro-video {
+    --intro-spacing: 36px;
+    width: min(calc(100% - 40px), var(--container-width));
+    margin: var(--intro-spacing) auto;
+  }
+
+  video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border-radius: 16px;
+    object-fit: contain;
+    background: var(--panel-muted);
+    cursor: pointer;
+  }
+
+  video:focus-visible {
+    outline: 2px solid var(--accent-brand);
+    outline-offset: 4px;
+  }
+</style>
+
+<script>
+  const video = document.querySelector<HTMLVideoElement>("[data-intro-video]");
+  if (video) {
+    const updateLabel = () => {
+      video.setAttribute("aria-label", `${video.paused ? "Play" : "Pause"} invoice walkthrough`);
+    };
+    const togglePlayback = async () => {
+      if (video.paused) {
+        try { await video.play(); } catch { updateLabel(); }
+      } else {
+        video.pause();
+      }
+    };
+    video.addEventListener("click", togglePlayback);
+    video.addEventListener("keydown", (event) => {
+      if (event.key === " " || event.key === "Enter") {
+        event.preventDefault();
+        void togglePlayback();
+      }
+    });
+    video.addEventListener("play", updateLabel);
+    video.addEventListener("pause", updateLabel);
+    updateLabel();
+  }
+</script>
