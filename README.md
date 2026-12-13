@@ -6,11 +6,23 @@
 
 ## English
 
+![Owl Invoices product preview](public/images/og/owl-invoices-og-20261212.png)
+
+### What is Owl Invoices?
+
 Owl Invoices helps freelancers, contractors, tradespeople and small businesses prepare professional invoices. Enter the client, line items, payment instructions and due date, then download a PDF. The free invoice editor lets you start without creating an account.
 
 - **Invoice templates** — Start with a layout for plumbing, electrical work, HVAC, consulting or freelance projects.
 - **Business calculators** — Explore hourly rates, salary conversions, sales tax, VAT and other everyday business calculations.
 - **Customer workflow** — The hosted product connects the editor to account features such as cloud saves and invoice sharing.
+
+### Try Owl Invoices
+
+| Tool | What it helps you do |
+| --- | --- |
+| [Free invoice generator](https://owlinvoices.com/create-an-invoice-free) | Enter your client and line items, review totals and download a PDF. |
+| [Trade templates](https://owlinvoices.com/invoice-templates-for-trades) | Start with a template for plumbing, electrical work or HVAC. |
+| [Business calculators](https://owlinvoices.com/calculator) | Work out hourly rates, salary conversions, VAT and sales tax. |
 
 ### Run the frontend locally
 
